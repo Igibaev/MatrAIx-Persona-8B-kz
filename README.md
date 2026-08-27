@@ -90,6 +90,8 @@ people**.
 
 ## Installation
 
+**Docker (clone and start):** [docker/README.md](docker/README.md) — `bash docker/up.sh`, then open http://localhost:8765.
+
 ```bash
 git clone <repo-url> && cd MatrAIx
 uv venv --python 3.12

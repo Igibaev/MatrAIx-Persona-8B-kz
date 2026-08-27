@@ -1,0 +1,43 @@
+name: matraix
+
+services:
+  playground:
+    image: matraix:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8765:8765"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8765"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    volumes:
+      - ./jobs:/app/jobs
+      - ./docker/certs:/app/docker/certs:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health')",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  smoke:
+    image: matraix:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    profiles: ["smoke"]
+    volumes:
+      - ./jobs:/app/jobs
+      - ./docker/certs:/app/docker/certs:ro
+    command: ["smoke"]
