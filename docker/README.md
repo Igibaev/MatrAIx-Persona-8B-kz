@@ -8,7 +8,7 @@ git checkout testing
 bash docker/up.sh
 ```
 
-Open **http://localhost:8765**. First build takes several minutes (Node frontend + Python deps). Later starts reuse the image.
+Open **http://localhost:8765**. First build takes several minutes. `docker/up.sh` prefers building the SPA **on the Mac** (Node/npm + Keychain) and only copies `dist` into Docker — this avoids `npm ci` `ECONNRESET` inside the Linux image. Later starts reuse the image.
 
 ## Morning checklist
 
@@ -39,6 +39,26 @@ bash docker/up.sh
 ```
 
 The same files are mounted at runtime so LLM HTTPS also trusts them after a restart.
+
+## `npm ci` / `ECONNRESET` inside Docker
+
+Corporate proxies often reset registry.npmjs.org from Linux build containers. In order of preference:
+
+1. Install Node 20+ on the Mac, then just run `bash docker/up.sh` (host `npm ci` by default).
+2. Put the proxy CA in `docker/certs/` so Node inside Docker trusts TLS inspection.
+3. If you use an HTTP proxy:
+
+   ```bash
+   export HTTPS_PROXY=http://proxy.company.com:8080
+   export HTTP_PROXY="$HTTPS_PROXY"
+   bash docker/up.sh
+   ```
+
+4. Force Docker-side npm (retries + single socket are already on):
+
+   ```bash
+   USE_PREBUILT_FRONTEND=0 bash docker/up.sh
+   ```
 
 ## CLI inside the image
 

@@ -14,7 +14,6 @@ jobs
 docs/site
 **/.coverage
 **/*.egg-info
-application/playground/frontend/dist
 application/playground/frontend/node_modules
 application/playground/.env.local
 **/.env.local

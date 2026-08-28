@@ -6,6 +6,11 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      args:
+        USE_PREBUILT_FRONTEND: ${USE_PREBUILT_FRONTEND:-0}
+        HTTP_PROXY: ${HTTP_PROXY:-}
+        HTTPS_PROXY: ${HTTPS_PROXY:-}
+        NO_PROXY: ${NO_PROXY:-}
     ports:
       - "8765:8765"
     environment:
@@ -36,6 +41,11 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      args:
+        USE_PREBUILT_FRONTEND: ${USE_PREBUILT_FRONTEND:-0}
+        HTTP_PROXY: ${HTTP_PROXY:-}
+        HTTPS_PROXY: ${HTTPS_PROXY:-}
+        NO_PROXY: ${NO_PROXY:-}
     profiles: ["smoke"]
     volumes:
       - ./jobs:/app/jobs
