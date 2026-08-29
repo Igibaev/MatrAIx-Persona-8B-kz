@@ -119,7 +119,7 @@ The **persona LLM** is separate from the chat sidecar backend (e.g., `MATRIX_CHA
 - **Anthropic:** `anthropic/claude-haiku-4-5`, `anthropic/claude-sonnet-4-6`, etc.
 - **OpenAI:** `openai/gpt-4o-mini`, `openai/gpt-4o`, etc.
 - **Google Gemini:** `google/gemini-2.5-pro` (with `persona-gemini-cli`)
-- **DashScope (Alibaba):** `dashscope/qwen3.7-max`, `dashscope/deepseek-v4-pro`, etc.
+- **DashScope (Alibaba):** `dashscope/qwen3.7-max`, `dashscope/deepseek-v4-flash`, `dashscope/deepseek-v4-pro`, etc.
 - **OpenRouter:** `openrouter/z-ai/glm-4.7`, `openrouter/anthropic/claude-haiku-4.5`, etc.
 
 #### OpenRouter

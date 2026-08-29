@@ -19,7 +19,9 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DASHSCOPE_API_BASE: ${DASHSCOPE_API_BASE:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      MATRIX_PERSONA_MODEL: ${MATRIX_PERSONA_MODEL:-}
     volumes:
       - ./jobs:/app/jobs
       - ./docker/certs:/app/docker/certs:ro

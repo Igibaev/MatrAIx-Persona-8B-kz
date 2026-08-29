@@ -13,7 +13,7 @@ Open **http://localhost:8765**. First build takes several minutes. `docker/up.sh
 ## Morning checklist
 
 1. Docker Desktop is running (`docker info` works).
-2. Optional API keys in `.env` and/or `application/playground/.env.local` (copy from the `.example` files if missing). Smoke does not need a key.
+2. Optional API keys in `.env` and/or `application/playground/.env.local` (copy from the `.example` files if missing). Smoke does not need a key. For **DeepSeek V4 Flash** set `DASHSCOPE_API_KEY` and `MATRIX_PERSONA_MODEL=dashscope/deepseek-v4-flash`.
 3. `bash docker/up.sh` → Playground at http://localhost:8765
 4. Optional smoke (no API key):
 
@@ -69,6 +69,18 @@ docker compose run --rm playground bash
 ```
 
 Survey/Chat **auto** jobs can run in this container once keys are set. Web and OS-app tasks still need Harbor talking to **host** Docker; that is not wired in this compose file.
+
+## DeepSeek V4 Flash
+
+This is a DashScope (Alibaba Model Studio) model id, not a `platform.deepseek.com` key.
+
+```bash
+# .env
+DASHSCOPE_API_KEY=sk-...
+MATRIX_PERSONA_MODEL=dashscope/deepseek-v4-flash
+```
+
+Then `bash docker/up.sh` and pick **DeepSeek V4 Flash** in Playground (it should already be the default). If DashScope returns a region/endpoint error, set `DASHSCOPE_API_BASE` to the compatible-mode URL for your key (intl vs cn).
 
 ## What this stack is
 

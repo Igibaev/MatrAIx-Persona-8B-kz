@@ -313,6 +313,7 @@ def test_config_options(client):
     persona_model_values = {o["value"] for o in persona_model["options"]}
     assert persona_model_values == set(PERSONA_MODEL_OPTIONS)
     assert "dashscope/qwen3.6-plus-2026-04-02" in persona_model_values
+    assert "dashscope/deepseek-v4-flash" in persona_model_values
     assert "dashscope/deepseek-v4-pro" in persona_model_values
     assert "openrouter/z-ai/glm-4.7" in persona_model_values
     assert "openrouter/anthropic/claude-haiku-4.5" in persona_model_values
