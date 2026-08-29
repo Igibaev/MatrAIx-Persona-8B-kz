@@ -149,11 +149,13 @@ class BrowserUseHarborAgent(BaseInstalledAgent):
                 "ANTHROPIC_API_KEY",
                 "OPENAI_API_KEY",
                 "LLM_API_KEY",
+                "DEEPSEEK_API_KEY",
                 "DASHSCOPE_API_KEY",
             )
         ):
             raise ValueError(
-                "Set ANTHROPIC_API_KEY, OPENAI_API_KEY, DASHSCOPE_API_KEY, or LLM_API_KEY for browser-use"
+                "Set ANTHROPIC_API_KEY, OPENAI_API_KEY, DEEPSEEK_API_KEY, "
+                "DASHSCOPE_API_KEY, or LLM_API_KEY for browser-use"
             )
 
         llm_api_key = self._get_env("LLM_API_KEY")
@@ -161,10 +163,13 @@ class BrowserUseHarborAgent(BaseInstalledAgent):
             llm_api_key
             and "ANTHROPIC_API_KEY" not in env
             and "OPENAI_API_KEY" not in env
+            and "DEEPSEEK_API_KEY" not in env
             and "DASHSCOPE_API_KEY" not in env
         ):
             if self.model_name.startswith("anthropic/"):
                 env["ANTHROPIC_API_KEY"] = llm_api_key
+            elif self.model_name.startswith("deepseek/"):
+                env["DEEPSEEK_API_KEY"] = llm_api_key
             elif self.model_name.startswith("dashscope/"):
                 env["DASHSCOPE_API_KEY"] = llm_api_key
             else:

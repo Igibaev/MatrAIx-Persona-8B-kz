@@ -13,7 +13,7 @@ Open **http://localhost:8765**. First build takes several minutes. `docker/up.sh
 ## Morning checklist
 
 1. Docker Desktop is running (`docker info` works).
-2. Optional API keys in `.env` and/or `application/playground/.env.local` (copy from the `.example` files if missing). Smoke does not need a key. For **DeepSeek V4 Flash** set `DASHSCOPE_API_KEY` and `MATRIX_PERSONA_MODEL=dashscope/deepseek-v4-flash`.
+2. Optional API keys in `.env` and/or `application/playground/.env.local` (copy from the `.example` files if missing). Smoke does not need a key. For **official DeepSeek V4 Flash** set `DEEPSEEK_API_KEY` (from [platform.deepseek.com](https://platform.deepseek.com)) and `MATRIX_PERSONA_MODEL=deepseek/deepseek-v4-flash`.
 3. `bash docker/up.sh` → Playground at http://localhost:8765
 4. Optional smoke (no API key):
 
@@ -83,25 +83,19 @@ Survey/Chat **auto** jobs run in this container once keys are set.
 
 ## DeepSeek V4 Flash
 
-This is a DashScope (Alibaba Model Studio) model id, not a `platform.deepseek.com` key.
+Use the **official DeepSeek API**, not Alibaba DashScope.
 
 ```bash
 # .env
-DASHSCOPE_API_KEY=sk-...
-MATRIX_PERSONA_MODEL=dashscope/deepseek-v4-flash
+DEEPSEEK_API_KEY=sk-...
+MATRIX_PERSONA_MODEL=deepseek/deepseek-v4-flash
 ```
 
-Then `bash docker/up.sh` and pick **DeepSeek V4 Flash** in Playground (it should already be the default).
+Get the key at [platform.deepseek.com](https://platform.deepseek.com). The client talks to `https://api.deepseek.com`. Then `bash docker/up.sh` and pick **DeepSeek V4 Flash** (provider DeepSeek) in Playground.
 
-HTTP **401 / invalid_api_key** almost always means the key and the URL do not match:
+`DASHSCOPE_API_BASE=https://dashscope-intl.aliyuncs.com/compatible-mode/v1` is **Alibaba Model Studio** (Singapore). That is a different company, a different key, and a different host. A DashScope key will 401 against `api.deepseek.com`, and a DeepSeek key will 401 against DashScope.
 
-- Key from [Model Studio international](https://modelstudio.console.aliyun.com/) → keep  
-  `DASHSCOPE_API_BASE=https://dashscope-intl.aliyuncs.com/compatible-mode/v1`
-- Key from mainland China console →  
-  `DASHSCOPE_API_BASE=https://dashscope.aliyuncs.com/compatible-mode/v1`
-- A key from `platform.deepseek.com` will not work here.
-
-After editing `.env`, restart the container (`Ctrl-C`, then `bash docker/up.sh`). Do not wrap the key in quotes.
+If you already created `.env` with the old DashScope defaults, replace those three lines and restart (`Ctrl-C`, then `bash docker/up.sh`). Do not wrap the key in quotes.
 
 ## What this stack is
 

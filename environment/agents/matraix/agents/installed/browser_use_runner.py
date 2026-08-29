@@ -38,6 +38,20 @@ def _create_llm(model: str):
 
     from browser_use import ChatOpenAI
 
+    if provider == "deepseek":
+        api_key = (
+            os.environ.get("DEEPSEEK_API_KEY")
+            or os.environ.get("OPENAI_API_KEY")
+            or os.environ.get("LLM_API_KEY")
+            or ""
+        ).strip()
+        base_url = (
+            os.environ.get("DEEPSEEK_API_BASE")
+            or os.environ.get("LLM_BASE_URL")
+            or "https://api.deepseek.com"
+        ).strip()
+        return ChatOpenAI(model=bare, api_key=api_key, base_url=base_url)
+
     if provider == "dashscope":
         api_key = (
             os.environ.get("DASHSCOPE_API_KEY")

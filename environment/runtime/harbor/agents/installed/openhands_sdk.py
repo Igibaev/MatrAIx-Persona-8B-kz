@@ -222,6 +222,8 @@ class OpenHandsSDK(BaseInstalledAgent):
         llm_api_key = self._provider_api_key()
         if llm_api_key is None:
             llm_api_key = self._get_env("LLM_API_KEY")
+        if llm_api_key is None and self.model_name and self.model_name.startswith("deepseek/"):
+            llm_api_key = self._get_env("DEEPSEEK_API_KEY")
         if llm_api_key is None and self.model_name and self.model_name.startswith("dashscope/"):
             llm_api_key = self._get_env("DASHSCOPE_API_KEY")
         if llm_api_key is None:
@@ -230,7 +232,13 @@ class OpenHandsSDK(BaseInstalledAgent):
 
         # dashscope talks through its OpenAI-compatible endpoint; prefer that base
         # for dashscope models even if a global LLM_BASE_URL targets another provider.
-        if self.model_name and self.model_name.startswith("dashscope/"):
+        if self.model_name and self.model_name.startswith("deepseek/"):
+            llm_base_url = (
+                self._get_env("DEEPSEEK_API_BASE")
+                or self._get_env("LLM_BASE_URL")
+                or "https://api.deepseek.com"
+            )
+        elif self.model_name and self.model_name.startswith("dashscope/"):
             llm_base_url = (
                 self._get_env("DASHSCOPE_API_BASE")
                 or self._get_env("LLM_BASE_URL")

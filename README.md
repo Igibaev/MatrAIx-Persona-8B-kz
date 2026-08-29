@@ -113,6 +113,7 @@ Set a model API key before real GUI or CLI runs (smoke checks do not need one):
 ```bash
 export ANTHROPIC_API_KEY="sk-ant-..."   # anthropic/claude-* models
 # export OPENAI_API_KEY="sk-..."        # openai/gpt-* models
+# export DEEPSEEK_API_KEY="sk-..."      # deepseek/deepseek-v4-* (platform.deepseek.com)
 ```
 
 See [agents.md](docs/environment/agents.md) for the full key matrix.

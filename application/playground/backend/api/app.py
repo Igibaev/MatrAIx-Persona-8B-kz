@@ -309,12 +309,14 @@ def preflight_checks() -> List[Dict[str, Any]]:
         os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("CLAUDE_API_KEY")
     )
     dashscope_key = bool(os.environ.get("DASHSCOPE_API_KEY"))
+    deepseek_key = bool(os.environ.get("DEEPSEEK_API_KEY"))
     openrouter_key = bool(os.environ.get("OPENROUTER_API_KEY"))
     configured = [
         label
         for label, present in (
             ("OpenAI", openai_key),
             ("Anthropic", anthropic_key),
+            ("DeepSeek", deepseek_key),
             ("DashScope", dashscope_key),
             ("OpenRouter", openrouter_key),
         )
@@ -328,7 +330,7 @@ def preflight_checks() -> List[Dict[str, Any]]:
             "detail": (
                 "Configured: {}.".format(", ".join(configured))
                 if configured
-                else "Not configured. Set OpenAI, Anthropic, DashScope, or "
+                else "Not configured. Set OpenAI, Anthropic, DeepSeek, DashScope, or "
                 "OpenRouter credentials to run application tasks."
             ),
         }
@@ -362,14 +364,28 @@ def preflight_checks() -> List[Dict[str, Any]]:
     checks.append(
         {
             "group": "Core",
+            "name": "DeepSeek",
+            "ok": deepseek_key,
+            "optional": True,
+            "detail": (
+                "Configured."
+                if deepseek_key
+                else "Not configured. Needed only for official DeepSeek persona "
+                "models (api.deepseek.com)."
+            ),
+        }
+    )
+    checks.append(
+        {
+            "group": "Core",
             "name": "DashScope (Qwen / DeepSeek)",
             "ok": dashscope_key,
             "optional": True,
             "detail": (
                 "Configured."
                 if dashscope_key
-                else "Not configured. Needed only for DashScope persona models "
-                "(Qwen, DeepSeek)."
+                else "Not configured. Needed only for Alibaba Model Studio "
+                "persona models (Qwen, DashScope-hosted DeepSeek)."
             ),
         }
     )

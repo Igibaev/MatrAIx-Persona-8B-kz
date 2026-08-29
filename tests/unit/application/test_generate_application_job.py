@@ -35,4 +35,7 @@ def test_export_hint_lines_are_provider_aware() -> None:
     assert export_hint_lines("dashscope/deepseek-v3.2") == [
         "export DASHSCOPE_API_KEY=..."
     ]
+    assert export_hint_lines("deepseek/deepseek-v4-flash") == [
+        "export DEEPSEEK_API_KEY=..."
+    ]
     assert resolve_provider_credential("openai/gpt-4o-mini").env_var != "ANTHROPIC_API_KEY"

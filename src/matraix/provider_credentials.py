@@ -31,6 +31,8 @@ def resolve_provider_credential(model_name: str) -> ProviderCredential:
 
     if lowered.startswith("openai/") or lowered.startswith("gpt-"):
         return ProviderCredential("OpenAI", "OPENAI_API_KEY", value)
+    if lowered.startswith("deepseek/"):
+        return ProviderCredential("DeepSeek", "DEEPSEEK_API_KEY", value)
     if lowered.startswith("dashscope/"):
         return ProviderCredential("DashScope", "DASHSCOPE_API_KEY", value)
     if lowered.startswith("openrouter/"):

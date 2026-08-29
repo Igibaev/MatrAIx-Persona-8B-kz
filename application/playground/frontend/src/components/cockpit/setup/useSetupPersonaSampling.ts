@@ -47,6 +47,7 @@ function applyPersonaHandoffToSetup(
 const PERSONA_MODEL_PROVIDER_LABELS: Record<string, string> = {
   anthropic: "Anthropic",
   dashscope: "DashScope",
+  deepseek: "DeepSeek",
   openai: "OpenAI",
   openrouter: "OpenRouter",
 };

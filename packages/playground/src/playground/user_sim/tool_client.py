@@ -215,6 +215,7 @@ def build_tool_step_client(
 ) -> ToolStepClient:
     from playground.model_client import (
         dashscope_openai_client_kwargs,
+        deepseek_openai_client_kwargs,
         openrouter_openai_client_kwargs,
     )
 
@@ -237,6 +238,16 @@ def build_tool_step_client(
             value.split("/", 1)[1],
             temperature=temperature,
             capabilities=capabilities,
+        )
+    if value.startswith("deepseek/"):
+        kwargs = deepseek_openai_client_kwargs(value)
+        return OpenAIToolStepClient(
+            kwargs["model"],
+            api_key=kwargs["api_key"],
+            base_url=kwargs["base_url"],
+            temperature=temperature,
+            capabilities=capabilities,
+            provider="deepseek",
         )
     if value.startswith("dashscope/"):
         kwargs = dashscope_openai_client_kwargs(value)

@@ -28,8 +28,8 @@ REMOTE_RUNNER_API_URL_ENV = "REMOTE_RUNNER_API_URL"
 DEFAULT_PERSONA_MODEL = "anthropic/claude-haiku-4-5"
 
 # Persona-model IDs use LiteLLM provider prefixes (``anthropic/``, ``openai/``,
-# ``dashscope/``, ``openrouter/``). OpenAI-compatible providers use their own
-# credentials and endpoints.
+# ``deepseek/``, ``dashscope/``, ``openrouter/``). OpenAI-compatible providers
+# use their own credentials and endpoints.
 PERSONA_MODEL_KNOB_META: Dict[str, Dict[str, str]] = {
     "anthropic/claude-haiku-4-5": {
         "label": "Claude Haiku 4.5",
@@ -58,6 +58,14 @@ PERSONA_MODEL_KNOB_META: Dict[str, Dict[str, str]] = {
     "openai/gpt-5.5": {
         "label": "GPT-5.5",
         "description": "OpenAI computer-use CUA (default OpenAI desktop CUA model).",
+    },
+    "deepseek/deepseek-v4-flash": {
+        "label": "DeepSeek V4 Flash",
+        "description": "Official DeepSeek API (platform.deepseek.com / api.deepseek.com).",
+    },
+    "deepseek/deepseek-v4-pro": {
+        "label": "DeepSeek V4 Pro",
+        "description": "Official DeepSeek API flagship (platform.deepseek.com).",
     },
     "dashscope/qwen3.6-plus-2026-04-02": {
         "label": "Qwen 3.6 Plus · Apr 2026",
@@ -112,16 +120,16 @@ PERSONA_MODEL_KNOB_META: Dict[str, Dict[str, str]] = {
         "description": "DashScope fast vision model.",
     },
     "dashscope/deepseek-v4-flash": {
-        "label": "DeepSeek V4 Flash",
-        "description": "Fast DeepSeek V4 via DashScope OpenAI-compatible API.",
+        "label": "DeepSeek V4 Flash · DashScope",
+        "description": "Same model via Alibaba Model Studio, not platform.deepseek.com.",
     },
     "dashscope/deepseek-v4-pro": {
-        "label": "DeepSeek V4 Pro",
-        "description": "DeepSeek via DashScope OpenAI-compatible API.",
+        "label": "DeepSeek V4 Pro · DashScope",
+        "description": "Same model via Alibaba Model Studio, not platform.deepseek.com.",
     },
     "dashscope/deepseek-v3.2": {
-        "label": "DeepSeek V3.2",
-        "description": "DeepSeek V3.2 via DashScope compatible API.",
+        "label": "DeepSeek V3.2 · DashScope",
+        "description": "DeepSeek V3.2 via Alibaba Model Studio.",
     },
     "openrouter/z-ai/glm-4.7": {
         "label": "GLM 4.7",

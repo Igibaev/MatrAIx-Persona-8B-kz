@@ -31,6 +31,7 @@ def test_preflight_shape(client):
     assert {
         "OpenAI credentials",
         "Anthropic credentials",
+        "DeepSeek",
         "DashScope (Qwen / DeepSeek)",
         "OpenRouter",
         "OpenBB (finance)",
@@ -61,6 +62,7 @@ def test_preflight_required_vs_optional_contract(client):
     assert {
         "OpenAI credentials",
         "Anthropic credentials",
+        "DeepSeek",
         "DashScope (Qwen / DeepSeek)",
         "OpenRouter",
         "OpenBB (finance)",
@@ -81,6 +83,7 @@ def test_preflight_does_not_leak_env_var_names(client):
         "ANTHROPIC_API_KEY",
         "CLAUDE_API_KEY",
         "DASHSCOPE_API_KEY",
+        "DEEPSEEK_API_KEY",
         "OPENROUTER_API_KEY",
         "USE_COMPUTER_API_KEY",
         "INTERECAGENT_ROOT",
@@ -97,6 +100,7 @@ def test_preflight_model_credentials_any_provider(client, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("CLAUDE_API_KEY", raising=False)
     monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     body = client.get("/api/preflight").json()
     model = next(c for c in body["checks"] if c["name"] == "Model credentials")
@@ -111,6 +115,14 @@ def test_preflight_model_credentials_any_provider(client, monkeypatch):
     assert "DashScope" in model["detail"]
     assert body["ready"] is True
 
+    monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-test")
+    body = client.get("/api/preflight").json()
+    model = next(c for c in body["checks"] if c["name"] == "Model credentials")
+    assert model["ok"] is True
+    assert "DeepSeek" in model["detail"]
+    assert body["ready"] is True
+
 
 def test_preflight_dashscope_check_optional(client, monkeypatch):
     monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
@@ -123,6 +135,19 @@ def test_preflight_dashscope_check_optional(client, monkeypatch):
     body = client.get("/api/preflight").json()
     dashscope = next(c for c in body["checks"] if c["name"] == "DashScope (Qwen / DeepSeek)")
     assert dashscope["ok"] is True
+
+
+def test_preflight_deepseek_check_optional(client, monkeypatch):
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    body = client.get("/api/preflight").json()
+    deepseek = next(c for c in body["checks"] if c["name"] == "DeepSeek")
+    assert deepseek["ok"] is False
+    assert deepseek.get("optional") is True
+
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-test")
+    body = client.get("/api/preflight").json()
+    deepseek = next(c for c in body["checks"] if c["name"] == "DeepSeek")
+    assert deepseek["ok"] is True
 
 
 def test_preflight_openrouter_check_optional(client, monkeypatch):
@@ -313,6 +338,8 @@ def test_config_options(client):
     persona_model_values = {o["value"] for o in persona_model["options"]}
     assert persona_model_values == set(PERSONA_MODEL_OPTIONS)
     assert "dashscope/qwen3.6-plus-2026-04-02" in persona_model_values
+    assert "deepseek/deepseek-v4-flash" in persona_model_values
+    assert "deepseek/deepseek-v4-pro" in persona_model_values
     assert "dashscope/deepseek-v4-flash" in persona_model_values
     assert "dashscope/deepseek-v4-pro" in persona_model_values
     assert "openrouter/z-ai/glm-4.7" in persona_model_values

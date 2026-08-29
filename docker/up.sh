@@ -65,8 +65,14 @@ if [[ "$mode" == "auto" ]]; then
   fi
 fi
 export USE_PREBUILT_FRONTEND
-if [[ -z "${LLM_API_KEY:-}" && -n "${DASHSCOPE_API_KEY:-}" ]]; then
+if [[ -z "${LLM_API_KEY:-}" && -n "${DEEPSEEK_API_KEY:-}" ]]; then
+  export LLM_API_KEY="$DEEPSEEK_API_KEY"
+elif [[ -z "${LLM_API_KEY:-}" && -n "${DASHSCOPE_API_KEY:-}" ]]; then
   export LLM_API_KEY="$DASHSCOPE_API_KEY"
+fi
+if [[ "${MATRIX_PERSONA_MODEL:-}" == dashscope/deepseek* && -z "${DEEPSEEK_API_KEY:-}" ]]; then
+  echo "[docker/up] MATRIX_PERSONA_MODEL=${MATRIX_PERSONA_MODEL} uses Alibaba DashScope."
+  echo "            Official DeepSeek is DEEPSEEK_API_KEY + deepseek/deepseek-v4-flash"
 fi
 
 if [[ "${USE_PREBUILT_FRONTEND}" == "1" && ! -d application/playground/frontend/dist ]]; then
