@@ -68,7 +68,18 @@ docker compose run --rm playground matraix --help
 docker compose run --rm playground bash
 ```
 
-Survey/Chat **auto** jobs can run in this container once keys are set. Web and OS-app tasks still need Harbor talking to **host** Docker; that is not wired in this compose file.
+Survey/Chat **auto** jobs run in this container once keys are set.
+
+### Web / OS-app (`harbor run exited with code 1` / `fetch failed`)
+
+`example-web-browser-use_laptop-choice` **must** start a Playwright container on the **host** Docker daemon. Compose now mounts `/var/run/docker.sock` and the repo at the same host path.
+
+1. Docker Desktop is running (`docker info` on the Mac).
+2. `git pull` this branch and `bash docker/up.sh` (rebuilds the image so it has the `docker` CLI).
+3. Preflight chip: **Docker** should be green before you click Run on a Web task.
+4. First Web run downloads `mcr.microsoft.com/playwright/...` (large). A corporate proxy can still show `fetch failed` on that pull — put the CA in `docker/certs/` and retry, or run a **Survey** task instead.
+
+`fetch failed` in the browser usually means the Playground API dropped the HTTP request (Harbor/Docker crash or lost backend), not a bug in the laptop-choice form.
 
 ## DeepSeek V4 Flash
 

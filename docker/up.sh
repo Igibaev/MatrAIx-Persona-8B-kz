@@ -65,6 +65,9 @@ if [[ "$mode" == "auto" ]]; then
   fi
 fi
 export USE_PREBUILT_FRONTEND
+if [[ -z "${LLM_API_KEY:-}" && -n "${DASHSCOPE_API_KEY:-}" ]]; then
+  export LLM_API_KEY="$DASHSCOPE_API_KEY"
+fi
 
 if [[ "${USE_PREBUILT_FRONTEND}" == "1" && ! -d application/playground/frontend/dist ]]; then
   echo "[docker/up] USE_PREBUILT_FRONTEND=1 but frontend/dist is missing." >&2

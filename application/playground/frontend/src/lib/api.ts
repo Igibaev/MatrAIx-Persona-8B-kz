@@ -51,14 +51,31 @@ export class ApiError extends Error {
   }
 }
 
+function connectionFailedMessage(error: unknown): string {
+  const raw = error instanceof Error ? error.message : String(error);
+  if (raw === "Failed to fetch" || raw === "fetch failed" || raw === "NetworkError when attempting to fetch resource.") {
+    return (
+      "Lost connection to the Playground API (fetch failed). " +
+      "If this happened on a Web/OS-app run, Harbor needs Docker on the host — " +
+      "Survey tasks do not. Restart with `bash docker/up.sh` after pulling the latest testing branch."
+    );
+  }
+  return raw || "Request failed";
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
-    ...init,
-    headers: {
-      ...(init?.body ? { "Content-Type": "application/json" } : {}),
-      ...(init?.headers ?? {}),
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      ...init,
+      headers: {
+        ...(init?.body ? { "Content-Type": "application/json" } : {}),
+        ...(init?.headers ?? {}),
+      },
+    });
+  } catch (error) {
+    throw new ApiError(0, connectionFailedMessage(error), error);
+  }
   const text = await response.text();
   const data = text ? JSON.parse(text) : null;
   if (!response.ok) {

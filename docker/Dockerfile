@@ -52,7 +52,7 @@ ARG HTTPS_PROXY
 ARG NO_PROXY
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates curl git bash \
+      ca-certificates curl git bash docker.io \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv

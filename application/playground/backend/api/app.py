@@ -433,6 +433,7 @@ def preflight_checks() -> List[Dict[str, Any]]:
         )
 
     # ---- Survey + Web surfaces ----------------------------------------- #
+    docker_ok = _docker_daemon_ok()
     checks.append(
         {
             "group": "Survey",
@@ -450,17 +451,21 @@ def preflight_checks() -> List[Dict[str, Any]]:
         {
             "group": "Web",
             "name": "Web tasks",
-            "ok": True,
+            "ok": docker_ok,
+            "optional": True,
             "detail": (
                 "Browser interface available "
                 "(web_mit-ocw-course-choice, web_notion-plan-comparison, "
-                "example-web-*). Harbor runs also need Docker."
+                "example-web-*). Harbor will launch a task container."
+                if docker_ok
+                else "Docker is not reachable from Playground. Web tasks "
+                "(browser-use, Playwright) cannot run. Use Survey, or mount "
+                "the host Docker socket (see docker/README.md)."
             ),
         }
     )
 
     # ---- OS app / Harbor runtime (optional per platform) --------------- #
-    docker_ok = _docker_daemon_ok()
     checks.append(
         {
             "group": "OS app",
@@ -468,9 +473,9 @@ def preflight_checks() -> List[Dict[str, Any]]:
             "ok": docker_ok,
             "optional": True,
             "detail": (
-                "Docker daemon reachable. Needed for survey, web, chat, and Linux OS-app tasks."
+                "Docker daemon reachable. Needed for web, chat sidecars, and Linux OS-app tasks."
                 if docker_ok
-                else "Docker not running. Needed for survey, web, chat, and Linux OS-app "
+                else "Docker not running. Needed for web, chat sidecars, and Linux OS-app "
                 "(example-computer-use-linux_note-to-csv)."
             ),
         }

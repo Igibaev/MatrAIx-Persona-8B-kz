@@ -7,6 +7,7 @@ import logging
 import os
 import re
 import shutil
+import subprocess
 import threading
 import tomllib
 import uuid
@@ -61,6 +62,28 @@ AUTO_TRIAL_PROFILE_BY_TYPE: dict[str, str] = {
 }
 
 logger = logging.getLogger(__name__)
+
+DOCKER_AGENT_TRIAL_PROFILE = "docker_agent"
+_DOCKER_MISSING_MESSAGE = (
+    "This Web/OS-app task needs a Docker daemon. Playground cannot run "
+    "`docker info` (no CLI or no socket). If you started the UI with "
+    "`bash docker/up.sh`, pull the latest `testing` branch and restart so "
+    "the compose file mounts /var/run/docker.sock. Survey tasks do not need Docker."
+)
+
+
+def docker_daemon_reachable(*, timeout: float = 2.0) -> bool:
+    """True when the local Docker CLI can talk to a running daemon."""
+    try:
+        proc = subprocess.run(
+            ["docker", "info"],
+            capture_output=True,
+            timeout=timeout,
+            check=False,
+        )
+        return proc.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
 
 
 def _should_use_local_distributed_harbor(
@@ -1090,6 +1113,12 @@ class HarborJobService:
             mode=execution_mode,
             repo_root=self.repo_root,
         )
+        if (
+            trial_profile == DOCKER_AGENT_TRIAL_PROFILE
+            and resolved_plane != "remote"
+            and not docker_daemon_reachable()
+        ):
+            raise ValueError(_DOCKER_MISSING_MESSAGE)
         resolved_survey_task_path: str | None = None
         resolved_chat_task_path: str | None = None
         if trial_profile == "json_survey":
@@ -1386,6 +1415,31 @@ class HarborJobService:
         self._maybe_generate_post_run_feedback(job_name)
         self._maybe_schedule_reporting(job_name, self.jobs_dir / job_name)
 
+    def _harbor_exit_error(self, job_name: str, exit_code: int) -> str:
+        """Include the tail of job.log so UI errors are more than 'exit code 1'."""
+        message = "harbor run exited with code {}".format(exit_code)
+        candidates = [
+            self.jobs_dir / job_name / "job.log",
+            self.jobs_dir / job_name / "harbor.log",
+        ]
+        job_dir = self.jobs_dir / job_name
+        if job_dir.is_dir():
+            for path in sorted(job_dir.rglob("*.log")):
+                if path.is_file() and path not in candidates:
+                    candidates.append(path)
+        for path in candidates:
+            try:
+                text = path.read_text(encoding="utf-8", errors="replace").strip()
+            except OSError:
+                continue
+            if not text:
+                continue
+            lines = [line for line in text.splitlines() if line.strip()][-40:]
+            return "{}\n\n{}".format(message, "\n".join(lines))
+        if not docker_daemon_reachable():
+            return "{}\n\n{}".format(message, _DOCKER_MISSING_MESSAGE)
+        return message
+
     def _run_harbor(
         self,
         job_name: str,
@@ -1430,7 +1484,7 @@ class HarborJobService:
 
             self._run_with_trial_host_scoring(job_name, _invoke)
             exit_code = int(held.get("exit_code", 1))
-            error = None if exit_code == 0 else "harbor run exited with code {}".format(exit_code)
+            error = None if exit_code == 0 else self._harbor_exit_error(job_name, exit_code)
             status = "completed" if exit_code == 0 else "failed"
         except Exception as exc:  # noqa: BLE001
             exit_code = 1

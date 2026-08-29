@@ -22,9 +22,13 @@ services:
       DASHSCOPE_API_BASE: ${DASHSCOPE_API_BASE:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       MATRIX_PERSONA_MODEL: ${MATRIX_PERSONA_MODEL:-}
+      MATRIX_REPO_ROOT: ${PWD}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    working_dir: ${PWD}
     volumes:
-      - ./jobs:/app/jobs
-      - ./docker/certs:/app/docker/certs:ro
+      - ${PWD}:${PWD}
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docker/certs:${PWD}/docker/certs:ro
     healthcheck:
       test:
         [

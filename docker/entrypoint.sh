@@ -2,7 +2,16 @@
 # Container entrypoint: refresh optional corporate CAs, then run Playground or CLI.
 set -euo pipefail
 
-cd /app
+REPO_ROOT="${MATRIX_REPO_ROOT:-/app}"
+if [[ ! -f "${REPO_ROOT}/pyproject.toml" ]]; then
+  REPO_ROOT="/app"
+fi
+cd "${REPO_ROOT}"
+
+if [[ -d /app/application/playground/frontend/dist && ! -f "${REPO_ROOT}/application/playground/frontend/dist/index.html" ]]; then
+  mkdir -p "${REPO_ROOT}/application/playground/frontend/dist"
+  cp -a /app/application/playground/frontend/dist/. "${REPO_ROOT}/application/playground/frontend/dist/" || true
+fi
 
 install_extra_certs() {
   local src="$1"
@@ -23,24 +32,25 @@ install_extra_certs() {
   fi
 }
 
+install_extra_certs "${REPO_ROOT}/docker/certs"
 install_extra_certs /app/docker/certs
 install_extra_certs /certs
 
 export SSL_CERT_FILE="${SSL_CERT_FILE:-/etc/ssl/certs/ca-certificates.crt}"
 export REQUESTS_CA_BUNDLE="${REQUESTS_CA_BUNDLE:-$SSL_CERT_FILE}"
 export UV_SYSTEM_CERTS="${UV_SYSTEM_CERTS:-true}"
-export PYTHONPATH="/app:/app/src:/app/environment/runtime:/app/environment/agents:/app/packages/playground/src:/app/application/playground${PYTHONPATH:+:${PYTHONPATH}}"
+export PYTHONPATH="${REPO_ROOT}:${REPO_ROOT}/src:${REPO_ROOT}/environment/runtime:${REPO_ROOT}/environment/agents:${REPO_ROOT}/packages/playground/src:${REPO_ROOT}/application/playground${PYTHONPATH:+:${PYTHONPATH}}"
 export MATRIX_HARBOR_COMMAND="${MATRIX_HARBOR_COMMAND:-python -m harbor.cli.main run}"
 export TOKENIZERS_PARALLELISM="${TOKENIZERS_PARALLELISM:-false}"
 export HOST="${HOST:-0.0.0.0}"
 export PORT="${PORT:-8765}"
 
-mkdir -p /app/jobs
+mkdir -p "${REPO_ROOT}/jobs"
 
-if [[ -f /app/application/playground/.env.local ]]; then
+if [[ -f "${REPO_ROOT}/application/playground/.env.local" ]]; then
   set -a
   # shellcheck disable=SC1091
-  source /app/application/playground/.env.local
+  source "${REPO_ROOT}/application/playground/.env.local"
   set +a
 fi
 
@@ -51,7 +61,7 @@ fi
 
 case "$cmd" in
   playground)
-    cd /app/application/playground
+    cd "${REPO_ROOT}/application/playground"
     exec python -m uvicorn backend.api.app:app \
       --host "$HOST" \
       --port "$PORT" \

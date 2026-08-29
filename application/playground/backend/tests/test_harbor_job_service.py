@@ -4,7 +4,17 @@ from __future__ import annotations
 
 import json
 
-from backend.service.harbor_job_service import HarborJobService, HarborLaunchRecord
+import pytest
+
+from backend.service.harbor_job_service import HarborJobService, HarborLaunchRecord, _DOCKER_MISSING_MESSAGE
+
+
+@pytest.fixture(autouse=True)
+def _assume_docker_reachable(monkeypatch):
+    monkeypatch.setattr(
+        "backend.service.harbor_job_service.docker_daemon_reachable",
+        lambda timeout=2.0: True,
+    )
 
 
 def test_launch_writes_job_config(tmp_path, monkeypatch):
@@ -1086,4 +1096,60 @@ def test_launch_web_cli_stages_shared_web_cli_environment(tmp_path, monkeypatch)
     staged_tomls = list(staged_root.rglob("task.toml"))
     assert staged_tomls
     assert 'application/shared-web-cli' in staged_tomls[0].read_text(encoding="utf-8")
+    service.shutdown()
+
+
+def test_launch_docker_agent_requires_daemon(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        "backend.service.harbor_job_service.docker_daemon_reachable",
+        lambda timeout=2.0: False,
+    )
+    repo = tmp_path
+    jobs_dir = repo / "jobs"
+    jobs_dir.mkdir()
+    pool = repo / "persona" / "datasets" / "matraix-persona-dev-sample"
+    pool.mkdir(parents=True)
+    (pool / "persona_0001.yaml").write_text(
+        "persona_id: '0001'\nversion: '1.0'\nsource: Nemotron\ndimensions: {}\n",
+        encoding="utf-8",
+    )
+    service = HarborJobService(
+        repo_root=repo,
+        jobs_dir=jobs_dir,
+        generated_configs_dir=repo / "configs" / "jobs" / "application-task-job-recipe",
+        command_runner=lambda *args, **kwargs: 0,
+        harbor_command=("echo", "harbor"),
+    )
+    service._executor = _FakeExecutor()
+    with pytest.raises(ValueError, match="Docker daemon"):
+        service.launch(
+            task_path="application/tasks/example-web-browser-use_laptop-choice",
+            persona_ids=["0001"],
+            persona_pool="persona/datasets/matraix-persona-dev-sample",
+            persona_model="dashscope/deepseek-v4-flash",
+            execution_mode="force_docker",
+            job_name="needs-docker",
+        )
+    service.shutdown()
+
+
+def test_harbor_exit_error_includes_job_log(tmp_path, monkeypatch):
+    repo = tmp_path
+    jobs_dir = repo / "jobs"
+    job_dir = jobs_dir / "failed-job"
+    job_dir.mkdir(parents=True)
+    (job_dir / "job.log").write_text(
+        "pulling playwright\nerror: fetch failed\n",
+        encoding="utf-8",
+    )
+    service = HarborJobService(
+        repo_root=repo,
+        jobs_dir=jobs_dir,
+        generated_configs_dir=repo / "configs",
+        command_runner=lambda *args, **kwargs: 1,
+        harbor_command=("echo", "harbor"),
+    )
+    message = service._harbor_exit_error("failed-job", 1)
+    assert "harbor run exited with code 1" in message
+    assert "fetch failed" in message
     service.shutdown()
