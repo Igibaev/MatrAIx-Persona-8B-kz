@@ -74,3 +74,15 @@ def test_build_json_client_requires_dashscope_key(monkeypatch):
     monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="DASHSCOPE_API_KEY"):
         build_json_client("dashscope/qwen-plus")
+
+
+def test_dashscope_openai_client_kwargs_strips_quoted_key(monkeypatch):
+    monkeypatch.setenv("DASHSCOPE_API_KEY", '"sk-dashscope-test"')
+    monkeypatch.setenv(
+        "DASHSCOPE_API_BASE",
+        "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    )
+    kwargs = dashscope_openai_client_kwargs("dashscope/deepseek-v4-flash")
+    assert kwargs["api_key"] == "sk-dashscope-test"
+    assert kwargs["base_url"].endswith("dashscope-intl.aliyuncs.com/compatible-mode/v1")
+    assert kwargs["model"] == "deepseek-v4-flash"

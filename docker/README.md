@@ -91,7 +91,17 @@ DASHSCOPE_API_KEY=sk-...
 MATRIX_PERSONA_MODEL=dashscope/deepseek-v4-flash
 ```
 
-Then `bash docker/up.sh` and pick **DeepSeek V4 Flash** in Playground (it should already be the default). If DashScope returns a region/endpoint error, set `DASHSCOPE_API_BASE` to the compatible-mode URL for your key (intl vs cn).
+Then `bash docker/up.sh` and pick **DeepSeek V4 Flash** in Playground (it should already be the default).
+
+HTTP **401 / invalid_api_key** almost always means the key and the URL do not match:
+
+- Key from [Model Studio international](https://modelstudio.console.aliyun.com/) → keep  
+  `DASHSCOPE_API_BASE=https://dashscope-intl.aliyuncs.com/compatible-mode/v1`
+- Key from mainland China console →  
+  `DASHSCOPE_API_BASE=https://dashscope.aliyuncs.com/compatible-mode/v1`
+- A key from `platform.deepseek.com` will not work here.
+
+After editing `.env`, restart the container (`Ctrl-C`, then `bash docker/up.sh`). Do not wrap the key in quotes.
 
 ## What this stack is
 

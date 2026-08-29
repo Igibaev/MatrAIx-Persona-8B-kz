@@ -19,7 +19,23 @@ from playground.openai_client import (
 )
 
 DASHSCOPE_DEFAULT_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+DASHSCOPE_INTL_DEFAULT_BASE_URL = (
+    "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+)
 OPENROUTER_DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+_PLACEHOLDER_API_KEYS = frozenset(
+    {
+        "sk-your-dashscope-key-here",
+        "sk-your-key-here",
+        "sk-...",
+        "sk-ant-your-key-here",
+    }
+)
+
+
+def _clean_secret_env(name: str) -> str:
+    """Read an env var and strip whitespace / wrapping quotes from ``.env`` files."""
+    return (os.environ.get(name) or "").strip().strip("'").strip('"')
 
 
 def dashscope_model_id(model: str) -> str:
@@ -32,16 +48,19 @@ def dashscope_model_id(model: str) -> str:
 
 def dashscope_openai_client_kwargs(model: str) -> Dict[str, str]:
     """OpenAI SDK kwargs for Alibaba DashScope compatible-mode chat."""
-    api_key = (os.environ.get("DASHSCOPE_API_KEY") or "").strip()
-    if not api_key:
+    api_key = _clean_secret_env("DASHSCOPE_API_KEY")
+    if not api_key or api_key in _PLACEHOLDER_API_KEYS:
         raise RuntimeError(
-            "DASHSCOPE_API_KEY is required for persona model {!r}".format(model)
+            "DASHSCOPE_API_KEY is required for persona model {!r}. "
+            "Use a real Alibaba Model Studio key (not platform.deepseek.com). "
+            "International keys need DASHSCOPE_API_BASE="
+            "{}".format(model, DASHSCOPE_INTL_DEFAULT_BASE_URL)
         )
     base_url = (
-        os.environ.get("DASHSCOPE_API_BASE")
-        or os.environ.get("LLM_BASE_URL")
+        _clean_secret_env("DASHSCOPE_API_BASE")
+        or _clean_secret_env("LLM_BASE_URL")
         or DASHSCOPE_DEFAULT_BASE_URL
-    ).strip()
+    )
     return {
         "model": dashscope_model_id(model),
         "api_key": api_key,
