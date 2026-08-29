@@ -58,7 +58,7 @@ def test_preflight_required_vs_optional_contract(client):
     by_name = {c["name"]: c for c in body["checks"]}
     required = {name for name, check in by_name.items() if not check.get("optional")}
     optional = {name for name, check in by_name.items() if check.get("optional")}
-    assert required == {"Model credentials", "Survey forms", "Web tasks"}
+    assert required == {"Model credentials", "Survey forms"}
     assert {
         "OpenAI credentials",
         "Anthropic credentials",
@@ -69,6 +69,7 @@ def test_preflight_required_vs_optional_contract(client):
         "Meal planning",
         "Acme support API",
         "Acme MCP support",
+        "Web tasks",
         "Docker",
         "use.computer API",
         "Smart attribute match (local embed)",
