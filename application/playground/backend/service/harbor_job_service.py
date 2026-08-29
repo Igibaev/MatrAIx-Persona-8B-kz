@@ -1107,7 +1107,9 @@ class HarborJobService:
 
         task_slug = _slug(Path(task_path).name)
         resolved_job_name = job_name or "pg-{}-{}".format(task_slug, uuid.uuid4().hex[:8])
-        model = persona_model or default_persona_model()
+        from matraix.provider_credentials import canonicalize_persona_model
+
+        model = canonicalize_persona_model(persona_model or default_persona_model())
         trial_profile = resolve_trial_profile(
             task_path,
             mode=execution_mode,

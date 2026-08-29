@@ -32,8 +32,11 @@ def test_collect_run_env_exports_chat() -> None:
 
 def test_export_hint_lines_are_provider_aware() -> None:
     assert export_hint_lines("openai/gpt-4o-mini") == ["export OPENAI_API_KEY=..."]
-    assert export_hint_lines("dashscope/deepseek-v3.2") == [
+    assert export_hint_lines("dashscope/qwen-plus") == [
         "export DASHSCOPE_API_KEY=..."
+    ]
+    assert export_hint_lines("dashscope/deepseek-v4-flash") == [
+        "export DEEPSEEK_API_KEY=..."
     ]
     assert export_hint_lines("deepseek/deepseek-v4-flash") == [
         "export DEEPSEEK_API_KEY=..."

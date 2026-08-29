@@ -58,9 +58,9 @@ CLI wrapper agents (`persona-claude-code`, …) pass `-m` through to the same fi
 Supported persona models in Playground include Anthropic (`anthropic/claude-*`),
 OpenAI (`openai/gpt-4o*`), official DeepSeek (`deepseek/deepseek-v4-flash`,
 `deepseek/deepseek-v4-pro`), and DashScope OpenAI-compatible models
-(`dashscope/qwen3.6-plus-2026-04-02`, `dashscope/qwen3.7-max`,
-`dashscope/deepseek-v4-flash`, `dashscope/deepseek-v4-pro`, …). Set
-`DEEPSEEK_API_KEY` (and optional `DEEPSEEK_API_BASE`) when using `deepseek/*`.
+(`dashscope/qwen3.6-plus-2026-04-02`, `dashscope/qwen3.7-max`, …).
+Leftover `dashscope/deepseek-*` ids are rewritten to official DeepSeek.
+Set `DEEPSEEK_API_KEY` (and optional `DEEPSEEK_API_BASE`) when using `deepseek/*`.
 Set `DASHSCOPE_API_KEY` (and optional `DASHSCOPE_API_BASE`) when using
 `dashscope/*` — the same `-m` value applies to auto survey/chat and Docker
 web/CUA agents. OpenRouter models include

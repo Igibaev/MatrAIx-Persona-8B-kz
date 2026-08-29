@@ -1,4 +1,5 @@
 from matraix.provider_credentials import (
+    canonicalize_persona_model,
     format_credential_preflight,
     resolve_provider_credential,
 )
@@ -13,7 +14,7 @@ def test_resolve_openai_and_dashscope(monkeypatch) -> None:
     assert openai.env_var == "OPENAI_API_KEY"
     assert openai.present is False
     monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-test")
-    dash = resolve_provider_credential("dashscope/deepseek-v3.2")
+    dash = resolve_provider_credential("dashscope/qwen-plus")
     assert dash.provider == "DashScope"
     assert dash.env_var == "DASHSCOPE_API_KEY"
     assert dash.present is True
@@ -22,6 +23,20 @@ def test_resolve_openai_and_dashscope(monkeypatch) -> None:
     assert official.provider == "DeepSeek"
     assert official.env_var == "DEEPSEEK_API_KEY"
     assert official.present is True
+    aliased = resolve_provider_credential("dashscope/deepseek-v4-flash")
+    assert aliased.provider == "DeepSeek"
+    assert aliased.env_var == "DEEPSEEK_API_KEY"
+    assert aliased.model_name == "deepseek/deepseek-v4-flash"
+
+
+def test_canonicalize_dashscope_deepseek_to_official() -> None:
+    assert (
+        canonicalize_persona_model("dashscope/deepseek-v4-flash")
+        == "deepseek/deepseek-v4-flash"
+    )
+    assert canonicalize_persona_model("deepseek/deepseek-v4-pro") == (
+        "deepseek/deepseek-v4-pro"
+    )
 
 
 def test_resolve_anthropic_default_and_bare_model() -> None:

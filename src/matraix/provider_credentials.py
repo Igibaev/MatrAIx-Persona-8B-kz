@@ -11,6 +11,20 @@ import os
 from dataclasses import dataclass
 
 
+def canonicalize_persona_model(model_name: str) -> str:
+    """Map leftover DashScope DeepSeek ids onto the official DeepSeek API.
+
+    ``dashscope/deepseek-v4-flash`` is Alibaba Model Studio, not
+    ``platform.deepseek.com``. Playground used to advertise that id as
+    "DeepSeek V4 Flash"; stored ``.env`` / UI values still send it. Rewrite
+    those ids so Survey talks to ``api.deepseek.com``.
+    """
+    value = (model_name or "").strip()
+    if value.lower().startswith("dashscope/deepseek-"):
+        return "deepseek/" + value.split("/", 1)[1]
+    return value
+
+
 @dataclass(frozen=True)
 class ProviderCredential:
     """Resolved provider + credential env var for a persona ``model_name``."""
@@ -26,7 +40,7 @@ class ProviderCredential:
 
 def resolve_provider_credential(model_name: str) -> ProviderCredential:
     """Infer the credential env var for a Harbor/MatrAIx ``model_name`` string."""
-    value = (model_name or "").strip() or "anthropic/claude-sonnet-4-6"
+    value = canonicalize_persona_model(model_name) or "anthropic/claude-sonnet-4-6"
     lowered = value.lower()
 
     if lowered.startswith("openai/") or lowered.startswith("gpt-"):

@@ -219,7 +219,9 @@ def build_tool_step_client(
         openrouter_openai_client_kwargs,
     )
 
-    value = (model or "openai/gpt-4o-mini").strip()
+    from matraix.provider_credentials import canonicalize_persona_model
+
+    value = canonicalize_persona_model(model or "openai/gpt-4o-mini")
     if value.startswith("anthropic/"):
         proxy_base = (
             os.environ.get("OPENAI_BASE_URL") or os.environ.get("OPENAI_API_BASE") or ""

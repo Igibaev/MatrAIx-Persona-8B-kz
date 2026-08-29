@@ -95,7 +95,10 @@ Get the key at [platform.deepseek.com](https://platform.deepseek.com). The clien
 
 `DASHSCOPE_API_BASE=https://dashscope-intl.aliyuncs.com/compatible-mode/v1` is **Alibaba Model Studio** (Singapore). That is a different company, a different key, and a different host. A DashScope key will 401 against `api.deepseek.com`, and a DeepSeek key will 401 against DashScope.
 
-If you already created `.env` with the old DashScope defaults, replace those three lines and restart (`Ctrl-C`, then `bash docker/up.sh`). Do not wrap the key in quotes.
+`bash docker/up.sh` rewrites an old `.env` that still has
+`MATRIX_PERSONA_MODEL=dashscope/deepseek-v4-flash` onto official DeepSeek. A key
+already sitting in `DASHSCOPE_API_KEY` is copied to `DEEPSEEK_API_KEY`. Do not
+wrap the key in quotes.
 
 ## What this stack is
 

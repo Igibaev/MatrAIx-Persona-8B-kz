@@ -15,6 +15,61 @@ if [[ ! -f .env && -f .env.example ]]; then
   echo "[docker/up] created .env from .env.example — add API keys for real runs"
 fi
 
+rewrite_official_deepseek_env() {
+  local file="$1"
+  [[ -f "$file" ]] || return 0
+  local tmp
+  tmp="$(mktemp)"
+  if python3 - "$file" "$tmp" <<'PY'
+from pathlib import Path
+import sys
+
+src, dest = Path(sys.argv[1]), Path(sys.argv[2])
+lines = src.read_text(encoding="utf-8").splitlines(True)
+out = []
+deepseek_key = ""
+dashscope_key = ""
+changed = False
+for line in lines:
+    stripped = line.strip()
+    if stripped.startswith("DEEPSEEK_API_KEY="):
+        deepseek_key = stripped.split("=", 1)[1].strip().strip("'").strip('"')
+    elif stripped.startswith("DASHSCOPE_API_KEY="):
+        dashscope_key = stripped.split("=", 1)[1].strip().strip("'").strip('"')
+    if stripped.startswith("MATRIX_PERSONA_MODEL=dashscope/deepseek-"):
+        model = stripped.split("=", 1)[1]
+        line = "MATRIX_PERSONA_MODEL=deepseek/" + model.split("/", 1)[1] + "\n"
+        changed = True
+    out.append(line)
+if not deepseek_key and dashscope_key:
+    replaced = False
+    rewritten = []
+    for line in out:
+        if line.strip().startswith("DEEPSEEK_API_KEY="):
+            rewritten.append(f"DEEPSEEK_API_KEY={dashscope_key}\n")
+            replaced = True
+        else:
+            rewritten.append(line)
+    if not replaced:
+        rewritten.append(f"DEEPSEEK_API_KEY={dashscope_key}\n")
+    out = rewritten
+    changed = True
+if changed:
+    dest.write_text("".join(out), encoding="utf-8")
+    raise SystemExit(0)
+raise SystemExit(1)
+PY
+  then
+    mv "$tmp" "$file"
+    echo "[docker/up] updated $file to official DeepSeek (api.deepseek.com)"
+  else
+    rm -f "$tmp"
+  fi
+}
+
+rewrite_official_deepseek_env "$ROOT/.env"
+rewrite_official_deepseek_env "$ROOT/application/playground/.env.local"
+
 if [[ -f .env ]]; then
   set -a
   # shellcheck disable=SC1091
@@ -70,9 +125,11 @@ if [[ -z "${LLM_API_KEY:-}" && -n "${DEEPSEEK_API_KEY:-}" ]]; then
 elif [[ -z "${LLM_API_KEY:-}" && -n "${DASHSCOPE_API_KEY:-}" ]]; then
   export LLM_API_KEY="$DASHSCOPE_API_KEY"
 fi
-if [[ "${MATRIX_PERSONA_MODEL:-}" == dashscope/deepseek* && -z "${DEEPSEEK_API_KEY:-}" ]]; then
-  echo "[docker/up] MATRIX_PERSONA_MODEL=${MATRIX_PERSONA_MODEL} uses Alibaba DashScope."
-  echo "            Official DeepSeek is DEEPSEEK_API_KEY + deepseek/deepseek-v4-flash"
+if [[ "${MATRIX_PERSONA_MODEL:-}" == dashscope/deepseek* ]]; then
+  export MATRIX_PERSONA_MODEL="deepseek/${MATRIX_PERSONA_MODEL#dashscope/}"
+fi
+if [[ -z "${DEEPSEEK_API_KEY:-}" && -n "${DASHSCOPE_API_KEY:-}" ]]; then
+  export DEEPSEEK_API_KEY="$DASHSCOPE_API_KEY"
 fi
 
 if [[ "${USE_PREBUILT_FRONTEND}" == "1" && ! -d application/playground/frontend/dist ]]; then

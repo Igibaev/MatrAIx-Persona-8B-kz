@@ -23,7 +23,7 @@ services:
       DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
       DASHSCOPE_API_BASE: ${DASHSCOPE_API_BASE:-https://dashscope-intl.aliyuncs.com/compatible-mode/v1}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
-      MATRIX_PERSONA_MODEL: ${MATRIX_PERSONA_MODEL:-}
+      MATRIX_PERSONA_MODEL: ${MATRIX_PERSONA_MODEL:-deepseek/deepseek-v4-flash}
       MATRIX_REPO_ROOT: ${PWD}
       LLM_API_KEY: ${LLM_API_KEY:-}
     working_dir: ${PWD}

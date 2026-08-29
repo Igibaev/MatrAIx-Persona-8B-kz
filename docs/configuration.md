@@ -120,7 +120,7 @@ The **persona LLM** is separate from the chat sidecar backend (e.g., `MATRIX_CHA
 - **OpenAI:** `openai/gpt-4o-mini`, `openai/gpt-4o`, etc.
 - **Google Gemini:** `google/gemini-2.5-pro` (with `persona-gemini-cli`)
 - **DeepSeek (official):** `deepseek/deepseek-v4-flash`, `deepseek/deepseek-v4-pro`. Set `DEEPSEEK_API_KEY`; endpoint defaults to `https://api.deepseek.com`.
-- **DashScope (Alibaba):** `dashscope/qwen3.7-max`, `dashscope/deepseek-v4-flash`, `dashscope/deepseek-v4-pro`, etc.
+- **DashScope (Alibaba):** `dashscope/qwen3.7-max`, `dashscope/qwen-plus`, etc. Leftover `dashscope/deepseek-*` ids rewrite to official DeepSeek.
 - **OpenRouter:** `openrouter/z-ai/glm-4.7`, `openrouter/anthropic/claude-haiku-4.5`, etc.
 
 #### OpenRouter

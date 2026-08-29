@@ -341,8 +341,8 @@ def test_config_options(client):
     assert "dashscope/qwen3.6-plus-2026-04-02" in persona_model_values
     assert "deepseek/deepseek-v4-flash" in persona_model_values
     assert "deepseek/deepseek-v4-pro" in persona_model_values
-    assert "dashscope/deepseek-v4-flash" in persona_model_values
-    assert "dashscope/deepseek-v4-pro" in persona_model_values
+    assert "dashscope/deepseek-v4-flash" not in persona_model_values
+    assert "dashscope/deepseek-v4-pro" not in persona_model_values
     assert "openrouter/z-ai/glm-4.7" in persona_model_values
     assert "openrouter/anthropic/claude-haiku-4.5" in persona_model_values
 

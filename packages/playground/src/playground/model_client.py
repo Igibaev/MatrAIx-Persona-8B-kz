@@ -10,6 +10,7 @@ from typing import Any, Dict, Optional
 # 1200 truncates mid-JSON; keep headroom once the system prompt already carries the
 # full 1290-dim persona profile + questionnaire.
 from matraix.persona_agent_context import SURVEY_MAX_OUTPUT_TOKENS as ANTHROPIC_JSON_MAX_TOKENS
+from matraix.provider_credentials import canonicalize_persona_model
 from playground.llm_usage import JsonCompletion, usage_from_anthropic_payload
 from playground.openai_client import (
     DEFAULT_REQUEST_TIMEOUT_SECONDS,
@@ -50,7 +51,9 @@ def deepseek_model_id(model: str) -> str:
 
 def deepseek_openai_client_kwargs(model: str) -> Dict[str, str]:
     """OpenAI SDK kwargs for the official DeepSeek chat API."""
-    api_key = _clean_secret_env("DEEPSEEK_API_KEY")
+    api_key = _clean_secret_env("DEEPSEEK_API_KEY") or _clean_secret_env(
+        "DASHSCOPE_API_KEY"
+    )
     if not api_key or api_key in _PLACEHOLDER_API_KEYS:
         raise RuntimeError(
             "DEEPSEEK_API_KEY is required for persona model {!r}. "
@@ -242,7 +245,7 @@ def _llm_request_timeout_seconds() -> float:
 
 def build_json_client(model: str, *, temperature: float = 0.7) -> Any:
     """Return a JSON-mode client for a configured persona model string."""
-    value = (model or "openai/gpt-4o-mini").strip()
+    value = canonicalize_persona_model(model or "openai/gpt-4o-mini")
     timeout_seconds = _llm_request_timeout_seconds()
     if value.startswith("anthropic/"):
         if _llm_proxy_base_url():
