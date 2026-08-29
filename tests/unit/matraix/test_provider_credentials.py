@@ -1,5 +1,6 @@
 from matraix.provider_credentials import (
     canonicalize_persona_model,
+    credential_env_templates,
     format_credential_preflight,
     resolve_provider_credential,
 )
@@ -27,6 +28,13 @@ def test_resolve_openai_and_dashscope(monkeypatch) -> None:
     assert aliased.provider == "DeepSeek"
     assert aliased.env_var == "DEEPSEEK_API_KEY"
     assert aliased.model_name == "deepseek/deepseek-v4-flash"
+
+
+def test_credential_env_templates_for_deepseek() -> None:
+    env = credential_env_templates("dashscope/deepseek-v4-flash")
+    assert env["DEEPSEEK_API_KEY"] == "${DEEPSEEK_API_KEY}"
+    assert "LLM_API_KEY" in env
+    assert "DEEPSEEK_API_BASE" in env
 
 
 def test_canonicalize_dashscope_deepseek_to_official() -> None:

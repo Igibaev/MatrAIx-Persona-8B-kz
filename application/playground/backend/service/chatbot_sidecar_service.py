@@ -78,6 +78,14 @@ _SIDECAR_SPECS: dict[str, SidecarSpec] = {
 
 
 def _default_health_url(spec: SidecarSpec) -> str:
+    from playground.inprocess.chatbot_shared_sidecar import (
+        running_inside_docker,
+        shared_spec_for_service,
+    )
+
+    shared = shared_spec_for_service(spec.service_name or "")
+    if running_inside_docker() and shared is not None:
+        return "http://{}:{}".format(shared.service_name, shared.container_port)
     return "http://127.0.0.1:{}".format(spec.host_port)
 
 
@@ -227,6 +235,15 @@ def start_sidecar(application_id: str, *, repo_root: Path | None = None) -> dict
         spec.service_name,
     ]
     compose_timeout = 900 if application_id == "finance_openbb" else 300
+    compose_env = os.environ.copy()
+    if not compose_env.get("OPENAI_API_KEY") and compose_env.get("DEEPSEEK_API_KEY"):
+        compose_env["OPENAI_API_KEY"] = compose_env["DEEPSEEK_API_KEY"]
+        compose_env.setdefault(
+            "OPENAI_BASE_URL",
+            compose_env.get("DEEPSEEK_API_BASE") or "https://api.deepseek.com",
+        )
+        compose_env.setdefault("MEAL_PLAN_MODEL", "deepseek-v4-flash")
+        compose_env.setdefault("FINANCE_AGENT_MODEL", "deepseek-v4-flash")
     result = subprocess.run(
         command,
         cwd=root,
@@ -234,6 +251,7 @@ def start_sidecar(application_id: str, *, repo_root: Path | None = None) -> dict
         text=True,
         timeout=compose_timeout,
         check=False,
+        env=compose_env,
     )
     if result.returncode != 0:
         detail = (result.stderr or result.stdout or "").strip()

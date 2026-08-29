@@ -38,6 +38,22 @@ class ProviderCredential:
         return bool((os.environ.get(self.env_var) or "").strip())
 
 
+def credential_env_templates(model_name: str) -> dict[str, str]:
+    """Harbor ``agents[].env`` templates so Docker trials inherit host keys."""
+    cred = resolve_provider_credential(model_name)
+    templates = {cred.env_var: "${" + cred.env_var + "}"}
+    if cred.env_var == "DEEPSEEK_API_KEY":
+        templates["DEEPSEEK_API_BASE"] = "${DEEPSEEK_API_BASE:-https://api.deepseek.com}"
+        templates["LLM_API_KEY"] = "${DEEPSEEK_API_KEY}"
+        templates["LLM_BASE_URL"] = "${DEEPSEEK_API_BASE:-https://api.deepseek.com}"
+    elif cred.env_var == "DASHSCOPE_API_KEY":
+        templates["DASHSCOPE_API_BASE"] = (
+            "${DASHSCOPE_API_BASE:-https://dashscope.aliyuncs.com/compatible-mode/v1}"
+        )
+        templates["LLM_API_KEY"] = "${DASHSCOPE_API_KEY}"
+    return templates
+
+
 def resolve_provider_credential(model_name: str) -> ProviderCredential:
     """Infer the credential env var for a Harbor/MatrAIx ``model_name`` string."""
     value = canonicalize_persona_model(model_name) or "anthropic/claude-sonnet-4-6"

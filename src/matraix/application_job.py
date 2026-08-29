@@ -9,6 +9,7 @@ from typing import Any
 import yaml
 
 from matraix.persona_agent_context import apply_persona_context_to_agent_spec
+from matraix.provider_credentials import credential_env_templates
 from matraix.persona_job import (
     load_manifest,
     sample_personas,
@@ -222,14 +223,17 @@ def build_application_job_config(
     job_spec = spec.get("job", {})
     job_slug = spec.get("name", "application-task-job")
 
+    model_name = str(agent_spec.get("model_name") or "")
+    agent_env = credential_env_templates(model_name)
     agents = [
         apply_persona_context_to_agent_spec(
             {
                 "name": agent_spec["name"],
                 "model_name": agent_spec["model_name"],
                 "kwargs": {"persona_path": entry["path"]},
+                **({"env": dict(agent_env)} if agent_env else {}),
             },
-            model_name=str(agent_spec.get("model_name") or ""),
+            model_name=model_name,
         )
         for entry in chosen
     ]

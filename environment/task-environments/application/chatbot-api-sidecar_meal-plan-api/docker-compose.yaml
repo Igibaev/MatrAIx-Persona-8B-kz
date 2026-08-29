@@ -9,6 +9,9 @@ services:
       context: ./meal-plan-api
     environment:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_API_BASE: ${DEEPSEEK_API_BASE:-https://api.deepseek.com}
       MEAL_PLAN_LLM: ${MEAL_PLAN_LLM:-}
       MEAL_PLAN_MODEL: ${MEAL_PLAN_MODEL:-gpt-4o-mini}
       MEAL_PLAN_LLM_CONCURRENCY: ${MEAL_PLAN_LLM_CONCURRENCY:-32}

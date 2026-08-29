@@ -68,7 +68,11 @@ docker compose run --rm playground matraix --help
 docker compose run --rm playground bash
 ```
 
-Survey/Chat **auto** jobs run in this container once keys are set.
+Survey **auto** jobs run in this container once a key is set. Chat/Web/OS need
+**Docker Desktop** as well: Chat starts a sidecar container; Web/OS start Harbor
+task containers. After this pull, sidecars join the `matraix_playground`
+network so Playground can reach `http://meal-plan-api:8000` (a `127.0.0.1`
+port on the Mac is a different localhost from inside the UI container).
 
 ### Web / OS-app (`harbor run exited with code 1` / `fetch failed`)
 

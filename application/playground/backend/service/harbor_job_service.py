@@ -65,10 +65,11 @@ logger = logging.getLogger(__name__)
 
 DOCKER_AGENT_TRIAL_PROFILE = "docker_agent"
 _DOCKER_MISSING_MESSAGE = (
-    "This Web/OS-app task needs a Docker daemon. Playground cannot run "
+    "This Chat/Web/OS-app task needs a Docker daemon. Playground cannot run "
     "`docker info` (no CLI or no socket). If you started the UI with "
     "`bash docker/up.sh`, pull the latest `testing` branch and restart so "
-    "the compose file mounts /var/run/docker.sock. Survey tasks do not need Docker."
+    "the compose file mounts /var/run/docker.sock and the matraix_playground "
+    "network. Survey tasks do not need Docker."
 )
 
 

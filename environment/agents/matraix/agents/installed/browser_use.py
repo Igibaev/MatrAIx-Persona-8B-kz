@@ -142,6 +142,16 @@ class BrowserUseHarborAgent(BaseInstalledAgent):
             value = self._get_env(key_name)
             if value is not None:
                 env[key_name] = value
+        if self.model_name.startswith("deepseek/"):
+            base_url = (
+                self._get_env("DEEPSEEK_API_BASE")
+                or self._get_env("LLM_BASE_URL")
+                or "https://api.deepseek.com"
+            )
+            env["DEEPSEEK_API_BASE"] = base_url
+            env.setdefault("LLM_BASE_URL", base_url)
+            if self._get_env("DEEPSEEK_API_KEY") and "LLM_API_KEY" not in env:
+                env["LLM_API_KEY"] = self._get_env("DEEPSEEK_API_KEY")  # type: ignore[assignment]
 
         if not any(
             self._get_env(name)
