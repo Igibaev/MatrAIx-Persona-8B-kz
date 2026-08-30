@@ -1,0 +1,84 @@
+# MatrAIx — сводка проекта для LLM-контекста
+
+## Что это
+**MatrAIx** — инфраструктура для тестирования AI-систем и интерактивных продуктов
+на популяции симулированных пользователей ("персон"), а не на одном обобщённом
+юзере. Вместо реальных людей продукт прогоняется через LLM-агентов,
+инстанциированных из семплированных записей персон, по воспроизводимым задачам
+в четырёх средах: **Survey** (опросы), **AI Chatbot**, **Web**, **App**
+(нативные desktop/mobile, включая macOS и iOS).
+
+Название — отсылка к "Матрице": симулированный мир для исследования и
+стресс-тестирования, **не замена** данным от реальных людей.
+
+Статус: научный проект (Harvard/MIT-аффилиация), есть arXiv-препринт
+(arXiv:2608.04205, "MatrAIx: Simulating the World with 8.3 Billion Persona
+Agents"), открытый датасет Persona 1M на Hugging Face, лицензия MIT.
+
+## Ключевая архитектура
+- **Схема персон**: 1290 категориальных измерений (демография, психология,
+  способности, поведение).
+- **Персоны**: синтетическая генерация с учётом зависимостей между полями +
+  заземление на реальных данных ("evidence-aware human grounding").
+  Публичный релиз — детерминированный quality-filtered корсет из **1M персон**
+  (Hugging Face: `MatrAIx2026/MatrAIx_Persona_1M_Public_Release`).
+- **Задачи (tasks)**: определены контрактами в `application/task-spec/`,
+  запускаются через раннер "Matraix Playground" / Harbor runtime.
+- **Телеметрия и верификация**: общая система логирования + верификаторы,
+  привязанные к задачам, связывают отдельные ответы/траектории агентов с
+  выводами на уровне подгрупп и популяции.
+
+## Структура репозитория
+```
+persona/         Схема, датасеты, пайплайны synthesis/curation/validation
+application/     tasks/ (survey/chat/web/os-app), task-spec/, playground/ (UI), scripts/
+environment/     runtime, персона-агенты, docker-окружения задач, adapters
+packages/        playground, rewardkit, harbor-langsmith
+apps/viewer/     фронтенд для `harbor view`
+configs/jobs/    YAML job-рецепты
+docs/            Handbook (docs/README.md — точка входа)
+src/matraix/     Python-пакет, CLI entrypoint
+tests/           тесты
+jobs/            локальные результаты запусков (gitignored)
+```
+
+## Технологии
+- Python 3.12, менеджер пакетов **uv**.
+- CLI: `matraix` (свой) + `harbor`/`hr`/`hb` (runtime под капотом).
+- Backend: FastAPI + uvicorn (Playground API), pydantic, litellm (мультипровайдерный доступ к LLM), claude-agent-sdk, supabase.
+- Frontend Playground: Node.js 20+ (npm ci / npm run dev, порт 5173).
+- Docker нужен для задач Web и OS-app (GUI-агенты, компьютерное управление).
+- Датасеты через `datasets`/`huggingface-hub`.
+
+## Как запускается (кратко)
+```bash
+uv venv --python 3.12
+uv pip install -e .
+uv run matraix run -c configs/jobs/<recipe>.yaml
+uv run matraix results <job>
+```
+Smoke-тесты без API-ключа:
+- без Docker: `uv run matraix smoke application/tasks/example-survey_product-feedback`
+- с Docker: `uv run matraix run -c configs/jobs/example-job-recipe/harbor-smoke-local.yaml`
+
+API-ключи моделей задаются через `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` и т.д.
+(см. `docs/environment/agents.md`).
+
+Разработка новой задачи: копируется `application/tasks/example-*`, правится
+`task.toml`/`instruction.md`/`input/`/verifier, задача регистрируется для
+Playground.
+
+## Важные ссылки/файлы для ориентации
+- `README.md` — общий обзор, установка, quickstart.
+- `docs/README.md` — Handbook, три "столпа": Persona / Application / Environment.
+- `application/task-spec/README.md` — контракты задач.
+- `pyproject.toml` — зависимости и точки входа CLI.
+- `CITATION.cff` — авторы (Li, Xiaomin и др.), arXiv 2608.04205.
+
+## На что обратить внимание при работе с кодом
+- Это research-инфраструктура с многослойной архитектурой (persona schema →
+  task contracts → runtime/agents → telemetry/reporting), не типичный
+  веб-проект — изменения часто затрагивают несколько слоёв сразу.
+- In-repo сэмпл персон (`matraix-persona-dev-sample`, ~200) — только для smoke-
+  тестов, не для реальных прогонов (нужен полный Persona 1M с Hugging Face).
+- Windows поддерживается только через WSL2 (таск-верификаторы требуют bash).
