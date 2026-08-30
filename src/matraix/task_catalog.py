@@ -121,6 +121,18 @@ APPLICATION_TASK_METADATA: dict[str, dict[str, object]] = {
             "subscription pricing",
         ],
     },
+    "example-survey-ru_kaspi-app-feedback": {
+        "type": "survey",
+        "domain": DOMAIN_FINANCE,
+        "tags": [
+            "Kaspi.kz",
+            "Kazakhstan",
+            "Russian language",
+            "superapp",
+            "markdown import",
+            "CIS localization",
+        ],
+    },
     "example-web-browser-use_laptop-choice": {
         "type": "web",
         "domain": DOMAIN_COMMERCE_RETAIL,

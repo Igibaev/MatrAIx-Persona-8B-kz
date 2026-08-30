@@ -1,0 +1,70 @@
+schemaVersion: '1.0'
+id: example-survey-ru_kaspi-app-feedback
+title: Обратная связь по мобильному приложению Kaspi.kz
+description: Опрос о частоте использования, восприятии и готовности рекомендовать
+  супераппликацию Kaspi.kz — пример для демонстрации импорта опросов из Markdown на
+  русском языке.
+askRationale: true
+questions:
+- id: q1
+  prompt: Как часто вы пользуетесь приложением Kaspi.kz?
+  type: single_choice
+  required: true
+  options:
+  - id: q1_opt1
+    label: Каждый день
+  - id: q1_opt2
+    label: Несколько раз в неделю
+  - id: q1_opt3
+    label: Раз в неделю или реже
+  - id: q1_opt4
+    label: Не пользуюсь вообще
+- id: q2
+  prompt: Какими продуктами Kaspi вы пользуетесь чаще всего?
+  type: multi_choice
+  required: true
+  options:
+  - id: q2_opt1
+    label: Kaspi Pay (переводы и платежи)
+  - id: q2_opt2
+    label: Kaspi Магазин (маркетплейс)
+  - id: q2_opt3
+    label: Kaspi Депозит (накопления)
+  - id: q2_opt4
+    label: Kaspi Кредит (рассрочка/кредит)
+  - id: q2_opt5
+    label: Kaspi Путешествия
+- id: q3
+  prompt: Что вам больше всего нравится в приложении Kaspi.kz?
+  type: free_text
+  required: true
+- id: q4
+  prompt: Что вас больше всего раздражает или что стоило бы улучшить?
+  type: free_text
+  required: true
+- id: q5
+  prompt: Насколько удобным вы считаете интерфейс приложения?
+  type: likert
+  required: true
+  minValue: 1
+  maxValue: 10
+- id: q6
+  prompt: Насколько вероятно, что вы порекомендуете Kaspi.kz друзьям или знакомым?
+  type: likert
+  required: true
+  minValue: 0
+  maxValue: 10
+- id: q7
+  prompt: Если бы появился аналогичный супераппликейшн от другого банка с таким же
+    набором функций, вы бы...
+  type: single_choice
+  required: true
+  options:
+  - id: q7_opt1
+    label: Точно остались с Kaspi
+  - id: q7_opt2
+    label: Скорее остались с Kaspi, но присмотрелись бы к альтернативе
+  - id: q7_opt3
+    label: Скорее перешли бы на альтернативу
+  - id: q7_opt4
+    label: Точно перешли бы на альтернативу

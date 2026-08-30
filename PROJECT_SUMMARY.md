@@ -75,6 +75,21 @@ Playground.
 - `pyproject.toml` — зависимости и точки входа CLI.
 - `CITATION.cff` — авторы (Li, Xiaomin и др.), arXiv 2608.04205.
 
+## Локальные доработки в этом форке (СНГ/Казахстан)
+
+- `uv run matraix survey-from-md <source.md> --out application/tasks/<slug>` —
+  генерирует полноценный survey-таск (task.toml, questionnaire.yaml,
+  persona_strategy.json, verifier, oracle-решение) из простого Markdown-файла
+  с YAML front matter и заголовками `## <вопрос> [<тип>]`. Контракт формата и
+  парсер — `src/matraix/survey_md.py`; CLI-обёртка —
+  `application/scripts/build_task_from_md.py`. Документация: раздел
+  «Быстрый способ: из Markdown» в `docs/application/task-guide.md`.
+- Референсная русскоязычная задача: `application/tasks/example-survey-ru_kaspi-app-feedback/`
+  (сгенерирована из `examples/surveys/kaspi-app-feedback.ru.md` — опрос про
+  Kaspi.kz для аудитории Казахстана), зарегистрирована в Playground.
+- Полный план доработок (локализация персон под КЗ/СНГ, MD-опросы,
+  инвесторская упаковка) — `PROMPT_FOR_ADVANCED_MODEL.md`.
+
 ## На что обратить внимание при работе с кодом
 - Это research-инфраструктура с многослойной архитектурой (persona schema →
   task contracts → runtime/agents → telemetry/reporting), не типичный

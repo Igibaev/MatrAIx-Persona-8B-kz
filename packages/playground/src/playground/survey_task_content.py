@@ -27,6 +27,7 @@ from playground.task_content_bundle import (
 SURVEY_TASK_FOLDER_BY_QUESTIONNAIRE_ID: dict[str, str] = {
     "product_attitudes_v1": "survey_product-attitudes",
     "product_feedback_v1": "example-survey_product-feedback",
+    "example-survey-ru_kaspi-app-feedback": "example-survey-ru_kaspi-app-feedback",
     "software_claude_code_vscode_checkpoints_v1": "survey_claude-code-vscode-checkpoints",
     "finance_robinhood_cortex_digests_v1": "survey_robinhood-cortex-digests",
     "healthcare_cvs_app_prescription_ai_v1": "survey_cvs-prescription-ai",

@@ -236,6 +236,41 @@ def _cmd_smoke(args: argparse.Namespace) -> None:
         sys.exit(1)
 
 
+def _cmd_survey_from_md(args: argparse.Namespace) -> None:
+    from matraix.survey_md import (
+        SurveyMarkdownError,
+        parse_survey_markdown,
+        render_task_bundle,
+    )
+
+    source = Path(args.source).resolve()
+    out_dir = Path(args.out).resolve()
+    if not source.is_file():
+        sys.exit(f"matraix survey-from-md: source file not found: {source}")
+    if out_dir.exists() and any(out_dir.iterdir()) and not args.force:
+        sys.exit(
+            f"matraix survey-from-md: {out_dir} already exists and is not empty. "
+            "Pass --force to overwrite."
+        )
+    try:
+        doc = parse_survey_markdown(source.read_text(encoding="utf-8"), default_id=out_dir.name)
+        written = render_task_bundle(doc, out_dir)
+    except SurveyMarkdownError as exc:
+        sys.exit(f"matraix survey-from-md: {exc}")
+
+    repo_root = find_repo_root(Path.cwd())
+    try:
+        rel_out = out_dir.relative_to(repo_root)
+    except ValueError:
+        rel_out = out_dir
+    print(f"Wrote {len(written)} files to {rel_out}/")
+    for path in written:
+        print(f"  {path.relative_to(out_dir)}")
+    print()
+    print("Smoke test with:")
+    print(f"  uv run matraix smoke {rel_out}")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="matraix",
@@ -357,6 +392,30 @@ def main(argv: list[str] | None = None) -> None:
         help="MatrAIx repository root (default: discovered from cwd)",
     )
 
+    survey_md_parser = subparsers.add_parser(
+        "survey-from-md",
+        help="Build a survey task bundle from a Markdown survey source.",
+        description=(
+            "Parses a Markdown survey (YAML front matter + '## <prompt> [<type>]' "
+            "question headings) and writes a full application/tasks/<slug>/ "
+            "bundle (task.toml, instruction.md, input/questionnaire.yaml, "
+            "persona_strategy.json, reporting.json, tests/, solution/) for the "
+            "shared-survey-form runtime. See src/matraix/survey_md.py for the "
+            "Markdown contract."
+        ),
+    )
+    survey_md_parser.add_argument("source", help="Path to the Markdown survey source")
+    survey_md_parser.add_argument(
+        "--out",
+        required=True,
+        help="Destination task directory (e.g. application/tasks/<slug>)",
+    )
+    survey_md_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite an existing non-empty destination directory",
+    )
+
     args, passthrough = parser.parse_known_args(argv)
     if args.command == "run":
         _cmd_run(args, passthrough)
@@ -368,6 +427,12 @@ def main(argv: list[str] | None = None) -> None:
         if passthrough:
             sys.exit(f"matraix smoke: unrecognized arguments: {' '.join(passthrough)}")
         _cmd_smoke(args)
+    elif args.command == "survey-from-md":
+        if passthrough:
+            sys.exit(
+                f"matraix survey-from-md: unrecognized arguments: {' '.join(passthrough)}"
+            )
+        _cmd_survey_from_md(args)
 
 
 if __name__ == "__main__":

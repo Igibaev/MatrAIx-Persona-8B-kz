@@ -190,6 +190,68 @@ Real application chatbot tasks (`chat_*`) follow the same layout as
 `chatbot-api-sidecar_*` vs `chatbot-mcp-sidecar_*` from the persona-facing
 protocol (see [tasks/README.md](../../application/tasks/README.md)).
 
+## Быстрый способ: из Markdown (survey)
+
+For a survey, you do not have to hand-write `task.toml` / `questionnaire.yaml`.
+Write the instrument once as Markdown and generate the full task bundle:
+
+```bash
+uv run matraix survey-from-md examples/surveys/kaspi-app-feedback.ru.md \
+  --out application/tasks/example-survey-ru_kaspi-app-feedback
+```
+
+(also runnable directly as
+`uv run python application/scripts/build_task_from_md.py <source.md> --out <task-dir>`)
+
+Markdown contract — YAML front matter, then one `## <prompt> [<type>]` heading
+per question (`single_choice` / `multi_choice` read a bullet list of options,
+`open` is free text, `scale N-M` / `nps` are numeric):
+
+```markdown
+---
+title: Обратная связь по мобильному приложению Kaspi.kz
+language: ru
+askRationale: true
+audience:
+  country: [KZ]
+  sampleSize: 30
+---
+
+# Введение
+
+Free-form scenario text shown before question 1 (optional; becomes `input/context.md`).
+
+## Как часто вы пользуетесь Kaspi.kz? [single_choice]
+- Каждый день
+- Несколько раз в неделю
+- Раз в неделю или реже
+
+## Что вам больше всего нравится? [open]
+
+## Насколько удобным вы считаете интерфейс? [scale 1-10]
+
+## Насколько вероятно, что вы порекомендуете нас другу? [nps]
+```
+
+The generator writes `task.toml`, `instruction.md`, `input/questionnaire.yaml`,
+`input/context.md` (when the intro section is non-empty), `persona_strategy.json`,
+`reporting.json`, a generic `solution/solve.sh` oracle, and `tests/` reusing the
+shared survey verifier — the same bundle you would author by hand for
+`shared-survey-form`. Smoke it immediately:
+
+```bash
+uv run matraix smoke application/tasks/<your-task-name>
+```
+
+`application/tasks/example-survey-ru_kaspi-app-feedback/` (generated from
+`examples/surveys/kaspi-app-feedback.ru.md`) is the reference example — a
+Russian-language survey about Kaspi.kz aimed at a Kazakhstan audience.
+Full parser contract: `src/matraix/survey_md.py`.
+
+After generating the bundle, still add it to
+`APPLICATION_TASK_METADATA` (`src/matraix/task_catalog.py`) and, to surface it
+in Playground, follow the registration steps below.
+
 ## Playground registration
 
 Tasks appear in the Playground only when indexed. After scaffolding,
