@@ -87,6 +87,15 @@ Playground.
 - Референсная русскоязычная задача: `application/tasks/example-survey-ru_kaspi-app-feedback/`
   (сгенерирована из `examples/surveys/kaspi-app-feedback.ru.md` — опрос про
   Kaspi.kz для аудитории Казахстана), зарегистрирована в Playground.
+- Локализация персон под Казахстан/СНГ: `persona/scripts/generate_kz_cohort.py`
+  генерирует поверх существующих (валидных по схеме) персон дополнительный
+  слой `kz_*`-полей (регион РК, этничность, язык дома, религия, доход в
+  тенге, занятость, привычки Kaspi.kz, мессенджер) — без изменения
+  глобальной схемы `dimensions.json`/DAG (это осознанно; см. обоснование и
+  план полноценного расширения схемы в `docs/persona/localization-kz.md`).
+  Готовый сэмпл (40 персон): `persona/datasets/matraix-persona-kz-dev-sample/`.
+  `kz_*`-поля автоматически попадают в промпт агента (раздел "Other
+  attributes") и работают с `matraix results --group-by kz_region`.
 - Полный план доработок (локализация персон под КЗ/СНГ, MD-опросы,
   инвесторская упаковка) — `PROMPT_FOR_ADVANCED_MODEL.md`.
 

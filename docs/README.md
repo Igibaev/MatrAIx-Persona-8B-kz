@@ -25,7 +25,7 @@ uv run --with mkdocs-material mkdocs serve   # http://127.0.0.1:8000
 
 | Pillar | Path | What it covers |
 |--------|------|----------------|
-| **Persona** | [`persona/`](persona/README.md) | Schema, 1M coreset, sampling, [pipeline](persona/pipeline.md), [validation](persona/validation.md) |
+| **Persona** | [`persona/`](persona/README.md) | Schema, 1M coreset, sampling, [pipeline](persona/pipeline.md), [validation](persona/validation.md), [Kazakhstan/CIS localization](persona/localization-kz.md) |
 | **Application** | [`application/`](application/README.md) | Tasks, Playground; **contracts** in [`application/task-spec/`](../application/task-spec/README.md) |
 | **Environment** | [`environment/`](environment/README.md) | Matraix Playground runtime, [agents](environment/agents.md), [web modes](environment/web-interaction.md), [scaling](environment/large-scale-runs.md) |
 

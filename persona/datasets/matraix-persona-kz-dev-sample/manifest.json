@@ -1,0 +1,20 @@
+{
+  "kind": "matraix-persona-kz-dev-sample",
+  "description": "Kazakhstan/CIS overlay cohort for smoke-testing and demos. Not part of the official Persona 1M release. See docs/persona/localization-kz.md for methodology and limitations.",
+  "count": 40,
+  "seed": 7,
+  "schema_version": "1.0",
+  "overlay_version": "kz-overlay-v1",
+  "smoke_persona_id": "kz-0001",
+  "kz_dimension_ids": [
+    "kz_region",
+    "kz_urbanicity",
+    "kz_ethnicity",
+    "kz_home_language",
+    "kz_religion",
+    "kz_income_band_kzt",
+    "kz_employment",
+    "kz_digital_habits_kaspi",
+    "kz_messaging_app"
+  ]
+}
