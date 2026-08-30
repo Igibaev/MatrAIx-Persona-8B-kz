@@ -1,0 +1,122 @@
+schemaVersion: "1.0"
+id: ru_streaming_pricing_v1
+title: Опрос о подписке на «КиноПоток»
+description: Опрос о ценах и тарифах онлайн-кинотеатра «КиноПоток» для рынка СНГ.
+questions:
+  - id: q0
+    prompt: После бесплатного (с рекламой) периода ты реалистично...
+    type: single_choice
+    construct: default_pay_intent
+    required: true
+    options:
+      - id: q0_stay_free_wont_pay
+        label: Останусь на бесплатном тарифе с рекламой. Плачу только если совсем нет другого выхода.
+      - id: q0_pay_when_roi_clear
+        label: Начну с бесплатного, перейду на платный, когда пойму, что оно того стоит.
+      - id: q0_subscribe_paid_launch
+        label: Сразу оформлю платную подписку («Стандарт» или «Семейный»), хочу сервис без ограничений.
+      - id: q0_free_never_decide_tier
+        label: Буду пользоваться бесплатным и вряд ли буду вникать в тарифы.
+      - id: q0_not_interested
+        label: Пропущу остальные вопросы — этот продукт не для меня.
+  - id: q1
+    prompt: "«Стандарт» vs «Семейный» (дороже на ~3 USD/мес)..."
+    type: single_choice
+    construct: tier_receptivity
+    required: true
+    options:
+      - id: q1_reject_both_tiers
+        label: Не буду платить ни за один тариф — платные подписки не по бюджету.
+      - id: q1_standard_after_sustained_use
+        label: Возьму «Стандарт» после того, как долго пользовался(ась) и увидел(а) пользу; «Семейный» не оправдывает разницу в цене.
+      - id: q1_happy_standard_or_family
+        label: Спокойно возьму «Стандарт» или «Семейный» — разница в цене не пугает.
+      - id: q1_wont_compare_tiers
+        label: Не буду тратить время на сравнение тарифов.
+  - id: q2
+    prompt: Оплата за год вперёд со скидкой ~30% vs помесячно...
+    type: single_choice
+    construct: prepay_willingness
+    required: true
+    options:
+      - id: q2_monthly_cancel_anytime
+        label: Только помесячно. Не готов(а) платить за год вперёд и хочу отменить в любой момент.
+      - id: q2_annual_after_long_use
+        label: Оформлю годовую оплату только после долгого пробного периода, когда пойму, что польза стабильная.
+      - id: q2_prepay_annual_now
+        label: Готов(а) сразу оплатить год вперёд на «Стандарте», не дожидаясь пробного периода.
+      - id: q2_billing_no_preference
+        label: Мне не важно — помесячно или за год.
+  - id: q3
+    prompt: Промо на первый месяц «Стандарта» за символическую сумму...
+    type: single_choice
+    construct: promo_reaction
+    required: true
+    options:
+      - id: q3_skip_even_promo
+        label: Пропущу — не стоит даже символической суммы и хлопот с регистрацией.
+      - id: q3_try_then_cancel
+        label: Попробую по промо-цене и отменю, если польза не станет очевидной за месяц.
+      - id: q3_grab_promo_now
+        label: Сразу возьму промо на первый месяц «Стандарта».
+      - id: q3_ignore_promo
+        label: Не обращу внимания на промо, если и так не планировал(а) переходить на платный тариф.
+  - id: q4
+    prompt: Друг пользуется похожим платным сервисом, а ты обычно смотришь бесплатно (в том числе на пиратских сайтах)...
+    type: single_choice
+    construct: switch_behavior
+    required: true
+    options:
+      - id: q4_seek_free_alternative
+        label: Сначала поищу бесплатную или пиратскую альтернативу, даже если платный сервис выглядит хорошо.
+      - id: q4_compare_pay_if_wins
+        label: Сравню несколько вариантов и заплачу только если один из них явно лучше бесплатного.
+      - id: q4_pay_best_no_hunt
+        label: Оплачу лучший сервис без поиска бесплатных вариантов.
+      - id: q4_switch_only_effortless
+        label: Не перейду, если это не будет предельно простым и почти бесплатным.
+  - id: q5
+    prompt: Реклама на бесплатном тарифе vs плата за отсутствие рекламы...
+    type: single_choice
+    construct: ads_tradeoff
+    required: true
+    options:
+      - id: q5_ads_not_worth_paying
+        label: Реклама раздражает, но платить за её отсутствие не буду.
+      - id: q5_ads_pay_if_tier_useful
+        label: Реклама раздражает, но заплачу, только если платный тариф полезен не только отсутствием рекламы.
+      - id: q5_pay_primarily_adfree
+        label: Само отсутствие рекламы — уже достаточная причина платить.
+      - id: q5_ads_irrelevant_to_tier
+        label: Реклама вообще не влияет на решение о переходе на платный тариф.
+  - id: q6
+    prompt: В целом цена «КиноПотока» кажется мне...
+    type: single_choice
+    construct: price_stance
+    required: true
+    options:
+      - id: q6_too_expensive_stay_free
+        label: Слишком высокой для того, как часто я буду смотреть; останусь на бесплатном или уйду.
+      - id: q6_fair_if_use_justifies
+        label: Справедливой только если моё реальное использование это оправдывает.
+      - id: q6_price_ok
+        label: Разумной — готов(а) платить за удобство и качество.
+      - id: q6_pricing_unnoticed
+        label: Я не особо замечаю и не думаю о цене.
+  - id: overall_interest
+    prompt: Общий интерес к «КиноПотоку».
+    type: likert
+    construct: overall_interest
+    required: true
+    minValue: 1
+    maxValue: 5
+  - id: would_recommend
+    prompt: Порекомендовал(а) бы ты «КиноПоток» другу или родственнику?
+    type: single_choice
+    construct: recommend_intent
+    required: true
+    options:
+      - id: "true"
+        label: Да, порекомендовал(а) бы.
+      - id: "false"
+        label: Нет, не порекомендовал(а) бы.

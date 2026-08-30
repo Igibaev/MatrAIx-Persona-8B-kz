@@ -270,6 +270,71 @@ def test_persona_system_template_is_identity_only() -> None:
     )
 
 
+def test_persona_system_template_renders_locale_block(tmp_path: pathlib.Path) -> None:
+    """Optional top-level ``locale`` (CIS pools) renders before the dimension narrative."""
+    from matraix.agents.persona.loader import load_persona
+    from matraix.agents.persona.templating import (
+        PERSONA_SYSTEM_TEMPLATE,
+        render_persona_template,
+        resolve_persona_template,
+    )
+
+    persona_path = tmp_path / "persona_locale.yaml"
+    persona_path.write_text(
+        "\n".join(
+            [
+                "persona_id: '9001'",
+                "version: '1.0'",
+                "source: synthetic",
+                "display_name: Айгерим Нурланова",
+                "locale:",
+                "  country: Казахстан",
+                "  city: Алматы",
+                "  currency: тенге (KZT)",
+                "  language: русский",
+                "dimensions:",
+                "  age_bracket: 25-34",
+                "  region: Eastern Europe",
+                "  primary_language: Russian",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    persona = load_persona(persona_path)
+    system = render_persona_template(
+        resolve_persona_template(persona, None, PERSONA_SYSTEM_TEMPLATE),
+        persona,
+    )
+
+    assert "You are Айгерим Нурланова." in system
+    assert "## Where you live" in system
+    assert "Country: Казахстан" in system
+    assert "City: Алматы" in system
+    assert "Currency you think in: тенге (KZT)" in system
+    assert system.index("## Where you live") < system.index("## Who you are")
+
+
+def test_persona_system_template_without_locale_is_unaffected() -> None:
+    """Personas without a ``locale`` block must not error or gain the section."""
+    from matraix.agents.persona.loader import load_persona
+    from matraix.agents.persona.templating import (
+        PERSONA_SYSTEM_TEMPLATE,
+        render_persona_template,
+        resolve_persona_template,
+    )
+
+    persona = load_persona(
+        ROOT / "persona/datasets/matraix-persona-dev-sample/persona_0004.yaml"
+    )
+    system = render_persona_template(
+        resolve_persona_template(persona, None, PERSONA_SYSTEM_TEMPLATE),
+        persona,
+    )
+    assert "## Where you live" not in system
+
+
 def test_generic_json_prompt_keeps_identity_outside_task_instructions() -> None:
     from harbor.agents.computer_1.providers.generic import GenericJsonProvider
 

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "sources": [],
+  "dimensionFilters": {
+    "primary_language": [
+      "Russian"
+    ],
+    "economic_motivation": [
+      "Cost-sensitive",
+      "Value-driven",
+      "Premium-seeking",
+      "Indifferent"
+    ]
+  },
+  "sampling": {
+    "mode": "stratified",
+    "fields": [
+      "economic_motivation"
+    ],
+    "allocation": "equalTotal",
+    "sampleSize": 8
+  }
+}

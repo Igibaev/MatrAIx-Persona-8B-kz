@@ -1,4 +1,5 @@
-{% from "persona_macros.md.j2" import render_domains, render_persona_narrative, render_v0_identity %}
+{% from "persona_macros.md.j2" import render_domains, render_locale, render_persona_narrative, render_v0_identity %}
+{% set _locale = locale if locale is defined else none %}
 
 {# Single-channel fallback: identity FIRST, task SECOND.
    Prefer persona_system.md.j2 on a dedicated identity channel when available.
@@ -8,6 +9,7 @@
 You are {{ display_name }}.
 
 {% endif -%}
+{{ render_locale(_locale) }}
 {{ render_persona_narrative(dimension_profile_narrative) }}
 {%- elif demographics or psychology or communication or preferences or behavior -%}
 {% if display_name -%}
