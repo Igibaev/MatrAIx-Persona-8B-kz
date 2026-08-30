@@ -96,6 +96,8 @@ Playground.
   Готовый сэмпл (40 персон): `persona/datasets/matraix-persona-kz-dev-sample/`.
   `kz_*`-поля автоматически попадают в промпт агента (раздел "Other
   attributes") и работают с `matraix results --group-by kz_region`.
+- Инвестиционная сводка (проблема, рынки, конкуренты, демо-сценарии,
+  бизнес-модель, roadmap, риски) — `docs/business/investor-brief.md`.
 - Полный план доработок (локализация персон под КЗ/СНГ, MD-опросы,
   инвесторская упаковка) — `PROMPT_FOR_ADVANCED_MODEL.md`.
 
