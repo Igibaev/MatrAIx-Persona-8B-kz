@@ -36,3 +36,13 @@ def test_resolve_persona_model_uses_persona_env(monkeypatch) -> None:
     monkeypatch.setenv("MATRIX_PERSONA_MODEL", "openai/gpt-4o-mini")
 
     assert resolve_persona_model() == "openai/gpt-4o-mini"
+
+
+def test_resolve_persona_model_rewrites_dashscope_deepseek(monkeypatch) -> None:
+    monkeypatch.setenv("MATRIX_PERSONA_MODEL", "dashscope/deepseek-v4-flash")
+
+    assert resolve_persona_model() == "deepseek/deepseek-v4-flash"
+    assert (
+        resolve_persona_model(model_name="dashscope/deepseek-v4-pro")
+        == "deepseek/deepseek-v4-pro"
+    )

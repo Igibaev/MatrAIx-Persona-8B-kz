@@ -79,9 +79,18 @@ type CockpitPersonaSetupStore = {
 
 const STORAGE_KEY = "playground.cockpitPersonaSetupByTaskPath";
 const LEGACY_STORAGE_KEY = "playground.cockpitPersonaSetupByTask";
-const MODEL_MIGRATION_KEY = "playground.cockpitModelMigrated_v2";
+const MODEL_MIGRATION_KEY = "playground.cockpitModelMigrated_v3";
 const OLD_DEFAULT_MODEL = "anthropic/claude-sonnet-4-6";
 const NEW_DEFAULT_MODEL = "anthropic/claude-haiku-4-5";
+
+/** Leftover Alibaba ids from the first DeepSeek Docker default. */
+export function canonicalizePersonaModel(model: string): string {
+  const value = (model || "").trim();
+  if (value.startsWith("dashscope/deepseek-")) {
+    return `deepseek/${value.slice("dashscope/".length)}`;
+  }
+  return value;
+}
 
 /**
  * One-shot migration: replace the old os-app default (Sonnet 4.6) with
@@ -97,17 +106,27 @@ function migrateDefaultModelOnce(): void {
       let changed = false;
       if (store.byTaskPath) {
         for (const record of Object.values(store.byTaskPath)) {
+          const nextModel = canonicalizePersonaModel(record.personaModel);
           if (record.personaModel === OLD_DEFAULT_MODEL) {
             record.personaModel = NEW_DEFAULT_MODEL;
+            changed = true;
+          } else if (nextModel !== record.personaModel) {
+            record.personaModel = nextModel;
             changed = true;
           }
         }
       }
       if (store.byKind) {
         for (const record of Object.values(store.byKind)) {
-          if (record && record.personaModel === OLD_DEFAULT_MODEL) {
-            record.personaModel = NEW_DEFAULT_MODEL;
-            changed = true;
+          if (record) {
+            const nextModel = canonicalizePersonaModel(record.personaModel);
+            if (record.personaModel === OLD_DEFAULT_MODEL) {
+              record.personaModel = NEW_DEFAULT_MODEL;
+              changed = true;
+            } else if (nextModel !== record.personaModel) {
+              record.personaModel = nextModel;
+              changed = true;
+            }
           }
         }
       }
@@ -201,10 +220,11 @@ function normalizeRecord(
           : 1,
     parallelTrials:
       typeof record.parallelTrials === "number" && record.parallelTrials > 0 ? record.parallelTrials : 2,
-    personaModel:
+    personaModel: canonicalizePersonaModel(
       typeof record.personaModel === "string" && record.personaModel && record.personaModel !== OLD_DEFAULT_MODEL
         ? record.personaModel
         : fallbackPersonaModel,
+    ),
     personaPool: sanitizePersonaPool(
       typeof record.personaPool === "string" ? record.personaPool : PERSONA_BENCH_POOL,
     ),
@@ -228,7 +248,7 @@ export function defaultPersonaSetup(fallbackPersonaModel: string): CockpitPerson
     sampleSize: 4,
     perCell: 1,
     parallelTrials: 2,
-    personaModel: fallbackPersonaModel,
+    personaModel: canonicalizePersonaModel(fallbackPersonaModel),
     personaPool: PERSONA_BENCH_POOL,
     useTaskDefaultStrategy: false,
   };

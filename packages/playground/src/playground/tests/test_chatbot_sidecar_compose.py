@@ -50,3 +50,23 @@ def test_write_standalone_includes_companion_services_from_source(tmp_path: Path
         "127.0.0.1:8901:8000"
     ]
     assert "volumes" in payload
+
+
+def test_write_standalone_joins_playground_network(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("MATRIX_PLAYGROUND_NETWORK", "matraix_playground")
+    compose_dir = tmp_path / "sidecar"
+    compose_dir.mkdir()
+    (compose_dir / "docker-compose.yaml").write_text(
+        "services:\n  meal-plan-api:\n    build: .\n",
+        encoding="utf-8",
+    )
+    path = write_standalone_sidecar_compose(
+        compose_dir=compose_dir,
+        service_name="meal-plan-api",
+        build_context=".",
+        host_port=8905,
+    )
+    payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+    assert payload["networks"]["playground"]["external"] is True
+    assert payload["networks"]["playground"]["name"] == "matraix_playground"
+    assert payload["services"]["meal-plan-api"]["networks"] == ["playground"]

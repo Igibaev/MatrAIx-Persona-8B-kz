@@ -2,8 +2,10 @@ import pytest
 
 from playground.model_client import (
     DASHSCOPE_DEFAULT_BASE_URL,
+    DEEPSEEK_DEFAULT_BASE_URL,
     build_json_client,
     dashscope_openai_client_kwargs,
+    deepseek_openai_client_kwargs,
 )
 from playground.openai_client import OpenAIChatClient
 from playground.user_sim.tool_client import OpenAIToolStepClient, build_tool_step_client
@@ -59,9 +61,9 @@ def test_build_tool_step_client_routes_dashscope(monkeypatch):
 
     monkeypatch.setattr("openai.OpenAI", fake_openai)
 
-    client = build_tool_step_client("dashscope/deepseek-v4-pro")
+    client = build_tool_step_client("dashscope/qwen-plus")
     assert isinstance(client, OpenAIToolStepClient)
-    assert client.model == "deepseek-v4-pro"
+    assert client.model == "qwen-plus"
     assert created == [
         {
             "api_key": "sk-dashscope-test",
@@ -74,3 +76,115 @@ def test_build_json_client_requires_dashscope_key(monkeypatch):
     monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="DASHSCOPE_API_KEY"):
         build_json_client("dashscope/qwen-plus")
+
+
+def test_deepseek_openai_client_kwargs_reads_env(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-deepseek-test")
+    monkeypatch.delenv("DEEPSEEK_API_BASE", raising=False)
+
+    kwargs = deepseek_openai_client_kwargs("deepseek/deepseek-v4-flash")
+    assert kwargs == {
+        "model": "deepseek-v4-flash",
+        "api_key": "sk-deepseek-test",
+        "base_url": DEEPSEEK_DEFAULT_BASE_URL,
+    }
+
+
+def test_build_json_client_routes_deepseek_to_openai_compatible(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-deepseek-test")
+    created: list[dict[str, str]] = []
+
+    def fake_openai(**kwargs):
+        created.append(kwargs)
+        return _FakeOpenAI(**kwargs)
+
+    monkeypatch.setattr("openai.OpenAI", fake_openai)
+
+    client = build_json_client("deepseek/deepseek-v4-flash")
+    assert isinstance(client, OpenAIChatClient)
+    assert client.model == "deepseek-v4-flash"
+    assert created == [
+        {
+            "api_key": "sk-deepseek-test",
+            "base_url": DEEPSEEK_DEFAULT_BASE_URL,
+        }
+    ]
+
+
+def test_build_tool_step_client_routes_deepseek(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-deepseek-test")
+    created: list[dict[str, str]] = []
+
+    def fake_openai(**kwargs):
+        created.append(kwargs)
+        return _FakeOpenAI(**kwargs)
+
+    monkeypatch.setattr("openai.OpenAI", fake_openai)
+
+    client = build_tool_step_client("deepseek/deepseek-v4-pro")
+    assert isinstance(client, OpenAIToolStepClient)
+    assert client.model == "deepseek-v4-pro"
+    assert created == [
+        {
+            "api_key": "sk-deepseek-test",
+            "base_url": DEEPSEEK_DEFAULT_BASE_URL,
+        }
+    ]
+
+
+def test_build_json_client_rewrites_dashscope_deepseek_to_official(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-deepseek-test")
+    monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
+    created: list[dict[str, str]] = []
+
+    def fake_openai(**kwargs):
+        created.append(kwargs)
+        return _FakeOpenAI(**kwargs)
+
+    monkeypatch.setattr("openai.OpenAI", fake_openai)
+
+    client = build_json_client("dashscope/deepseek-v4-flash")
+    assert isinstance(client, OpenAIChatClient)
+    assert client.model == "deepseek-v4-flash"
+    assert created == [
+        {
+            "api_key": "sk-deepseek-test",
+            "base_url": DEEPSEEK_DEFAULT_BASE_URL,
+        }
+    ]
+
+
+def test_deepseek_accepts_legacy_dashscope_key_env(monkeypatch):
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-from-old-env")
+    kwargs = deepseek_openai_client_kwargs("deepseek/deepseek-v4-flash")
+    assert kwargs["api_key"] == "sk-from-old-env"
+    assert kwargs["base_url"] == DEEPSEEK_DEFAULT_BASE_URL
+
+
+def test_build_json_client_requires_deepseek_key(monkeypatch):
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="DEEPSEEK_API_KEY"):
+        build_json_client("deepseek/deepseek-v4-flash")
+
+
+def test_deepseek_openai_client_kwargs_strips_quoted_key(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", '"sk-deepseek-test"')
+    monkeypatch.setenv("DEEPSEEK_API_BASE", "https://api.deepseek.com")
+    kwargs = deepseek_openai_client_kwargs("deepseek/deepseek-v4-flash")
+    assert kwargs["api_key"] == "sk-deepseek-test"
+    assert kwargs["base_url"] == "https://api.deepseek.com"
+    assert kwargs["model"] == "deepseek-v4-flash"
+
+
+def test_dashscope_openai_client_kwargs_strips_quoted_key(monkeypatch):
+    monkeypatch.setenv("DASHSCOPE_API_KEY", '"sk-dashscope-test"')
+    monkeypatch.setenv(
+        "DASHSCOPE_API_BASE",
+        "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    )
+    kwargs = dashscope_openai_client_kwargs("dashscope/deepseek-v4-flash")
+    assert kwargs["api_key"] == "sk-dashscope-test"
+    assert kwargs["base_url"].endswith("dashscope-intl.aliyuncs.com/compatible-mode/v1")
+    assert kwargs["model"] == "deepseek-v4-flash"

@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+PLAYGROUND_SIDECAR_NETWORK_ENV = "MATRIX_PLAYGROUND_NETWORK"
+DEFAULT_PLAYGROUND_SIDECAR_NETWORK = "matraix_playground"
 
 
 def write_standalone_sidecar_compose(
@@ -53,8 +57,37 @@ def write_standalone_sidecar_compose(
             }
         }
 
+    _attach_playground_network(payload)
     compose_path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
     return compose_path
+
+
+def _attach_playground_network(payload: dict[str, Any]) -> None:
+    """Join sidecars to the Playground compose network when running in Docker.
+
+    Playground probes and Harbor host trials live inside the UI container.
+    ``127.0.0.1:8905`` is that container, not the sidecar on the Mac. Sharing
+    ``matraix_playground`` lets them use ``http://meal-plan-api:8000``.
+    """
+    network = (
+        os.environ.get(PLAYGROUND_SIDECAR_NETWORK_ENV, "").strip()
+        or (
+            DEFAULT_PLAYGROUND_SIDECAR_NETWORK
+            if Path("/.dockerenv").exists()
+            else ""
+        )
+    )
+    if not network:
+        return
+    services = payload.get("services")
+    if not isinstance(services, dict):
+        return
+    payload["networks"] = {
+        "playground": {"external": True, "name": network},
+    }
+    for spec in services.values():
+        if isinstance(spec, dict):
+            spec["networks"] = ["playground"]
 
 
 def _tcp_healthcheck(container_port: int) -> dict[str, Any]:

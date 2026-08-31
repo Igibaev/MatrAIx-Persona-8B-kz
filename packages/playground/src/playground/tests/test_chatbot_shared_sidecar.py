@@ -18,6 +18,16 @@ def test_pick_primary_prefers_known_adapter_service() -> None:
     )
 
 
+def test_shared_base_url_uses_docker_dns_inside_container(monkeypatch) -> None:
+    spec = shared.shared_spec_for_service("meal-plan-api")
+    assert spec is not None
+    monkeypatch.setattr(shared, "running_inside_docker", lambda: False)
+    monkeypatch.delenv("CHATBOT_API_URL", raising=False)
+    assert shared.shared_base_url(spec) == "http://127.0.0.1:8905"
+    monkeypatch.setattr(shared, "running_inside_docker", lambda: True)
+    assert shared.shared_base_url(spec) == "http://meal-plan-api:8000"
+
+
 def test_shared_spec_for_meal_plan() -> None:
     spec = shared.shared_spec_for_service("meal-plan-api")
     assert spec is not None

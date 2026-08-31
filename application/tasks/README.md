@@ -53,6 +53,23 @@ the scenario, task metadata, and verifier.
 4. For survey tasks, keep `[environment].definition = "application/shared-survey-form"`
    and put task-owned docs under `application/tasks/<your-task-name>/input/`.
 5. For chat tasks, set `[environment].definition = "application/shared-chat-persona"`.
+
+### Localized (e.g. Russian / CIS) surveys
+
+Survey language is plain content — `instruction.md`, `input/context.md`, and
+`input/questionnaire.yaml` `prompt` / `label` text — no platform code changes
+needed. Keep `options[].id` as ASCII slugs; that is the answer contract, not
+the display text. `survey_ru-streaming-pricing` is a full Russian-language
+example; scaffold your own with:
+
+```bash
+uv run python application/scripts/create_survey_task.py my-survey-slug \
+  --title "Мой опрос"
+```
+
+Pair it with a CIS-localized persona pool (country/city/currency in the
+persona's system prompt) — see `docs/persona/README.md` →
+"CIS-localized pools" and `persona/scripts/generate_cis_personas.py`.
    Choose the sidecar by the **persona-facing protocol** (what UserSim / the agent
    actually calls), not by every backend the product uses internally:
    - persona talks HTTP chat → `chatbot-api-sidecar_<sut>` + `transport: sidecar_http`

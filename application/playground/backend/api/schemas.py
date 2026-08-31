@@ -760,6 +760,9 @@ class HarborJobLaunchRequest(BaseModel):
     def _validate_persona_model(cls, value: Optional[str]) -> Optional[str]:
         if value is None:
             return value
+        from matraix.provider_credentials import canonicalize_persona_model
+
+        value = canonicalize_persona_model(value)
         if value not in SUPPORTED_PERSONA_MODELS:
             raise ValueError(
                 "personaModel must be one of {}".format(list(SUPPORTED_PERSONA_MODELS))

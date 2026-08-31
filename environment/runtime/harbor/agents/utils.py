@@ -81,6 +81,10 @@ def get_api_key_var_names_from_model_name(model_name: str) -> list[str]:
     variable_names: str | list[str] | None = (
         None  # Variable names to set for API access
     )
+    prefix = (model_name or "").strip().split("/", 1)[0].lower()
+    if prefix in PROVIDER_KEYS:
+        names = PROVIDER_KEYS[prefix]
+        return [names] if isinstance(names, str) else list(names)
 
     try:
         _, llm_provider, _, _ = get_llm_provider(model=model_name)

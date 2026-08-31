@@ -93,6 +93,8 @@ Check the CLI:
 uv run matraix --help
 ```
 
+To skip local `uv` and run Playground in Docker instead, see [docker/README.md](../docker/README.md).
+
 ---
 
 ## 3. Smoke tests (two lanes)

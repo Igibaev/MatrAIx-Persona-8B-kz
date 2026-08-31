@@ -13,6 +13,29 @@
 {% endif -%}
 {% endmacro %}
 
+{# Optional top-level ``locale`` block (country/city/currency/language) set
+   directly in persona YAML — not part of the 1290-dim catalog. Used by
+   locally-generated pools (e.g. persona/scripts/generate_cis_personas.py)
+   to ground answers in a specific country's prices, cities, and language
+   without touching the shared dimension schema. #}
+{% macro render_locale(locale) -%}
+{% if locale %}
+## Where you live
+
+{% if locale.country | default('') %}- Country: {{ locale.country }}
+{% endif -%}
+{% if locale.city | default('') %}- City: {{ locale.city }}
+{% endif -%}
+{% if locale.currency | default('') %}- Currency you think in: {{ locale.currency }}
+{% endif -%}
+{% if locale.language | default('') %}- Everyday language: {{ locale.language }}
+{% endif -%}
+{% if locale.note | default('') %}- {{ locale.note }}
+{% endif -%}
+
+{% endif -%}
+{% endmacro %}
+
 {% macro render_demographics(d) -%}
 {% if d %}
 ## Demographics

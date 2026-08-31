@@ -1,0 +1,70 @@
+name: matraix
+
+services:
+  playground:
+    image: matraix:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        USE_PREBUILT_FRONTEND: ${USE_PREBUILT_FRONTEND:-0}
+        HTTP_PROXY: ${HTTP_PROXY:-}
+        HTTPS_PROXY: ${HTTPS_PROXY:-}
+        NO_PROXY: ${NO_PROXY:-}
+    ports:
+      - "8765:8765"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8765"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_API_BASE: ${DEEPSEEK_API_BASE:-https://api.deepseek.com}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DASHSCOPE_API_BASE: ${DASHSCOPE_API_BASE:-https://dashscope-intl.aliyuncs.com/compatible-mode/v1}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      MATRIX_PERSONA_MODEL: ${MATRIX_PERSONA_MODEL:-deepseek/deepseek-v4-flash}
+      MATRIX_REPO_ROOT: ${PWD}
+      MATRIX_PLAYGROUND_NETWORK: matraix_playground
+      LLM_API_KEY: ${LLM_API_KEY:-${DEEPSEEK_API_KEY:-}}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    working_dir: ${PWD}
+    volumes:
+      - ${PWD}:${PWD}
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docker/certs:${PWD}/docker/certs:ro
+    networks:
+      - playground
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health')",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  smoke:
+    image: matraix:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        USE_PREBUILT_FRONTEND: ${USE_PREBUILT_FRONTEND:-0}
+        HTTP_PROXY: ${HTTP_PROXY:-}
+        HTTPS_PROXY: ${HTTPS_PROXY:-}
+        NO_PROXY: ${NO_PROXY:-}
+    profiles: ["smoke"]
+    volumes:
+      - ./jobs:/app/jobs
+      - ./docker/certs:/app/docker/certs:ro
+    command: ["smoke"]
+
+networks:
+  playground:
+    name: matraix_playground

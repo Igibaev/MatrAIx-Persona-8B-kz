@@ -20,6 +20,7 @@ def _clear_sessions() -> None:
 
 def test_llm_enabled_respects_flag_and_key() -> None:
     prev_key = os.environ.pop("OPENAI_API_KEY", None)
+    prev_deepseek = os.environ.pop("DEEPSEEK_API_KEY", None)
     prev_flag = os.environ.pop("MEAL_PLAN_LLM", None)
     try:
         assert llm_enabled() is False
@@ -29,11 +30,19 @@ def test_llm_enabled_respects_flag_and_key() -> None:
         assert llm_enabled() is False
         os.environ["MEAL_PLAN_LLM"] = "1"
         assert llm_enabled() is True
+        os.environ.pop("OPENAI_API_KEY", None)
+        os.environ["DEEPSEEK_API_KEY"] = "sk-deepseek"
+        os.environ.pop("MEAL_PLAN_LLM", None)
+        assert llm_enabled() is True
     finally:
         if prev_key is None:
             os.environ.pop("OPENAI_API_KEY", None)
         else:
             os.environ["OPENAI_API_KEY"] = prev_key
+        if prev_deepseek is None:
+            os.environ.pop("DEEPSEEK_API_KEY", None)
+        else:
+            os.environ["DEEPSEEK_API_KEY"] = prev_deepseek
         if prev_flag is None:
             os.environ.pop("MEAL_PLAN_LLM", None)
         else:

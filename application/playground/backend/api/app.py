@@ -309,12 +309,14 @@ def preflight_checks() -> List[Dict[str, Any]]:
         os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("CLAUDE_API_KEY")
     )
     dashscope_key = bool(os.environ.get("DASHSCOPE_API_KEY"))
+    deepseek_key = bool(os.environ.get("DEEPSEEK_API_KEY"))
     openrouter_key = bool(os.environ.get("OPENROUTER_API_KEY"))
     configured = [
         label
         for label, present in (
             ("OpenAI", openai_key),
             ("Anthropic", anthropic_key),
+            ("DeepSeek", deepseek_key),
             ("DashScope", dashscope_key),
             ("OpenRouter", openrouter_key),
         )
@@ -328,7 +330,7 @@ def preflight_checks() -> List[Dict[str, Any]]:
             "detail": (
                 "Configured: {}.".format(", ".join(configured))
                 if configured
-                else "Not configured. Set OpenAI, Anthropic, DashScope, or "
+                else "Not configured. Set OpenAI, Anthropic, DeepSeek, DashScope, or "
                 "OpenRouter credentials to run application tasks."
             ),
         }
@@ -362,14 +364,28 @@ def preflight_checks() -> List[Dict[str, Any]]:
     checks.append(
         {
             "group": "Core",
+            "name": "DeepSeek",
+            "ok": deepseek_key,
+            "optional": True,
+            "detail": (
+                "Configured."
+                if deepseek_key
+                else "Not configured. Needed only for official DeepSeek persona "
+                "models (api.deepseek.com)."
+            ),
+        }
+    )
+    checks.append(
+        {
+            "group": "Core",
             "name": "DashScope (Qwen / DeepSeek)",
             "ok": dashscope_key,
             "optional": True,
             "detail": (
                 "Configured."
                 if dashscope_key
-                else "Not configured. Needed only for DashScope persona models "
-                "(Qwen, DeepSeek)."
+                else "Not configured. Needed only for Alibaba Model Studio "
+                "persona models (Qwen, DashScope-hosted DeepSeek)."
             ),
         }
     )
@@ -433,6 +449,7 @@ def preflight_checks() -> List[Dict[str, Any]]:
         )
 
     # ---- Survey + Web surfaces ----------------------------------------- #
+    docker_ok = _docker_daemon_ok()
     checks.append(
         {
             "group": "Survey",
@@ -450,17 +467,21 @@ def preflight_checks() -> List[Dict[str, Any]]:
         {
             "group": "Web",
             "name": "Web tasks",
-            "ok": True,
+            "ok": docker_ok,
+            "optional": True,
             "detail": (
                 "Browser interface available "
                 "(web_mit-ocw-course-choice, web_notion-plan-comparison, "
-                "example-web-*). Harbor runs also need Docker."
+                "example-web-*). Harbor will launch a task container."
+                if docker_ok
+                else "Docker is not reachable from Playground. Web tasks "
+                "(browser-use, Playwright) cannot run. Use Survey, or mount "
+                "the host Docker socket (see docker/README.md)."
             ),
         }
     )
 
     # ---- OS app / Harbor runtime (optional per platform) --------------- #
-    docker_ok = _docker_daemon_ok()
     checks.append(
         {
             "group": "OS app",
@@ -468,9 +489,9 @@ def preflight_checks() -> List[Dict[str, Any]]:
             "ok": docker_ok,
             "optional": True,
             "detail": (
-                "Docker daemon reachable. Needed for survey, web, chat, and Linux OS-app tasks."
+                "Docker daemon reachable. Needed for web, chat sidecars, and Linux OS-app tasks."
                 if docker_ok
-                else "Docker not running. Needed for survey, web, chat, and Linux OS-app "
+                else "Docker not running. Needed for web, chat sidecars, and Linux OS-app "
                 "(example-computer-use-linux_note-to-csv)."
             ),
         }

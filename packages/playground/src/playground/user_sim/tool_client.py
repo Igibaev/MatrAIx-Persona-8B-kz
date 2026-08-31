@@ -215,10 +215,13 @@ def build_tool_step_client(
 ) -> ToolStepClient:
     from playground.model_client import (
         dashscope_openai_client_kwargs,
+        deepseek_openai_client_kwargs,
         openrouter_openai_client_kwargs,
     )
 
-    value = (model or "openai/gpt-4o-mini").strip()
+    from matraix.provider_credentials import canonicalize_persona_model
+
+    value = canonicalize_persona_model(model or "openai/gpt-4o-mini")
     if value.startswith("anthropic/"):
         proxy_base = (
             os.environ.get("OPENAI_BASE_URL") or os.environ.get("OPENAI_API_BASE") or ""
@@ -237,6 +240,16 @@ def build_tool_step_client(
             value.split("/", 1)[1],
             temperature=temperature,
             capabilities=capabilities,
+        )
+    if value.startswith("deepseek/"):
+        kwargs = deepseek_openai_client_kwargs(value)
+        return OpenAIToolStepClient(
+            kwargs["model"],
+            api_key=kwargs["api_key"],
+            base_url=kwargs["base_url"],
+            temperature=temperature,
+            capabilities=capabilities,
+            provider="deepseek",
         )
     if value.startswith("dashscope/"):
         kwargs = dashscope_openai_client_kwargs(value)

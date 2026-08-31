@@ -90,6 +90,8 @@ people**.
 
 ## Installation
 
+**Docker (clone and start):** [docker/README.md](docker/README.md) — `bash docker/up.sh`, then open http://localhost:8765.
+
 ```bash
 git clone <repo-url> && cd MatrAIx
 uv venv --python 3.12
@@ -111,6 +113,7 @@ Set a model API key before real GUI or CLI runs (smoke checks do not need one):
 ```bash
 export ANTHROPIC_API_KEY="sk-ant-..."   # anthropic/claude-* models
 # export OPENAI_API_KEY="sk-..."        # openai/gpt-* models
+# export DEEPSEEK_API_KEY="sk-..."      # deepseek/deepseek-v4-* (platform.deepseek.com)
 ```
 
 See [agents.md](docs/environment/agents.md) for the full key matrix.

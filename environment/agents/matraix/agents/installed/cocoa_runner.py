@@ -106,17 +106,27 @@ def _controller_type(model: str) -> str:
 
 
 def _api_key(model: str) -> str:
+    if model.startswith("deepseek/"):
+        value = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+        if value:
+            return value
     if model.startswith("dashscope/"):
         value = os.environ.get("DASHSCOPE_API_KEY", "").strip()
         if value:
             return value
-    for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "LLM_API_KEY", "DASHSCOPE_API_KEY"):
+    for name in (
+        "ANTHROPIC_API_KEY",
+        "OPENAI_API_KEY",
+        "LLM_API_KEY",
+        "DEEPSEEK_API_KEY",
+        "DASHSCOPE_API_KEY",
+    ):
         value = os.environ.get(name, "").strip()
         if value:
             return value
     raise RuntimeError(
-        "Set DASHSCOPE_API_KEY (for dashscope/*), or ANTHROPIC_API_KEY, OPENAI_API_KEY, "
-        "or LLM_API_KEY for persona-cocoa"
+        "Set DEEPSEEK_API_KEY (for deepseek/*), DASHSCOPE_API_KEY (for dashscope/*), "
+        "or ANTHROPIC_API_KEY, OPENAI_API_KEY, or LLM_API_KEY for persona-cocoa"
     )
 
 
@@ -592,9 +602,12 @@ def main() -> int:
                 "model": bare_model,
                 "api_key": _api_key(args.model),
                 "base_url": os.environ.get("LLM_BASE_URL")
+                or os.environ.get("DEEPSEEK_API_BASE")
                 or os.environ.get("DASHSCOPE_API_BASE")
                 or (
-                    "https://dashscope.aliyuncs.com/compatible-mode/v1"
+                    "https://api.deepseek.com"
+                    if args.model.startswith("deepseek/")
+                    else "https://dashscope.aliyuncs.com/compatible-mode/v1"
                     if args.model.startswith("dashscope/")
                     else ""
                 ),

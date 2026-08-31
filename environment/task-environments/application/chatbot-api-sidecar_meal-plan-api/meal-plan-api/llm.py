@@ -24,18 +24,46 @@ def _llm_semaphore() -> threading.Semaphore:
         return _LLM_SEM
 
 
+def _llm_api_key() -> str:
+    return (
+        os.environ.get("OPENAI_API_KEY", "").strip()
+        or os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    )
+
+
+def _llm_base_url() -> str | None:
+    return (
+        os.environ.get("OPENAI_BASE_URL", "").strip()
+        or os.environ.get("DEEPSEEK_API_BASE", "").strip()
+        or (
+            "https://api.deepseek.com"
+            if os.environ.get("DEEPSEEK_API_KEY", "").strip()
+            and not os.environ.get("OPENAI_API_KEY", "").strip()
+            else ""
+        )
+        or None
+    )
+
+
 def llm_enabled() -> bool:
     """Return True when grounded LLM replies should be attempted."""
     flag = os.environ.get("MEAL_PLAN_LLM", "").strip().lower()
     if flag in {"0", "false", "no", "off"}:
         return False
     if flag in {"1", "true", "yes", "on"}:
-        return bool(os.environ.get("OPENAI_API_KEY", "").strip())
-    return bool(os.environ.get("OPENAI_API_KEY", "").strip())
+        return bool(_llm_api_key())
+    return bool(_llm_api_key())
 
 
 def model_name() -> str:
-    return os.environ.get("MEAL_PLAN_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+    configured = os.environ.get("MEAL_PLAN_MODEL", "").strip()
+    if configured:
+        return configured
+    if os.environ.get("DEEPSEEK_API_KEY", "").strip() and not os.environ.get(
+        "OPENAI_API_KEY", ""
+    ).strip():
+        return "deepseek-v4-flash"
+    return "gpt-4o-mini"
 
 
 def _plan_summary(plan: list[dict[str, Any]] | None, *, max_days: int = 3) -> str:
@@ -161,7 +189,7 @@ def generate_llm_reply(
     """Call OpenAI chat completions; return None on disable/failure."""
     if chat_completions is None and not llm_enabled():
         return None
-    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    api_key = _llm_api_key()
     if chat_completions is None and not api_key:
         return None
 
@@ -180,7 +208,15 @@ def generate_llm_reply(
 
         from openai import OpenAI
 
-        client = OpenAI(api_key=api_key, timeout=60.0, max_retries=2)
+        client_kwargs: dict[str, Any] = {
+            "api_key": api_key,
+            "timeout": 60.0,
+            "max_retries": 2,
+        }
+        base_url = _llm_base_url()
+        if base_url:
+            client_kwargs["base_url"] = base_url
+        client = OpenAI(**client_kwargs)
         with _llm_semaphore():
             response = client.chat.completions.create(
                 model=model_name(),

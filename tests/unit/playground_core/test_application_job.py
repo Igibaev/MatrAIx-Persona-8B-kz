@@ -78,6 +78,7 @@ def test_build_application_job_config_with_explicit_persona_ids(tmp_path: Path) 
     assert meta["trial_profile"] == "json_survey"
     assert len(job["agents"]) == 1
     assert job["agents"][0]["kwargs"]["persona_path"].endswith("persona_0001.yaml")
+    assert job["agents"][0]["env"]["ANTHROPIC_API_KEY"] == "${ANTHROPIC_API_KEY}"
 
 
 def test_resolve_job_environment_auto_native_profiles() -> None:

@@ -9,6 +9,7 @@ import type { ConfigOptionsResponse, PlaygroundPersona, TaskPersonaStrategy } fr
 import { PERSONA_BENCH_POOL } from "@/lib/types";
 
 import {
+  canonicalizePersonaModel,
   defaultPersonaSetup,
   hasStoredPersonaSetup,
   isTaskStrategyFillPool,
@@ -47,6 +48,7 @@ function applyPersonaHandoffToSetup(
 const PERSONA_MODEL_PROVIDER_LABELS: Record<string, string> = {
   anthropic: "Anthropic",
   dashscope: "DashScope",
+  deepseek: "DeepSeek",
   openai: "OpenAI",
   openrouter: "OpenRouter",
 };
@@ -61,15 +63,18 @@ export function useSetupPersonaSampling(
   taskPath: string | null = null,
   isActive = true,
 ) {
-  const fallbackPersonaModel =
-    options?.environment.personaModel ?? "anthropic/claude-haiku-4-5";
+  const fallbackPersonaModel = canonicalizePersonaModel(
+    options?.environment.personaModel ?? "anthropic/claude-haiku-4-5",
+  );
   const normalizedPath = taskPath?.trim() || null;
   const [initial] = useState(() =>
     readCockpitPersonaSetup(taskKind, fallbackPersonaModel, normalizedPath),
   );
 
   const [personaModel, setPersonaModel] = useState<string>(
-    initial.personaModel === "anthropic/claude-sonnet-4-6" ? fallbackPersonaModel : initial.personaModel,
+    canonicalizePersonaModel(
+      initial.personaModel === "anthropic/claude-sonnet-4-6" ? fallbackPersonaModel : initial.personaModel,
+    ),
   );
   const [samplingMode, setSamplingMode] = useState<PersonaSamplingMode>(initial.samplingMode);
   const [selectedPersonaIds, setSelectedPersonaIds] = useState<string[]>(initial.selectedPersonaIds);

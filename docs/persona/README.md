@@ -264,6 +264,31 @@ Optional flags:
 - `--strategy <path>` — fill the task's stratified cells (perCell / equalTotal / proportional)
 - `--task <path> --stratum-min N` — fill grounding probe cells
 
+### CIS-localized pools
+
+Sample personas grounded in a specific CIS country (Russia, Kazakhstan,
+Belarus, Uzbekistan, Kyrgyzstan, Tajikistan, Armenia, Azerbaijan, Moldova)
+instead of the catalog's coarse `region: Eastern Europe`. Dimensions stay the
+standard 1290-key schema — this only pins `region` / `primary_language` /
+`lang_russian` / `cult_russia` for realism and adds a top-level `locale`
+block (country, city, currency, language) that `persona_macros.md.j2` renders
+into the persona's system prompt, so answers reflect local prices and brands
+instead of a generic Eastern-European default:
+
+```bash
+uv run python persona/scripts/generate_cis_personas.py --count 200
+# → persona/datasets/cis-personas-200/
+
+# Only specific countries, round-robin:
+uv run python persona/scripts/generate_cis_personas.py --count 60 --countries ru,kz,by
+```
+
+Pick `cis-personas-200` in the Playground Dataset picker (Setup → Dataset),
+or set `persona_pool: persona/datasets/cis-personas-200` directly in a job
+YAML / `persona_strategy.json`. No schema or DAG changes — see
+`src/matraix/cis_personas.py` for the country table (cities, currencies,
+locally-appropriate names) and how to add more countries.
+
 ### Job Generation
 Create a Matraix Playground job YAML from a task and persona pool by passing an
 application or validation task path to `persona/scripts/generate_persona_job.py`.

@@ -21,6 +21,14 @@ from typing import Literal
 from playground.inprocess.chatbot_sidecar_compose import write_standalone_sidecar_compose
 
 
+def running_inside_docker() -> bool:
+    return Path("/.dockerenv").exists()
+
+
+def docker_service_url(spec: SharedSidecarSpec) -> str:
+    return "http://{}:{}".format(spec.service_name, spec.container_port)
+
+
 def _sidecar_base_url(primary_env: str, legacy_env: str, default: str) -> str:
     return (
         os.environ.get(primary_env)
@@ -104,6 +112,8 @@ def compose_project_name(application_id: str) -> str:
 
 def shared_base_url(spec: SharedSidecarSpec) -> str:
     default = "http://127.0.0.1:{}".format(spec.host_port)
+    if running_inside_docker():
+        default = "http://{}:{}".format(spec.service_name, spec.container_port)
     if spec.application_id in {"acme_support_mcp", "acme_support_api"}:
         return os.environ.get(spec.primary_env, "").strip() or default
     return _sidecar_base_url(spec.primary_env, spec.legacy_env or "", default)
@@ -133,7 +143,9 @@ def probe_shared_sidecar(spec: SharedSidecarSpec, *, timeout: float | None = Non
     if timeout is None:
         timeout = 5.0
     if spec.probe == "tcp":
-        return sidecar_port_reachable("127.0.0.1", spec.host_port, timeout=min(timeout, 2.0))
+        host = spec.service_name if running_inside_docker() else "127.0.0.1"
+        port = spec.container_port if running_inside_docker() else spec.host_port
+        return sidecar_port_reachable(host, port, timeout=min(timeout, 2.0))
     return sidecar_ready(base, timeout=timeout)
 
 
@@ -202,6 +214,15 @@ def start_shared_sidecar(
         ]
         if force_build:
             command.append("--build")
+        compose_env = os.environ.copy()
+        if not compose_env.get("OPENAI_API_KEY") and compose_env.get("DEEPSEEK_API_KEY"):
+            compose_env["OPENAI_API_KEY"] = compose_env["DEEPSEEK_API_KEY"]
+            compose_env.setdefault(
+                "OPENAI_BASE_URL",
+                compose_env.get("DEEPSEEK_API_BASE") or "https://api.deepseek.com",
+            )
+            compose_env.setdefault("MEAL_PLAN_MODEL", "deepseek-v4-flash")
+            compose_env.setdefault("FINANCE_AGENT_MODEL", "deepseek-v4-flash")
         result = subprocess.run(
             command,
             cwd=str(compose_dir),
@@ -209,6 +230,7 @@ def start_shared_sidecar(
             text=True,
             timeout=900 if spec.application_id == "finance_openbb" else 300,
             check=False,
+            env=compose_env,
         )
         if result.returncode != 0:
             detail = (result.stderr or result.stdout or "").strip()

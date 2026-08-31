@@ -66,7 +66,10 @@ def test_options_knob_values_match_allowed(config_manager):
     assert [o["value"] for o in knobs["personaModel"]["options"]] == PERSONA_MODEL_OPTIONS
     assert "anthropic/claude-opus-4-8" in PERSONA_MODEL_OPTIONS
     assert "dashscope/qwen3.7-max" in PERSONA_MODEL_OPTIONS
-    assert "dashscope/deepseek-v4-pro" in PERSONA_MODEL_OPTIONS
+    assert "deepseek/deepseek-v4-flash" in PERSONA_MODEL_OPTIONS
+    assert "deepseek/deepseek-v4-pro" in PERSONA_MODEL_OPTIONS
+    assert "dashscope/deepseek-v4-flash" not in PERSONA_MODEL_OPTIONS
+    assert "dashscope/deepseek-v4-pro" not in PERSONA_MODEL_OPTIONS
     assert "openrouter/z-ai/glm-4.7" in PERSONA_MODEL_OPTIONS
     assert "openrouter/anthropic/claude-haiku-4.5" in PERSONA_MODEL_OPTIONS
     assert "openai/gpt-5.4" in PERSONA_MODEL_OPTIONS
@@ -78,6 +81,7 @@ def test_preflight_recognizes_openrouter_credentials(client, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("CLAUDE_API_KEY", raising=False)
     monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
 
     body = client.get("/api/preflight").json()

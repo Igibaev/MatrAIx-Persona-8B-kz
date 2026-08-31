@@ -56,11 +56,14 @@ Web/CUA agents (`persona-browser-use`, `persona-computer-1`, …) and auto agent
 CLI wrapper agents (`persona-claude-code`, …) pass `-m` through to the same field.
 
 Supported persona models in Playground include Anthropic (`anthropic/claude-*`),
-OpenAI (`openai/gpt-4o*`), and DashScope OpenAI-compatible models
-(`dashscope/qwen3.6-plus-2026-04-02`, `dashscope/qwen3.7-max`,
-`dashscope/deepseek-v4-pro`, …). Set `DASHSCOPE_API_KEY` (and optional
-`DASHSCOPE_API_BASE`) when using `dashscope/*` — the same `-m` value applies to
-auto survey/chat and Docker web/CUA agents. OpenRouter models include
+OpenAI (`openai/gpt-4o*`), official DeepSeek (`deepseek/deepseek-v4-flash`,
+`deepseek/deepseek-v4-pro`), and DashScope OpenAI-compatible models
+(`dashscope/qwen3.6-plus-2026-04-02`, `dashscope/qwen3.7-max`, …).
+Leftover `dashscope/deepseek-*` ids are rewritten to official DeepSeek.
+Set `DEEPSEEK_API_KEY` (and optional `DEEPSEEK_API_BASE`) when using `deepseek/*`.
+Set `DASHSCOPE_API_KEY` (and optional `DASHSCOPE_API_BASE`) when using
+`dashscope/*` — the same `-m` value applies to auto survey/chat and Docker
+web/CUA agents. OpenRouter models include
 `openrouter/z-ai/glm-4.7` and `openrouter/anthropic/claude-haiku-4.5`. Set
 `OPENROUTER_API_KEY` (and optional `OPENROUTER_API_BASE`) for `openrouter/*`.
 `OPENROUTER_BASE_URL` remains a compatibility alias when
@@ -109,14 +112,14 @@ differ by agent:
 
 | Agent | Required on host | Notes |
 |-------|------------------|-------|
-| `persona-json-survey` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DASHSCOPE_API_KEY`, or `OPENROUTER_API_KEY` | Match `-m` / YAML `model_name`. Auto host-native survey. |
-| `persona-user-sim` | Persona: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DASHSCOPE_API_KEY`, or `OPENROUTER_API_KEY`; often `OPENAI_API_KEY` for SUT | Persona model via `-m`; chat sidecar engine via `MATRIX_CHATBOT_ENGINE` (default `gpt-4o-mini`). |
+| `persona-json-survey` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `DASHSCOPE_API_KEY`, or `OPENROUTER_API_KEY` | Match `-m` / YAML `model_name`. Auto host-native survey. |
+| `persona-user-sim` | Persona: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `DASHSCOPE_API_KEY`, or `OPENROUTER_API_KEY`; often `OPENAI_API_KEY` for SUT | Persona model via `-m`; chat sidecar engine via `MATRIX_CHATBOT_ENGINE` (default `gpt-4o-mini`). |
 | `persona-claude-code` | `ANTHROPIC_API_KEY` (or subscription — see below) | Anthropic models |
 | `persona-gemini-cli` | `GEMINI_API_KEY` (or subscription — see below) | Google models, e.g. `google/gemini-2.5-pro` |
 | `persona-codex` | `OPENAI_API_KEY` (or subscription — see below) | OpenAI models, e.g. `openai/gpt-4o` |
-| `persona-openhands-sdk` | **`LLM_API_KEY`**, `DASHSCOPE_API_KEY`, or `OPENROUTER_API_KEY` (match `-m`) | Provider-specific DashScope and OpenRouter keys map automatically to `LLM_API_KEY`. For Anthropic/OpenAI, map explicitly, e.g. `export LLM_API_KEY="$ANTHROPIC_API_KEY"`. |
-| `persona-browser-use` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DASHSCOPE_API_KEY`, or `LLM_API_KEY` | DashScope: set `DASHSCOPE_API_KEY` (+ optional `DASHSCOPE_API_BASE`). |
-| `persona-cocoa` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DASHSCOPE_API_KEY`, or `LLM_API_KEY` | Task image must be AIO Sandbox-based. |
+| `persona-openhands-sdk` | **`LLM_API_KEY`**, `DEEPSEEK_API_KEY`, `DASHSCOPE_API_KEY`, or `OPENROUTER_API_KEY` (match `-m`) | Provider-specific DeepSeek, DashScope, and OpenRouter keys map automatically to `LLM_API_KEY`. For Anthropic/OpenAI, map explicitly, e.g. `export LLM_API_KEY="$ANTHROPIC_API_KEY"`. |
+| `persona-browser-use` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `DASHSCOPE_API_KEY`, or `LLM_API_KEY` | Official DeepSeek: `DEEPSEEK_API_KEY`. DashScope: `DASHSCOPE_API_KEY` (+ optional `DASHSCOPE_API_BASE`). |
+| `persona-cocoa` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `DASHSCOPE_API_KEY`, or `LLM_API_KEY` | Task image must be AIO Sandbox-based. |
 | `persona-computer-1` | `ANTHROPIC_API_KEY` or `DASHSCOPE_API_KEY` | Docker Linux web CUA and linux computer-use. **use.computer** (macOS/iOS) also needs `USE_COMPUTER_API_KEY`. Install extras: `uv sync --extra use-computer --extra computer-1`. |
 
 Chat tasks may also need `OPENAI_API_KEY` and `MATRIX_CHATBOT_*` exports — the

@@ -10,6 +10,7 @@ from typing import Any, Dict, Optional
 # 1200 truncates mid-JSON; keep headroom once the system prompt already carries the
 # full 1290-dim persona profile + questionnaire.
 from matraix.persona_agent_context import SURVEY_MAX_OUTPUT_TOKENS as ANTHROPIC_JSON_MAX_TOKENS
+from matraix.provider_credentials import canonicalize_persona_model
 from playground.llm_usage import JsonCompletion, usage_from_anthropic_payload
 from playground.openai_client import (
     DEFAULT_REQUEST_TIMEOUT_SECONDS,
@@ -19,7 +20,54 @@ from playground.openai_client import (
 )
 
 DASHSCOPE_DEFAULT_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+DASHSCOPE_INTL_DEFAULT_BASE_URL = (
+    "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+)
+DEEPSEEK_DEFAULT_BASE_URL = "https://api.deepseek.com"
 OPENROUTER_DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+_PLACEHOLDER_API_KEYS = frozenset(
+    {
+        "sk-your-dashscope-key-here",
+        "sk-your-deepseek-key-here",
+        "sk-your-key-here",
+        "sk-...",
+        "sk-ant-your-key-here",
+    }
+)
+
+
+def _clean_secret_env(name: str) -> str:
+    """Read an env var and strip whitespace / wrapping quotes from ``.env`` files."""
+    return (os.environ.get(name) or "").strip().strip("'").strip('"')
+
+
+def deepseek_model_id(model: str) -> str:
+    """Return the bare DeepSeek model id from a Harbor persona model string."""
+    value = (model or "").strip()
+    if value.startswith("deepseek/"):
+        return value.split("/", 1)[1]
+    return value
+
+
+def deepseek_openai_client_kwargs(model: str) -> Dict[str, str]:
+    """OpenAI SDK kwargs for the official DeepSeek chat API."""
+    api_key = _clean_secret_env("DEEPSEEK_API_KEY") or _clean_secret_env(
+        "DASHSCOPE_API_KEY"
+    )
+    if not api_key or api_key in _PLACEHOLDER_API_KEYS:
+        raise RuntimeError(
+            "DEEPSEEK_API_KEY is required for persona model {!r}. "
+            "Use a key from https://platform.deepseek.com "
+            "(not Alibaba DashScope / Model Studio).".format(model)
+        )
+    base_url = (
+        _clean_secret_env("DEEPSEEK_API_BASE") or DEEPSEEK_DEFAULT_BASE_URL
+    )
+    return {
+        "model": deepseek_model_id(model),
+        "api_key": api_key,
+        "base_url": base_url,
+    }
 
 
 def dashscope_model_id(model: str) -> str:
@@ -32,16 +80,19 @@ def dashscope_model_id(model: str) -> str:
 
 def dashscope_openai_client_kwargs(model: str) -> Dict[str, str]:
     """OpenAI SDK kwargs for Alibaba DashScope compatible-mode chat."""
-    api_key = (os.environ.get("DASHSCOPE_API_KEY") or "").strip()
-    if not api_key:
+    api_key = _clean_secret_env("DASHSCOPE_API_KEY")
+    if not api_key or api_key in _PLACEHOLDER_API_KEYS:
         raise RuntimeError(
-            "DASHSCOPE_API_KEY is required for persona model {!r}".format(model)
+            "DASHSCOPE_API_KEY is required for persona model {!r}. "
+            "Use a real Alibaba Model Studio key (not platform.deepseek.com). "
+            "International keys need DASHSCOPE_API_BASE="
+            "{}".format(model, DASHSCOPE_INTL_DEFAULT_BASE_URL)
         )
     base_url = (
-        os.environ.get("DASHSCOPE_API_BASE")
-        or os.environ.get("LLM_BASE_URL")
+        _clean_secret_env("DASHSCOPE_API_BASE")
+        or _clean_secret_env("LLM_BASE_URL")
         or DASHSCOPE_DEFAULT_BASE_URL
-    ).strip()
+    )
     return {
         "model": dashscope_model_id(model),
         "api_key": api_key,
@@ -194,7 +245,7 @@ def _llm_request_timeout_seconds() -> float:
 
 def build_json_client(model: str, *, temperature: float = 0.7) -> Any:
     """Return a JSON-mode client for a configured persona model string."""
-    value = (model or "openai/gpt-4o-mini").strip()
+    value = canonicalize_persona_model(model or "openai/gpt-4o-mini")
     timeout_seconds = _llm_request_timeout_seconds()
     if value.startswith("anthropic/"):
         if _llm_proxy_base_url():
@@ -207,6 +258,16 @@ def build_json_client(model: str, *, temperature: float = 0.7) -> Any:
                 provider="anthropic",
             )
         return AnthropicJSONClient(value.split("/", 1)[1], temperature=temperature)
+    if value.startswith("deepseek/"):
+        kwargs = deepseek_openai_client_kwargs(value)
+        return OpenAIChatClient(
+            model=kwargs["model"],
+            api_key=kwargs["api_key"],
+            base_url=kwargs["base_url"],
+            temperature=temperature,
+            timeout_seconds=timeout_seconds,
+            provider="deepseek",
+        )
     if value.startswith("dashscope/"):
         kwargs = dashscope_openai_client_kwargs(value)
         return OpenAIChatClient(
