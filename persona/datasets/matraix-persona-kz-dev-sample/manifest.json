@@ -4,7 +4,7 @@
   "count": 40,
   "seed": 7,
   "schema_version": "1.0",
-  "overlay_version": "kz-overlay-v1",
+  "overlay_version": "kz-overlay-v2",
   "smoke_persona_id": "kz-0001",
   "kz_dimension_ids": [
     "kz_region",

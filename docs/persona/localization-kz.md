@@ -56,6 +56,33 @@ without touching the frozen schema/DAG:
    `kz_ethnicity`, `kz_home_language`, `kz_religion`, `kz_income_band_kzt`,
    `kz_employment`, `kz_digital_habits_kaspi`, `kz_messaging_app`.
 
+### Overlay v2: coherent personas
+
+v1 sampled every `kz_*` field independently and left the base persona's
+Western fields in place, so a single agent prompt could say
+`demo_household_income: $100k-200k` next to
+`kz_income_band_kzt: 150,000-350,000 KZT/month`, or pair a 70-year-old with
+`kz_employment: Student`. Contradictions like these make agent answers
+noise. v2 (`kz-overlay-v2`) fixes that:
+
+- **Conditional sampling.** `kz_home_language` and `kz_religion` depend on
+  `kz_ethnicity`; `kz_employment` depends on the base `age_bracket`
+  (18-24 → mostly students, 65+ → mostly pensioners, working ages never
+  student/pensioner); `kz_income_band_kzt` depends on the base
+  `socioeconomic_band`.
+- **Superseded fields are dropped:** `demo_household_income` (USD),
+  `demo_ethnicity_broad`, `demo_citizenship_status`,
+  `lifex_immigration_generation`, `health_insurance_status`, and
+  `cult_united_states` when it claims the persona is American.
+- **Catalog fields are aligned** with the overlay:
+  `demo_religion_affiliation`, `religiosity` (atheists → Secular),
+  `demo_employment_status`, `urbanicity`, `lang_russian` (Kazakh-at-home →
+  Fluent), `multilingualism`.
+- **Minors are excluded** from the base pool.
+
+`tests/persona/scripts/test_generate_kz_cohort.py` checks these invariants
+on a 200-persona cohort.
+
 These `kz_*` keys are **not** registered in `dimensions.json`, but that is
 fine at runtime:
 

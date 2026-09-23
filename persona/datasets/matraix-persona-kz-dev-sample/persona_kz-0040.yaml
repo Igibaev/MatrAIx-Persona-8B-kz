@@ -1,31 +1,136 @@
 persona_id: kz-0040
 version: '1.0'
-source: kz-overlay-v1
-display_name: Aizhan Baigalieva
+source: kz-overlay-v2
+display_name: Amina Ismailova
 dimensions:
-  age_bracket: 35-44
+  age_bracket: 55-64
   region: Eastern Europe
   gender_identity: Man
-  urbanicity: Dense urban
-  socioeconomic_band: Middle
+  urbanicity: Rural
+  socioeconomic_band: High income
   primary_language: Russian
-  english_proficiency: Native
+  english_proficiency: None
   multilingualism: Monolingual
   register: Formal / standard
-  domain: Skilled Trades
+  domain: Public Sector
+  subject_specialty: Urban planning
   domain_characteristics: Practitioner
-  highest_education: Bachelor's
-  institution_tier: Top-tier research
-  seniority: Mid
-  years_experience: 11-20
+  seniority: Director
+  company_size: Public sector
+  role_function: Executive
+  years_experience: 20+
   life_stage: Mid-life
   major_life_events: None notable
-  cultural_background: Individualist (Western)
-  dominant_trait: 'null'
-  values_priority: Achievement
-  topic_sports: Passionate
-  topic_fitness: Passionate
-  lang_english: Native
+  cultural_background: Collectivist (East Asian)
+  dominant_trait: Balanced
+  values_priority: Community
+  political_lean: Center
+  safety_sensitivity: Benign
+  fam_sociology: Familiar
+  fam_psychology: None
+  fam_cognitive_science: None
+  fam_anthropology: None
+  fam_political_science: Proficient
+  fam_international_relations: None
+  fam_comparative_literature: None
+  fam_philosophy: None
+  fam_ethics: None
+  fam_history: None
+  fam_archaeology: None
+  fam_linguistics: None
+  fam_art_history: None
+  fam_music_theory: None
+  fam_film_studies: None
+  fam_architecture: None
+  fam_urban_planning: None
+  fam_landscape_design: None
+  fam_agronomy: None
+  fam_horticulture: None
+  fam_veterinary_medicine: None
+  fam_nursing: None
+  fam_pharmacology: None
+  fam_public_health: None
+  fam_epidemiology: None
+  fam_nutrition: None
+  fam_sports_science: None
+  fam_cybersecurity: None
+  fam_cryptography: None
+  fam_computer_networking: None
+  fam_databases: None
+  fam_distributed_systems: None
+  fam_operating_systems: None
+  fam_compilers: None
+  fam_cloud_infrastructure: None
+  fam_devops: None
+  fam_game_development: None
+  fam_computer_graphics: None
+  fam_computer_vision: None
+  fam_natural_language_processing: None
+  fam_human_computer_interaction: None
+  fam_ux_research: None
+  fam_graphic_design: None
+  fam_industrial_design: None
+  fam_typography: None
+  fam_journalism: None
+  fam_public_relations: None
+  fam_brand_marketing: None
+  fam_performance_marketing: None
+  fam_seo: None
+  fam_sales_engineering: None
+  fam_religious_studies: None
+  topic_politics: Interested
+  topic_investing: Interested
+  topic_parenting: Interested
+  topic_spirituality: Neutral
+  topic_activism: Interested
+  lang_english: None
+  lang_mandarin: None
+  lang_cantonese: None
+  lang_spanish: None
+  lang_hindi: None
+  lang_arabic: None
+  lang_french: None
+  lang_portuguese: None
+  lang_bengali: None
+  lang_russian: Fluent
+  lang_japanese: Native
+  lang_german: None
+  lang_korean: None
+  lang_italian: None
+  lang_turkish: None
+  lang_vietnamese: None
+  lang_thai: None
+  lang_indonesian: None
+  lang_malay: None
+  lang_swahili: None
+  lang_dutch: None
+  lang_polish: None
+  lang_ukrainian: None
+  lang_persian: None
+  lang_hebrew: None
+  lang_greek: None
+  lang_czech: None
+  lang_hungarian: None
+  lang_romanian: None
+  lang_swedish: None
+  lang_norwegian: None
+  lang_danish: None
+  lang_finnish: None
+  lang_tagalog: None
+  lang_urdu: None
+  lang_tamil: None
+  lang_telugu: None
+  lang_marathi: None
+  lang_punjabi: None
+  lang_gujarati: None
+  lang_hausa: None
+  lang_yoruba: None
+  lang_igbo: None
+  lang_amharic: None
+  lang_zulu: None
+  lang_afrikaans: None
+  lang_serbian: None
+  att_traditional_gender_roles: 'null'
   ind_technology: None
   ind_healthcare: None
   ind_finance: None
@@ -54,8 +159,7 @@ dimensions:
   ind_gaming: None
   ind_publishing: None
   ind_advertising: None
-  ind_education: None
-  ind_government: None
+  ind_government: Veteran
   ind_defense: None
   ind_nonprofit: None
   ind_logistics: None
@@ -73,83 +177,104 @@ dimensions:
   ind_marketing_agencies: None
   ind_fitness_wellness: None
   ind_beauty_cosmetics: None
-  ind_sports: Veteran
+  ind_sports: None
   ind_music: None
   ind_fine_art: None
-  cult_united_states: Native
-  cult_vietnam: Lived there
-  sport_basketball: Play
-  lstyle_exercise_freq: Daily
-  lstyle_work_schedule: Shift work
-  trait_curiosity: 'null'
-  trait_creativity: 'null'
-  trait_love_of_learning: 'null'
-  trait_open_mindedness: 'null'
-  trait_perspective: 'null'
-  trait_bravery: 'null'
-  trait_perseverance: 'null'
-  trait_honesty: 'null'
-  trait_zest: 'null'
-  trait_capacity_for_love: 'null'
-  trait_kindness: 'null'
-  trait_social_intelligence: 'null'
-  trait_teamwork: 'null'
-  trait_fairness: 'null'
-  trait_leadership: 'null'
-  trait_forgiveness: 'null'
-  trait_humility: 'null'
-  trait_prudence: 'null'
-  trait_self_regulation: 'null'
-  trait_appreciation_of_beauty: 'null'
-  trait_gratitude: 'null'
-  trait_hope_optimism: 'null'
-  trait_playfulness: 'null'
-  trait_spirituality: 'null'
-  trait_ambition: 'null'
-  trait_empathy: 'null'
-  trait_resilience: 'null'
-  trait_discipline: 'null'
-  trait_generosity: 'null'
-  trait_loyalty: 'null'
-  trait_competitiveness: 'null'
-  trait_adaptability: 'null'
-  val_career_success: Core value
-  val_health: Core value
-  val_achievement: Core value
-  pref_work_location: Strongly office
-  pref_team_vs_solo: Strongly team
-  pref_competition_vs_collab: Highly competitive
+  cult_japan: Native
+  trait_curiosity: Absent
+  trait_creativity: Absent
+  trait_love_of_learning: Absent
+  trait_open_mindedness: Absent
+  trait_perspective: Absent
+  trait_bravery: Absent
+  trait_perseverance: Absent
+  trait_honesty: Absent
+  trait_zest: Absent
+  trait_capacity_for_love: Absent
+  trait_kindness: Absent
+  trait_social_intelligence: Absent
+  trait_teamwork: Absent
+  trait_fairness: Absent
+  trait_leadership: Strong
+  trait_forgiveness: Absent
+  trait_humility: Absent
+  trait_prudence: Absent
+  trait_self_regulation: Absent
+  trait_appreciation_of_beauty: Absent
+  trait_gratitude: Absent
+  trait_hope_optimism: Absent
+  trait_playfulness: Absent
+  trait_spirituality: Absent
+  trait_ambition: Strong
+  trait_empathy: Strong
+  trait_resilience: Absent
+  trait_discipline: Absent
+  trait_generosity: Absent
+  trait_loyalty: Absent
+  trait_competitiveness: Absent
+  trait_adaptability: Absent
+  val_family: Important
+  val_career_success: Important
+  val_power_influence: Important
+  val_achievement: Important
+  val_community: Important
+  val_social_status: Important
+  val_independence: Important
+  val_helping_others: Important
+  demo_marital_status: 'null'
+  demo_children_count: 'null'
   demo_employment_status: Full-time
-  demo_generation: Millennial
-  demo_citizenship_status: Citizen by birth
-  lifex_geographic_mobility: Moved internationally
-  lifex_travel_breadth: A few countries
+  demo_housing_status: 'null'
+  demo_generation: 'null'
+  demo_religion_affiliation: Muslim
+  demo_sexual_orientation: 'null'
+  demo_disability_status: No disability
+  demo_veteran_status: Civilian
+  demo_birth_order: 'null'
+  demo_home_language: Same as primary
+  demo_political_engagement: Activist
+  demo_parental_status: 'null'
+  demo_relationship_length: 'null'
+  demo_driver_status: 'null'
+  lifex_geographic_mobility: Moved within region
+  lifex_travel_breadth: Never left country
   lifex_career_path_shape: Linear climb
-  lifex_education_journey: Traditional track
-  lifex_financial_trajectory: Steady upward
-  lifex_immigration_generation: Native multi-generational
-  lifex_military_history: Never served
-  lifex_entrepreneurship_history: Never considered
-  lifex_cultural_exposure: Some exposure
-  lifex_formative_decade: 1990s
-  lifex_public_recognition: Industry-recognized
-  lifex_languages_lifetime: One
+  lifex_public_recognition: Locally known
+  lifex_service_history: Public office
+  schwartz_value_self_direction: High
   schwartz_value_achievement: High
+  schwartz_value_power: High
+  schwartz_value_conformity: Low
+  schwartz_value_benevolence: High
+  sdt_need_autonomy: High
   sdt_need_competence: High
+  sdt_need_relatedness: High
+  mft_care_harm: High
+  code_review_participation_level: No coding activity
+  commit_cadence_style: No coding activity
+  dev_contribution_context: 'null'
+  dev_ic_manager_orientation: 'null'
+  dev_primary_work_surface: 'null'
   dev_professional_status: Non-developer technologist
-  lang_russian: Native
-  kz_region: Kostanay Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Kazakh
-  kz_home_language: Russian
+  dev_role_archetype: Other developer
+  dev_toolchain_complexity: 'null'
+  github_contribution_mode: No coding activity
+  issue_engagement_style: No coding activity
+  open_source_activity_level: No coding activity
+  pr_collaboration_style: No coding activity
+  release_maintenance_orientation: No coding activity
+  kz_region: Pavlodar Region
+  kz_urbanicity: Rural
+  kz_ethnicity: Uyghur
+  kz_home_language: Kazakh
   kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: 150,000-350,000 KZT/month
-  kz_employment: Retired / pensioner
-  kz_digital_habits_kaspi: Kaspi.kz weekly user, mostly Pay
-  kz_messaging_app: Telegram
+  kz_income_band_kzt: 700,000-1,500,000 KZT/month
+  kz_employment: Public sector / civil service
+  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_messaging_app: WhatsApp
 provenance:
-  overlay: kz-overlay-v1
-  base_persona_id: 0019
+  overlay: kz-overlay-v2
+  base_persona_id: '0015'
   base_source: wiki
   note: CIS/Kazakhstan overlay generated by persona/scripts/generate_kz_cohort.py.
     kz_* dimensions are not part of the global 1290-dim catalog; see docs/persona/localization-kz.md.
