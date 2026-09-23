@@ -152,3 +152,34 @@ def test_render_task_bundle_without_context_skips_context_file(tmp_path: Path) -
     task_dir = tmp_path / "no-context"
     render_task_bundle(doc, task_dir)
     assert not (task_dir / "input" / "context.md").exists()
+
+
+def test_render_task_bundle_records_title_for_display(tmp_path: Path) -> None:
+    import tomllib
+
+    md = _MINIMAL_MD.replace("title: Sample Survey", 'title: Опрос "Kaspi" \\ тест')
+    doc = parse_survey_markdown(md, default_id="sample-survey")
+    task_dir = tmp_path / "sample-survey"
+    render_task_bundle(doc, task_dir)
+    parsed = tomllib.loads((task_dir / "task.toml").read_text(encoding="utf-8"))
+    assert parsed["metadata"]["title"] == doc.title
+
+
+def test_audience_country_selects_country_pool_not_a_filter() -> None:
+    import json
+
+    from matraix.survey_md import _persona_strategy_json
+
+    md = _MINIMAL_MD.replace("title: Sample Survey", "title: Sample Survey\naudience:\n  country: [KZ]\n  sampleSize: 12")
+    strategy = json.loads(_persona_strategy_json(parse_survey_markdown(md, default_id="s")))
+    assert strategy["pool"] == "persona/datasets/matraix-persona-kz-dev-sample"
+    assert "country" not in strategy["dimensionFilters"]
+    assert strategy["sampling"]["sampleSize"] == 12
+
+
+def test_audience_unknown_country_fails_loudly() -> None:
+    from matraix.survey_md import SurveyMarkdownError, _persona_strategy_json
+
+    md = _MINIMAL_MD.replace("title: Sample Survey", "title: Sample Survey\naudience:\n  country: [FR]")
+    with pytest.raises(SurveyMarkdownError, match="supported: KZ"):
+        _persona_strategy_json(parse_survey_markdown(md, default_id="s"))

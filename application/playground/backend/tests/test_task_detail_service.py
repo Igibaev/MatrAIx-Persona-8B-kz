@@ -263,3 +263,15 @@ def test_get_task_detail_excludes_readme_from_profile_markdown(tmp_path):
     assert "Harbor agent setup notes" not in detail["profileMarkdown"]
     assert detail["instructionMarkdown"].startswith("# Web Task")
     assert detail["extraDocs"][0]["name"] == "README.md"
+
+
+def test_get_task_detail_prefers_metadata_title():
+    from pathlib import Path
+
+    from backend.service.task_detail_service import get_task_detail
+
+    repo_root = Path(__file__).resolve().parents[4]
+    detail = get_task_detail(
+        "application/tasks/example-survey-ru_kaspi-app-feedback", repo_root=repo_root
+    )
+    assert detail["title"] == "Обратная связь по мобильному приложению Kaspi.kz"

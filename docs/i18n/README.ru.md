@@ -114,6 +114,10 @@ uv run matraix survey-from-md my-survey.md --out application/tasks/my-survey
 uv run matraix smoke application/tasks/my-survey
 ```
 
+Чтобы опрос сразу шёл на казахстанских персонах, укажите в шапке файла
+`audience: {country: [KZ], sampleSize: 30}` — в Playground при выборе задачи
+автоматически подставится датасет `matraix-persona-kz-dev-sample`.
+
 **4. Настоящий запуск на персонах** — укажите ключ модели:
 
 ```bash

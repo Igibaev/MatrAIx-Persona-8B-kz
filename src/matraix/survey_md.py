@@ -278,6 +278,7 @@ artifacts = [ "/app/output",]
 name = "application/{slug}"
 
 [metadata]
+title = {title}
 difficulty = "easy"
 type = "survey"
 domain = "software"
@@ -357,22 +358,53 @@ def _questionnaire_yaml(doc: SurveyDocument) -> str:
     return yaml.safe_dump(payload, allow_unicode=True, sort_keys=False)
 
 
+# ``audience.country`` is not a persona dimension (the global schema has no
+# country field), so it selects a country-specific persona pool instead of
+# becoming a filter that would match nobody.
+COUNTRY_PERSONA_POOLS: dict[str, str] = {
+    "KZ": "persona/datasets/matraix-persona-kz-dev-sample",
+}
+
+
+def _audience_pool(audience: dict[str, object]) -> str | None:
+    explicit = str(audience.get("pool") or "").strip()
+    if explicit:
+        return explicit
+    country = audience.get("country")
+    if country is None:
+        return None
+    codes = [str(code).strip().upper() for code in (country if isinstance(country, list) else [country])]
+    codes = [code for code in codes if code]
+    if len(codes) != 1 or codes[0] not in COUNTRY_PERSONA_POOLS:
+        supported = ", ".join(sorted(COUNTRY_PERSONA_POOLS))
+        raise SurveyMarkdownError(
+            f"audience.country: no persona pool for {codes or country!r}; "
+            f"supported: {supported}. Set audience.pool to use another dataset."
+        )
+    return COUNTRY_PERSONA_POOLS[codes[0]]
+
+
 def _persona_strategy_json(doc: SurveyDocument) -> str:
+    pool = _audience_pool(doc.audience)
     dimension_filters = {
         key: value if isinstance(value, list) else [value]
         for key, value in doc.audience.items()
-        if key != "sampleSize"
+        if key not in {"sampleSize", "country", "pool"}
     }
     sample_size = doc.audience.get("sampleSize", 20)
-    payload = {
-        "schemaVersion": "1.0",
-        "sources": [],
-        "dimensionFilters": dimension_filters,
-        "sampling": {
-            "mode": "random",
-            "sampleSize": int(sample_size) if isinstance(sample_size, (int, float)) else 20,
-        },
-    }
+    payload: dict[str, object] = {"schemaVersion": "1.0"}
+    if pool:
+        payload["pool"] = pool
+    payload.update(
+        {
+            "sources": [],
+            "dimensionFilters": dimension_filters,
+            "sampling": {
+                "mode": "random",
+                "sampleSize": int(sample_size) if isinstance(sample_size, (int, float)) else 20,
+            },
+        }
+    )
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -548,7 +580,12 @@ def render_task_bundle(doc: SurveyDocument, task_dir: Path) -> list[Path]:
             path.chmod(path.stat().st_mode | 0o111)
         written.append(path)
 
-    _write(task_dir / "task.toml", _TASK_TOML_TEMPLATE.format(slug=slug, language=doc.language))
+    _write(
+        task_dir / "task.toml",
+        _TASK_TOML_TEMPLATE.format(
+            slug=slug, language=doc.language, title=json.dumps(doc.title, ensure_ascii=False)
+        ),
+    )
     _write(task_dir / "instruction.md", _instruction_markdown(doc))
     _write(input_dir / "questionnaire.yaml", _questionnaire_yaml(doc))
     if doc.context:

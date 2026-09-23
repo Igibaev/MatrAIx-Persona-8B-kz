@@ -158,10 +158,13 @@ def validate_persona_strategy_file(
         has_filters = isinstance(filters, dict) and any(
             isinstance(vals, list) and len(vals) > 0 for vals in filters.values()
         )
-        if not has_filters and not cohort_id:
+        # A dedicated persona pool (e.g. the Kazakhstan cohort) is itself a
+        # target audience.
+        pool = normalized.get("pool")
+        if not has_filters and not cohort_id and not pool:
             errors.append(
-                f"{rel}: declare a target cohort via non-empty dimensionFilters "
-                "and/or cohortId (most tasks filter to a product audience)"
+                f"{rel}: declare a target cohort via non-empty dimensionFilters, "
+                "cohortId and/or pool (most tasks filter to a product audience)"
             )
 
     if mode == "random":

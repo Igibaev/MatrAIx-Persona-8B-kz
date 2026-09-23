@@ -247,6 +247,10 @@ def _task_title_from_trial(repo_root: Path, trial_dir: Path) -> str | None:
         data = tomllib.loads(toml_path.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return None
+    meta = data.get("metadata")
+    explicit_title = meta.get("title") if isinstance(meta, dict) else None
+    if isinstance(explicit_title, str) and explicit_title.strip():
+        return explicit_title.strip()
     task_block = data.get("task")
     name = task_block.get("name") if isinstance(task_block, dict) else None
     if isinstance(name, str) and name.strip():

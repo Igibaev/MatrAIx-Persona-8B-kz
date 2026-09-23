@@ -5,6 +5,7 @@ artifacts = [ "/app/output",]
 name = "application/example-survey-ru_kaspi-app-feedback"
 
 [metadata]
+title = "Обратная связь по мобильному приложению Kaspi.kz"
 difficulty = "easy"
 type = "survey"
 domain = "software"

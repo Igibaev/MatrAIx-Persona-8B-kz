@@ -206,8 +206,14 @@ def parse_application_task(task_dir: Path) -> ApplicationTaskRecord | None:
     task_block = raw.get("task") if isinstance(raw.get("task"), dict) else {}
     task_name = str(task_block.get("name") or "").strip() or f"application/{folder_name.replace('_', '-')}"
     _, instruction_description = read_instruction_meta(task_dir / "instruction.md")
-    # Display title always comes from ``[task].name``, not instruction H1.
-    title = title_from_harbor_task_name(task_name) or humanize_folder(folder_name)
+    # Display title: explicit ``[metadata].title`` (e.g. a Markdown-imported
+    # survey's own title) wins; otherwise derive it from ``[task].name``, never
+    # from the instruction H1.
+    title = (
+        str(meta.get("title") or "").strip()
+        or title_from_harbor_task_name(task_name)
+        or humanize_folder(folder_name)
+    )
     description = instruction_description or f"Harbor task ({folder_name})."
 
     return ApplicationTaskRecord(

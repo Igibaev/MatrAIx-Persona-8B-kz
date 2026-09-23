@@ -65,6 +65,7 @@ def get_task_detail(task_path: str, *, repo_root: Path) -> dict[str, Any]:
     difficulty = ""
     tags: list[str] = []
     task_name = task_dir.name
+    explicit_title = ""
     toml_path = task_dir / "task.toml"
     if toml_path.is_file():
         raw = tomllib.loads(toml_path.read_text(encoding="utf-8"))
@@ -77,11 +78,16 @@ def get_task_detail(task_path: str, *, repo_root: Path) -> dict[str, Any]:
             tags = [str(item) for item in raw_tags if str(item).strip()]
         task_block = raw.get("task") if isinstance(raw.get("task"), dict) else {}
         task_name = str(task_block.get("name") or task_name)
+        explicit_title = str(meta.get("title") or "").strip()
 
     from backend.service.application_task_metadata import title_from_harbor_task_name
     from backend.service.persona_strategy import load_persona_strategy
 
-    title = title_from_harbor_task_name(task_name) or _humanize_key(task_dir.name.replace("-", " "))
+    title = (
+        explicit_title
+        or title_from_harbor_task_name(task_name)
+        or _humanize_key(task_dir.name.replace("-", " "))
+    )
     description = instruction_blurb
     persona_strategy = load_persona_strategy(task_dir)
     bundle = load_task_content_bundle_for_task_path(normalized, repo_root=repo_root)

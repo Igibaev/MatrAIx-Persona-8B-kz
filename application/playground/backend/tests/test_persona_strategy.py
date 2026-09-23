@@ -208,3 +208,22 @@ def test_get_task_detail_includes_persona_strategy(tmp_path) -> None:
     assert detail["personaStrategy"]["sampling"]["mode"] == "random"
     assert detail["personaStrategy"]["sampling"]["sampleSize"] == 6
     assert detail["personaStrategy"]["dimensionFilters"]["age_bracket"] == ["18-24", "25-34"]
+
+
+def test_validate_accepts_pool_as_target_cohort(tmp_path):
+    import json
+
+    from backend.service.persona_strategy import validate_persona_strategy_file
+
+    (tmp_path / "persona_strategy.json").write_text(
+        json.dumps(
+            {
+                "schemaVersion": "1.0",
+                "pool": "persona/datasets/matraix-persona-kz-dev-sample",
+                "dimensionFilters": {},
+                "sampling": {"mode": "random", "sampleSize": 30},
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert validate_persona_strategy_file(tmp_path) == []

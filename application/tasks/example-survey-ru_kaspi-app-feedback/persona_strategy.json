@@ -1,11 +1,8 @@
 {
   "schemaVersion": "1.0",
+  "pool": "persona/datasets/matraix-persona-kz-dev-sample",
   "sources": [],
-  "dimensionFilters": {
-    "country": [
-      "KZ"
-    ]
-  },
+  "dimensionFilters": {},
   "sampling": {
     "mode": "random",
     "sampleSize": 30
