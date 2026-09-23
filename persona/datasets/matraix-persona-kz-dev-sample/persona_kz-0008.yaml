@@ -1,7 +1,7 @@
 persona_id: kz-0008
 version: '1.0'
-source: kz-overlay-v2
-display_name: Bekzod Yusupova
+source: kz
+display_name: Шерзод Юсупов
 dimensions:
   age_bracket: 45-54
   region: Eastern Europe
@@ -71,16 +71,17 @@ dimensions:
   stackoverflow_usage_pattern: Multiple times daily
   primary_language: Russian
   lang_russian: Native
-  kz_region: Ulytau Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Uzbek
-  kz_home_language: Russian
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Public sector / civil service
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: Улытауская область
+  kz_urbanicity: Город
+  kz_ethnicity: Узбек
+  kz_home_language: Русский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Госсектор / госслужба
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
   demo_religion_affiliation: Muslim
+  gender_identity: Man
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: 0080

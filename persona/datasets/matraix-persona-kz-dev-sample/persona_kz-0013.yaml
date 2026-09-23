@@ -1,7 +1,7 @@
 persona_id: kz-0013
 version: '1.0'
-source: kz-overlay-v2
-display_name: Zhanna Dzhaksybekov
+source: kz
+display_name: Мадина Ахметова
 dimensions:
   age_bracket: 45-54
   region: Eastern Europe
@@ -175,14 +175,14 @@ dimensions:
   human_help_boundary_for_ai_coding: When trust is low
   lang_russian: Fluent
   multilingualism: Bilingual
-  kz_region: Almaty city
-  kz_urbanicity: Urban
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Private sector employee
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: г. Алматы
+  kz_urbanicity: Город
+  kz_ethnicity: Казашка
+  kz_home_language: Казахский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Сотрудник частной компании
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
   urbanicity: Dense urban
 provenance:

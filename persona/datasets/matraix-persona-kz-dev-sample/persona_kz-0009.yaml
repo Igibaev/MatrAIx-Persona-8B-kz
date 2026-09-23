@@ -1,7 +1,7 @@
 persona_id: kz-0009
 version: '1.0'
-source: kz-overlay-v2
-display_name: Sergey Kuznetsova
+source: kz
+display_name: Дмитрий Кузнецов
 dimensions:
   age_bracket: 65+
   region: Eastern Europe
@@ -715,14 +715,14 @@ dimensions:
   open_source_activity_level: No coding activity
   pr_collaboration_style: No coding activity
   release_maintenance_orientation: No coding activity
-  kz_region: Shymkent city
-  kz_urbanicity: Urban
-  kz_ethnicity: Russian
-  kz_home_language: Russian
-  kz_religion: Atheist / non-religious
-  kz_income_band_kzt: 700,000-1,500,000 KZT/month
-  kz_employment: Retired / pensioner
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: г. Шымкент
+  kz_urbanicity: Город
+  kz_ethnicity: Русский
+  kz_home_language: Русский
+  kz_religion: Атеист / нерелигиозен
+  kz_income_band_kzt: 700 000–1 500 000 ₸ в месяц
+  kz_employment: Пенсионер
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
 provenance:
   overlay: kz-overlay-v2

@@ -1,7 +1,7 @@
 persona_id: kz-0040
 version: '1.0'
-source: kz-overlay-v2
-display_name: Amina Ismailova
+source: kz
+display_name: Абдурашид Турдиев
 dimensions:
   age_bracket: 55-64
   region: Eastern Europe
@@ -10,7 +10,7 @@ dimensions:
   socioeconomic_band: High income
   primary_language: Russian
   english_proficiency: None
-  multilingualism: Monolingual
+  multilingualism: Bilingual
   register: Formal / standard
   domain: Public Sector
   subject_specialty: Urban planning
@@ -263,14 +263,14 @@ dimensions:
   open_source_activity_level: No coding activity
   pr_collaboration_style: No coding activity
   release_maintenance_orientation: No coding activity
-  kz_region: Pavlodar Region
-  kz_urbanicity: Rural
-  kz_ethnicity: Uyghur
-  kz_home_language: Kazakh
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: 700,000-1,500,000 KZT/month
-  kz_employment: Public sector / civil service
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: Павлодарская область
+  kz_urbanicity: Село
+  kz_ethnicity: Уйгур
+  kz_home_language: Казахский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: 700 000–1 500 000 ₸ в месяц
+  kz_employment: Госсектор / госслужба
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
 provenance:
   overlay: kz-overlay-v2

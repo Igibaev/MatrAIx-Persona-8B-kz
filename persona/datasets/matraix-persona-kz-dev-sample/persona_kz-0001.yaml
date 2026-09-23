@@ -1,7 +1,7 @@
 persona_id: kz-0001
 version: '1.0'
-source: kz-overlay-v2
-display_name: Madina Abenov
+source: kz
+display_name: Ержан Абенов
 dimensions:
   age_bracket: 25-34
   region: Eastern Europe
@@ -129,17 +129,19 @@ dimensions:
   stackoverflow_usage_pattern: Weekly reference
   primary_language: Russian
   lang_russian: Fluent
-  kz_region: Almaty Region
-  kz_urbanicity: Rural
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: 700,000-1,500,000 KZT/month
-  kz_employment: Private sector employee
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: Алматинская область
+  kz_urbanicity: Село
+  kz_ethnicity: Казах
+  kz_home_language: Казахский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: 700 000–1 500 000 ₸ в месяц
+  kz_employment: Сотрудник частной компании
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
   demo_religion_affiliation: Muslim
   urbanicity: Rural
+  multilingualism: Bilingual
+  gender_identity: Man
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: 0083

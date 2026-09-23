@@ -77,6 +77,14 @@ def test_cohort_has_no_contradictions_between_base_and_kz_fields() -> None:
             assert dims["kz_religion"] != "Islam (Sunni, Hanafi)"
         if dims["kz_religion"] == "Atheist / non-religious":
             assert dims["religiosity"] == "Secular"
+        first_name = record["display_name"].split()[0]
+        pool = kz._KZ_NAME_POOLS.get(dims["kz_ethnicity"], kz._KZ_DEFAULT_NAME_POOL)
+        if dims["gender_identity"] == "Woman":
+            assert first_name in pool["female"]
+        elif dims["gender_identity"] == "Man":
+            assert first_name in pool["male"]
+        if dims["kz_home_language"] != "Russian":
+            assert dims["multilingualism"] in {"Bilingual", "Trilingual+"}
         if dims["kz_urbanicity"] == "Rural":
             assert dims["urbanicity"] == "Rural"
         band = dims.get("socioeconomic_band")
@@ -124,7 +132,7 @@ def test_write_cohort_round_trips_through_yaml(tmp_path: Path) -> None:
         "dimensions": {"age_bracket": "25-34"},
     }
     record = kz.build_kz_persona(base=base, kz_index=1, rng=rng, version="1.0")
-    kz.write_cohort([record], tmp_path, seed=9)
+    kz.write_cohort([record], tmp_path, seed=9, lang="en")
 
     manifest_path = tmp_path / "manifest.json"
     assert manifest_path.is_file()
@@ -134,3 +142,60 @@ def test_write_cohort_round_trips_through_yaml(tmp_path: Path) -> None:
     loaded = yaml.safe_load(persona_path.read_text(encoding="utf-8"))
     assert loaded["persona_id"] == "kz-0001"
     assert EXPECTED_KZ_KEYS.issubset(loaded["dimensions"].keys())
+
+
+@pytest.mark.skipif(not BASE_POOL_DIR.is_dir(), reason="dev sample pool not checked out")
+def test_manifest_lists_personas_so_the_pool_is_not_empty() -> None:
+    """Playground/CLI enumerate pools via manifest["personas"] (load_manifest)."""
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+    from matraix.persona_job import load_manifest
+
+    pool_dir = REPO_ROOT / "persona" / "datasets" / "matraix-persona-kz-dev-sample"
+    entries = load_manifest(pool_dir, repo_root=REPO_ROOT)
+    assert len(entries) == 40
+    for entry in entries:
+        assert (REPO_ROOT / entry["path"]).is_file()
+        assert entry["display_name"]
+        assert entry["dimensions"]["kz_region"]
+
+
+def test_display_name_matches_gender_and_feminizes_surname() -> None:
+    for index in range(1, 30):
+        pid = f"kz-{index:04d}"
+        woman = kz._kz_display_name(pid, "Kazakh", "Woman")
+        man = kz._kz_display_name(pid, "Kazakh", "Man")
+        first_w, last_w = woman.split()
+        first_m, last_m = man.split()
+        assert first_w in kz._KZ_NAME_POOLS["Kazakh"]["female"]
+        assert first_m in kz._KZ_NAME_POOLS["Kazakh"]["male"]
+        assert last_w.endswith("а")
+        assert last_w[:-1] == last_m
+    assert kz._feminine_surname("Шмидт") == "Шмидт"
+    assert kz._feminine_surname("Коваленко") == "Коваленко"
+
+
+@pytest.mark.skipif(not BASE_POOL_DIR.is_dir(), reason="dev sample pool not checked out")
+def test_every_overlay_value_has_a_russian_label() -> None:
+    records = kz.generate_kz_cohort(count=300, seed=21, base_dir=BASE_POOL_DIR)
+    for record in records:
+        localized = kz.localize_overlay(record["dimensions"], "ru")
+        for key in EXPECTED_KZ_KEYS:
+            assert localized[key] != record["dimensions"][key] or key == "kz_messaging_app", (
+                key,
+                record["dimensions"][key],
+            )
+        assert localized["kz_home_language"] in kz.KZ_HOME_LANGUAGE_LABELS_RU.values()
+
+
+def test_localize_overlay_leaves_catalog_dims_and_rejects_unknown_lang() -> None:
+    dims = {"region": "Eastern Europe", "kz_region": "Almaty city", "kz_ethnicity": "Russian",
+            "kz_home_language": "Russian"}
+    ru = kz.localize_overlay(dims, "ru")
+    assert ru["region"] == "Eastern Europe"
+    assert ru["kz_region"] == "г. Алматы"
+    assert ru["kz_ethnicity"] == "Русский"
+    assert kz.localize_overlay({**dims, "gender_identity": "Woman"}, "ru")["kz_ethnicity"] == "Русская"
+    assert ru["kz_home_language"] == "Русский"
+    assert kz.localize_overlay(dims, "en") == dims
+    with pytest.raises(ValueError):
+        kz.localize_overlay(dims, "de")

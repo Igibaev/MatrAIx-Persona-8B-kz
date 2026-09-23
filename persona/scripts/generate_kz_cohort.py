@@ -143,49 +143,80 @@ KZ_MESSAGING_APP_WEIGHTS: list[tuple[str, float]] = [
     ("Both WhatsApp and Telegram", 20.0),
 ]
 
-# Name pools keyed by kz_ethnicity so display names actually match the
-# overlay's ethnicity field, instead of inheriting the base persona's
-# region-generic (Eastern-Europe-pool) name from persona_display_name.py.
-_KZ_NAME_POOLS: dict[str, list[tuple[str, str]]] = {
-    "Kazakh": [
-        ("Aigerim", "Zhaksybekova"),
-        ("Nurlan", "Abenov"),
-        ("Dana", "Serikova"),
-        ("Yerlan", "Tulegenov"),
-        ("Aizhan", "Kaliyeva"),
-        ("Askar", "Nurpeisov"),
-        ("Zhanna", "Baigalieva"),
-        ("Talgat", "Amanzholov"),
-        ("Madina", "Sultanova"),
-        ("Bekzat", "Dzhaksybekov"),
-    ],
-    "Russian": [
-        ("Anastasia", "Volkova"),
-        ("Sergey", "Petrov"),
-        ("Elena", "Ivanova"),
-        ("Dmitry", "Sokolov"),
-        ("Marina", "Kuznetsova"),
-        ("Andrey", "Morozov"),
-    ],
-    "Uzbek": [("Nodira", "Yusupova"), ("Bekzod", "Rashidov")],
-    "Ukrainian": [("Olena", "Kovalenko"), ("Taras", "Shevchenko")],
-    "Uyghur": [("Nurbek", "Turdiyev"), ("Amina", "Ismailova")],
-    "Tatar": [("Ainur", "Yunusova"), ("Rustam", "Gainutdinov")],
-    "German": [("Irina", "Schmidt"), ("Viktor", "Wagner")],
+# Name pools keyed by kz_ethnicity so display names match the overlay's
+# ethnicity and the base persona's gender. Names are Cyrillic because the
+# target audience reads Russian; surnames are stored in the masculine form and
+# feminized by ``_feminine_surname``.
+_KZ_NAME_POOLS: dict[str, dict[str, list[str]]] = {
+    "Kazakh": {
+        "female": ["Айгерим", "Дана", "Айжан", "Жанна", "Мадина", "Асель", "Гульнара", "Сауле"],
+        "male": ["Нурлан", "Ерлан", "Аскар", "Талгат", "Бекзат", "Даурен", "Ержан", "Санжар"],
+        "surnames": ["Жаксыбеков", "Абенов", "Сериков", "Тулегенов", "Калиев", "Нурпеисов",
+                     "Байгалиев", "Аманжолов", "Султанов", "Ахметов"],
+    },
+    "Russian": {
+        "female": ["Анастасия", "Елена", "Марина", "Ольга", "Татьяна", "Ирина"],
+        "male": ["Сергей", "Дмитрий", "Андрей", "Алексей", "Владимир", "Игорь"],
+        "surnames": ["Волков", "Петров", "Иванов", "Соколов", "Кузнецов", "Морозов"],
+    },
+    "Uzbek": {
+        "female": ["Нодира", "Дилноза", "Гулнора"],
+        "male": ["Бекзод", "Рустам", "Шерзод"],
+        "surnames": ["Юсупов", "Рашидов", "Каримов"],
+    },
+    "Ukrainian": {
+        "female": ["Олена", "Оксана", "Наталья"],
+        "male": ["Тарас", "Богдан", "Николай"],
+        "surnames": ["Коваленко", "Шевченко", "Бондаренко"],
+    },
+    "Uyghur": {
+        "female": ["Амина", "Мукаддас", "Гулбахор"],
+        "male": ["Нурбек", "Абдурашид", "Ильхам"],
+        "surnames": ["Турдиев", "Исмаилов", "Масимов"],
+    },
+    "Tatar": {
+        "female": ["Айнур", "Гульнур", "Альфия"],
+        "male": ["Рустам", "Ильдар", "Марат"],
+        "surnames": ["Юнусов", "Гайнутдинов", "Сафин"],
+    },
+    "German": {
+        "female": ["Ирина", "Елена", "Ольга"],
+        "male": ["Виктор", "Александр", "Андрей"],
+        "surnames": ["Шмидт", "Вагнер", "Беккер"],
+    },
 }
-_KZ_DEFAULT_NAME_POOL: list[tuple[str, str]] = [
-    ("Aigerim", "Zhaksybekova"),
-    ("Sergey", "Petrov"),
-    ("Nurlan", "Abenov"),
-]
+_KZ_DEFAULT_NAME_POOL = {
+    "female": ["Айгерим", "Анастасия", "Мадина", "Елена"],
+    "male": ["Нурлан", "Сергей", "Аскар", "Дмитрий"],
+    "surnames": ["Абенов", "Петров", "Ким", "Алиев"],
+}
 
 
-def _kz_display_name(persona_id: str, ethnicity: str) -> str:
+def _feminine_surname(surname: str) -> str:
+    """Russian/Kazakh-style feminine surname: Абенов → Абенова; Шмидт stays."""
+    if surname.endswith(("ов", "ев", "ин", "ын")):
+        return surname + "а"
+    if surname.endswith("ский"):
+        return surname[: -len("ий")] + "ая"
+    return surname
+
+
+def _is_female(gender_identity: Any, digest: str) -> bool:
+    if gender_identity == "Woman":
+        return True
+    if gender_identity == "Man":
+        return False
+    return int(digest[16:18], 16) % 2 == 0
+
+
+def _kz_display_name(persona_id: str, ethnicity: str, gender_identity: Any = None) -> str:
     pool = _KZ_NAME_POOLS.get(ethnicity) or _KZ_DEFAULT_NAME_POOL
     digest = hashlib.sha256(f"{persona_id}:{ethnicity}".encode()).hexdigest()
-    first = pool[int(digest[:8], 16) % len(pool)][0]
-    last = pool[int(digest[8:16], 16) % len(pool)][1]
-    return f"{first} {last}"
+    female = _is_female(gender_identity, digest)
+    first_names = pool["female"] if female else pool["male"]
+    first = first_names[int(digest[:8], 16) % len(first_names)]
+    last = pool["surnames"][int(digest[8:16], 16) % len(pool["surnames"])]
+    return f"{first} {_feminine_surname(last) if female else last}"
 
 
 def _weighted_choice(rng: random.Random, weighted: list[tuple[str, float]]) -> str:
@@ -400,7 +431,9 @@ def _reconcile_base_dimensions(dimensions: dict[str, Any], overlay: dict[str, st
     home_language = overlay["kz_home_language"]
     if home_language == "Kazakh":
         dimensions["lang_russian"] = "Fluent"
-    if home_language == "Kazakh and Russian (bilingual)":
+    # Kazakh at home (alone or alongside Russian) plus Russian at Native/Fluent
+    # is bilingualism, never "Monolingual".
+    if home_language in {"Kazakh", "Kazakh and Russian (bilingual)"}:
         if dimensions.get("multilingualism") in (None, "Monolingual"):
             dimensions["multilingualism"] = "Bilingual"
 
@@ -419,11 +452,18 @@ def build_kz_persona(
     _reconcile_base_dimensions(dimensions, overlay)
 
     persona_id = f"kz-{kz_index:04d}"
+    if not dimensions.get("gender_identity"):
+        # The display name implies a gender; record it so the prompt agrees.
+        digest = hashlib.sha256(f"{persona_id}:{overlay['kz_ethnicity']}".encode()).hexdigest()
+        dimensions["gender_identity"] = "Woman" if _is_female(None, digest) else "Man"
     record: dict[str, Any] = {
         "persona_id": persona_id,
         "version": version,
-        "source": "kz-overlay-v2",
-        "display_name": _kz_display_name(persona_id, overlay["kz_ethnicity"]),
+        # Short source label: it is shown as a chip/filter next to the name.
+        "source": "kz",
+        "display_name": _kz_display_name(
+            persona_id, overlay["kz_ethnicity"], dimensions.get("gender_identity")
+        ),
         "dimensions": dimensions,
         "provenance": {
             "overlay": "kz-overlay-v2",
@@ -464,14 +504,161 @@ def generate_kz_cohort(
     return out
 
 
-def write_cohort(records: list[dict[str, Any]], out_dir: Path, *, seed: int) -> None:
+# Russian display values for the kz_* overlay. Generation logic works on the
+# English values above; ``write_cohort(lang="ru")`` localizes only what lands
+# on disk, so persona cards, agent prompts and ``matraix results --group-by
+# kz_region`` read naturally for a Russian-speaking audience.
+KZ_VALUE_LABELS_RU: dict[str, str] = {
+    # kz_region
+    "Almaty city": "г. Алматы",
+    "Astana city": "г. Астана",
+    "Shymkent city": "г. Шымкент",
+    "Turkistan Region": "Туркестанская область",
+    "Almaty Region": "Алматинская область",
+    "Karaganda Region": "Карагандинская область",
+    "East Kazakhstan Region": "Восточно-Казахстанская область",
+    "Jambyl Region": "Жамбылская область",
+    "Kyzylorda Region": "Кызылординская область",
+    "Aktobe Region": "Актюбинская область",
+    "West Kazakhstan Region": "Западно-Казахстанская область",
+    "Atyrau Region": "Атырауская область",
+    "Mangystau Region": "Мангистауская область",
+    "Pavlodar Region": "Павлодарская область",
+    "Kostanay Region": "Костанайская область",
+    "North Kazakhstan Region": "Северо-Казахстанская область",
+    "Akmola Region": "Акмолинская область",
+    "Abai Region": "Абайская область",
+    "Jetisu Region": "Жетысуская область",
+    "Ulytau Region": "Улытауская область",
+    # kz_urbanicity
+    "Urban": "Город",
+    "Rural": "Село",
+    # kz_religion
+    "Islam (Sunni, Hanafi)": "Ислам (суннизм, ханафитский мазхаб)",
+    "Russian Orthodox Christian": "Православие",
+    "Atheist / non-religious": "Атеист / нерелигиозен",
+    "Other / prefer not to say": "Другое / не указывает",
+    # kz_income_band_kzt
+    "<150,000 KZT/month": "до 150 000 ₸ в месяц",
+    "150,000-350,000 KZT/month": "150 000–350 000 ₸ в месяц",
+    "350,000-700,000 KZT/month": "350 000–700 000 ₸ в месяц",
+    "700,000-1,500,000 KZT/month": "700 000–1 500 000 ₸ в месяц",
+    "1,500,000+ KZT/month": "от 1 500 000 ₸ в месяц",
+    # kz_employment
+    "Private sector employee": "Сотрудник частной компании",
+    "Public sector / civil service": "Госсектор / госслужба",
+    "Quasi-state company (Samruk-Kazyna group, national holdings)": (
+        "Квазигоссектор (группа «Самрук-Казына», нацхолдинги)"
+    ),
+    "Self-employed / small business owner": "Самозанятый / владелец малого бизнеса",
+    "Gig work (Yandex Go, inDrive, Wolt courier, ...)": (
+        "Платформенная занятость (Yandex Go, inDrive, курьер Wolt и др.)"
+    ),
+    "Student": "Студент",
+    "Retired / pensioner": "Пенсионер",
+    # kz_digital_habits_kaspi
+    "Kaspi.kz daily super-app user (Pay + Shop + Bank)": (
+        "Kaspi.kz каждый день (платежи, магазин, банк)"
+    ),
+    "Kaspi.kz weekly user, mostly Pay": "Kaspi.kz раз в неделю, в основном платежи",
+    "Kaspi.kz occasional user": "Kaspi.kz изредка",
+    "Does not use Kaspi.kz": "Не пользуется Kaspi.kz",
+    # kz_messaging_app
+    "Both WhatsApp and Telegram": "И WhatsApp, и Telegram",
+}
+# kz_ethnicity labels as (masculine, feminine) so they agree with the persona.
+KZ_ETHNICITY_LABELS_RU: dict[str, tuple[str, str]] = {
+    "Kazakh": ("Казах", "Казашка"),
+    "Russian": ("Русский", "Русская"),
+    "Uzbek": ("Узбек", "Узбечка"),
+    "Ukrainian": ("Украинец", "Украинка"),
+    "Uyghur": ("Уйгур", "Уйгурка"),
+    "Tatar": ("Татарин", "Татарка"),
+    "German": ("Немец", "Немка"),
+    "Other (Korean, Azerbaijani, Turkish, ...)": (
+        "Другая (корейцы, азербайджанцы, турки и др.)",
+        "Другая (корейцы, азербайджанцы, турки и др.)",
+    ),
+}
+# kz_home_language shares "Kazakh"/"Russian" with kz_ethnicity but needs the
+# language, not the nationality.
+KZ_HOME_LANGUAGE_LABELS_RU: dict[str, str] = {
+    "Kazakh": "Казахский",
+    "Russian": "Русский",
+    "Kazakh and Russian (bilingual)": "Казахский и русский (двуязычие)",
+}
+
+
+def localize_overlay(dimensions: dict[str, Any], lang: str) -> dict[str, Any]:
+    """Return a copy with kz_* values in ``lang`` (``en`` keeps canonical values)."""
+    if lang == "en":
+        return dict(dimensions)
+    if lang != "ru":
+        raise ValueError(f"unsupported overlay language: {lang!r}")
+    localized = dict(dimensions)
+    for key, value in dimensions.items():
+        if not key.startswith("kz_") or not isinstance(value, str):
+            continue
+        if key == "kz_ethnicity" and value in KZ_ETHNICITY_LABELS_RU:
+            masculine, feminine = KZ_ETHNICITY_LABELS_RU[value]
+            localized[key] = feminine if dimensions.get("gender_identity") == "Woman" else masculine
+            continue
+        table = KZ_HOME_LANGUAGE_LABELS_RU if key == "kz_home_language" else KZ_VALUE_LABELS_RU
+        localized[key] = table.get(value, value)
+    return localized
+
+
+CARD_PREVIEW_DIMENSIONS: tuple[str, ...] = (
+    "age_bracket",
+    "gender_identity",
+    "kz_region",
+    "kz_ethnicity",
+    "kz_home_language",
+    "kz_employment",
+)
+
+
+def _repo_relative(path: Path) -> str:
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
+def write_cohort(
+    records: list[dict[str, Any]], out_dir: Path, *, seed: int, lang: str = "ru"
+) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
+    records = [
+        {**record, "dimensions": localize_overlay(record["dimensions"], lang)}
+        for record in records
+    ]
     for record in records:
         path = out_dir / f"persona_{record['persona_id']}.yaml"
         path.write_text(
             yaml.safe_dump(record, allow_unicode=True, sort_keys=False),
             encoding="utf-8",
         )
+    # Playground and ``matraix.persona_job.load_manifest`` enumerate a pool from
+    # ``manifest.json["personas"]``; without this list the pool reads as empty.
+    manifest_personas = []
+    for record in records:
+        dims = record["dimensions"]
+        manifest_personas.append(
+            {
+                "persona_id": record["persona_id"],
+                "path": _repo_relative(out_dir / f"persona_{record['persona_id']}.yaml"),
+                "source": record["source"],
+                "display_name": record["display_name"],
+                "dimensions": {
+                    key: dims[key] for key in CARD_PREVIEW_DIMENSIONS if dims.get(key)
+                },
+            }
+        )
+    source_counts: dict[str, int] = {}
+    for record in records:
+        source_counts[record["source"]] = source_counts.get(record["source"], 0) + 1
     manifest = {
         "kind": "matraix-persona-kz-dev-sample",
         "description": (
@@ -483,6 +670,7 @@ def write_cohort(records: list[dict[str, Any]], out_dir: Path, *, seed: int) -> 
         "seed": seed,
         "schema_version": "1.0",
         "overlay_version": "kz-overlay-v2",
+        "overlay_language": lang,
         "smoke_persona_id": records[0]["persona_id"] if records else None,
         "kz_dimension_ids": [
             "kz_region",
@@ -495,6 +683,8 @@ def write_cohort(records: list[dict[str, Any]], out_dir: Path, *, seed: int) -> 
             "kz_digital_habits_kaspi",
             "kz_messaging_app",
         ],
+        "source_counts": source_counts,
+        "personas": manifest_personas,
     }
     (out_dir / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -507,10 +697,16 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--base-pool", type=Path, default=DEFAULT_BASE_POOL)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument(
+        "--lang",
+        choices=("ru", "en"),
+        default="ru",
+        help="language of kz_* values written to disk (default: ru)",
+    )
     args = parser.parse_args(argv)
 
     records = generate_kz_cohort(count=args.count, seed=args.seed, base_dir=args.base_pool)
-    write_cohort(records, args.out, seed=args.seed)
+    write_cohort(records, args.out, seed=args.seed, lang=args.lang)
     print(f"Wrote {len(records)} personas + manifest.json to {args.out}")
 
 

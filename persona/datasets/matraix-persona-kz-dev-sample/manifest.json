@@ -5,6 +5,7 @@
   "seed": 7,
   "schema_version": "1.0",
   "overlay_version": "kz-overlay-v2",
+  "overlay_language": "ru",
   "smoke_persona_id": "kz-0001",
   "kz_dimension_ids": [
     "kz_region",
@@ -16,5 +17,564 @@
     "kz_employment",
     "kz_digital_habits_kaspi",
     "kz_messaging_app"
+  ],
+  "source_counts": {
+    "kz": 40
+  },
+  "personas": [
+    {
+      "persona_id": "kz-0001",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0001.yaml",
+      "source": "kz",
+      "display_name": "Ержан Абенов",
+      "dimensions": {
+        "age_bracket": "25-34",
+        "gender_identity": "Man",
+        "kz_region": "Алматинская область",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0002",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0002.yaml",
+      "source": "kz",
+      "display_name": "Дилноза Каримова",
+      "dimensions": {
+        "age_bracket": "35-44",
+        "gender_identity": "Woman",
+        "kz_region": "Алматинская область",
+        "kz_ethnicity": "Узбечка",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Госсектор / госслужба"
+      }
+    },
+    {
+      "persona_id": "kz-0003",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0003.yaml",
+      "source": "kz",
+      "display_name": "Талгат Абенов",
+      "dimensions": {
+        "gender_identity": "Man",
+        "kz_region": "г. Алматы",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Русский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0004",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0004.yaml",
+      "source": "kz",
+      "display_name": "Санжар Сериков",
+      "dimensions": {
+        "gender_identity": "Man",
+        "kz_region": "Восточно-Казахстанская область",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0005",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0005.yaml",
+      "source": "kz",
+      "display_name": "Ирина Петрова",
+      "dimensions": {
+        "age_bracket": "45-54",
+        "gender_identity": "Woman",
+        "kz_region": "г. Астана",
+        "kz_ethnicity": "Русская",
+        "kz_home_language": "Русский",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0006",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0006.yaml",
+      "source": "kz",
+      "display_name": "Сергей Соколов",
+      "dimensions": {
+        "age_bracket": "35-44",
+        "gender_identity": "Man",
+        "kz_region": "Алматинская область",
+        "kz_ethnicity": "Русский",
+        "kz_home_language": "Русский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0007",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0007.yaml",
+      "source": "kz",
+      "display_name": "Аскар Нурпеисов",
+      "dimensions": {
+        "age_bracket": "45-54",
+        "gender_identity": "Man",
+        "kz_region": "Туркестанская область",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Квазигоссектор (группа «Самрук-Казына», нацхолдинги)"
+      }
+    },
+    {
+      "persona_id": "kz-0008",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0008.yaml",
+      "source": "kz",
+      "display_name": "Шерзод Юсупов",
+      "dimensions": {
+        "age_bracket": "45-54",
+        "gender_identity": "Man",
+        "kz_region": "Улытауская область",
+        "kz_ethnicity": "Узбек",
+        "kz_home_language": "Русский",
+        "kz_employment": "Госсектор / госслужба"
+      }
+    },
+    {
+      "persona_id": "kz-0009",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0009.yaml",
+      "source": "kz",
+      "display_name": "Дмитрий Кузнецов",
+      "dimensions": {
+        "age_bracket": "65+",
+        "gender_identity": "Man",
+        "kz_region": "г. Шымкент",
+        "kz_ethnicity": "Русский",
+        "kz_home_language": "Русский",
+        "kz_employment": "Пенсионер"
+      }
+    },
+    {
+      "persona_id": "kz-0010",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0010.yaml",
+      "source": "kz",
+      "display_name": "Мадина Абенова",
+      "dimensions": {
+        "age_bracket": "65+",
+        "gender_identity": "Woman",
+        "kz_region": "Костанайская область",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Пенсионер"
+      }
+    },
+    {
+      "persona_id": "kz-0011",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0011.yaml",
+      "source": "kz",
+      "display_name": "Санжар Сериков",
+      "dimensions": {
+        "age_bracket": "18-24",
+        "gender_identity": "Man",
+        "kz_region": "Павлодарская область",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Студент"
+      }
+    },
+    {
+      "persona_id": "kz-0012",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0012.yaml",
+      "source": "kz",
+      "display_name": "Айгерим Аманжолова",
+      "dimensions": {
+        "age_bracket": "18-24",
+        "gender_identity": "Woman",
+        "kz_region": "Западно-Казахстанская область",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Казахский и русский (двуязычие)",
+        "kz_employment": "Студент"
+      }
+    },
+    {
+      "persona_id": "kz-0013",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0013.yaml",
+      "source": "kz",
+      "display_name": "Мадина Ахметова",
+      "dimensions": {
+        "age_bracket": "45-54",
+        "gender_identity": "Woman",
+        "kz_region": "г. Алматы",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0014",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0014.yaml",
+      "source": "kz",
+      "display_name": "Нурлан Султанов",
+      "dimensions": {
+        "age_bracket": "18-24",
+        "gender_identity": "Man",
+        "kz_region": "г. Алматы",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0015",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0015.yaml",
+      "source": "kz",
+      "display_name": "Мадина Жаксыбекова",
+      "dimensions": {
+        "age_bracket": "25-34",
+        "gender_identity": "Woman",
+        "kz_region": "Карагандинская область",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0016",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0016.yaml",
+      "source": "kz",
+      "display_name": "Мадина Ким",
+      "dimensions": {
+        "age_bracket": "25-34",
+        "gender_identity": "Woman",
+        "kz_region": "Актюбинская область",
+        "kz_ethnicity": "Другая (корейцы, азербайджанцы, турки и др.)",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0017",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0017.yaml",
+      "source": "kz",
+      "display_name": "Ольга Волкова",
+      "dimensions": {
+        "age_bracket": "25-34",
+        "gender_identity": "Woman",
+        "kz_region": "Восточно-Казахстанская область",
+        "kz_ethnicity": "Русская",
+        "kz_home_language": "Русский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0018",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0018.yaml",
+      "source": "kz",
+      "display_name": "Алексей Морозов",
+      "dimensions": {
+        "age_bracket": "35-44",
+        "gender_identity": "Man",
+        "kz_region": "Карагандинская область",
+        "kz_ethnicity": "Русский",
+        "kz_home_language": "Русский",
+        "kz_employment": "Госсектор / госслужба"
+      }
+    },
+    {
+      "persona_id": "kz-0019",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0019.yaml",
+      "source": "kz",
+      "display_name": "Жанна Нурпеисова",
+      "dimensions": {
+        "age_bracket": "25-34",
+        "gender_identity": "Woman",
+        "kz_region": "Туркестанская область",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0020",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0020.yaml",
+      "source": "kz",
+      "display_name": "Нодира Юсупова",
+      "dimensions": {
+        "gender_identity": "Woman",
+        "kz_region": "Кызылординская область",
+        "kz_ethnicity": "Узбечка",
+        "kz_home_language": "Русский",
+        "kz_employment": "Студент"
+      }
+    },
+    {
+      "persona_id": "kz-0021",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0021.yaml",
+      "source": "kz",
+      "display_name": "Бекзат Сериков",
+      "dimensions": {
+        "age_bracket": "18-24",
+        "gender_identity": "Man",
+        "kz_region": "Жетысуская область",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский и русский (двуязычие)",
+        "kz_employment": "Студент"
+      }
+    },
+    {
+      "persona_id": "kz-0022",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0022.yaml",
+      "source": "kz",
+      "display_name": "Елена Абенова",
+      "dimensions": {
+        "gender_identity": "Woman",
+        "kz_region": "Павлодарская область",
+        "kz_ethnicity": "Другая (корейцы, азербайджанцы, турки и др.)",
+        "kz_home_language": "Русский",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0023",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0023.yaml",
+      "source": "kz",
+      "display_name": "Сергей Алиев",
+      "dimensions": {
+        "age_bracket": "25-34",
+        "gender_identity": "Man",
+        "kz_region": "г. Алматы",
+        "kz_ethnicity": "Другая (корейцы, азербайджанцы, турки и др.)",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0024",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0024.yaml",
+      "source": "kz",
+      "display_name": "Сауле Нурпеисова",
+      "dimensions": {
+        "age_bracket": "35-44",
+        "gender_identity": "Woman",
+        "kz_region": "Алматинская область",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0025",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0025.yaml",
+      "source": "kz",
+      "display_name": "Ерлан Нурпеисов",
+      "dimensions": {
+        "age_bracket": "25-34",
+        "gender_identity": "Man",
+        "kz_region": "г. Астана",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский и русский (двуязычие)",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0026",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0026.yaml",
+      "source": "kz",
+      "display_name": "Сауле Жаксыбекова",
+      "dimensions": {
+        "age_bracket": "18-24",
+        "gender_identity": "Woman",
+        "kz_region": "Восточно-Казахстанская область",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Русский",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0027",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0027.yaml",
+      "source": "kz",
+      "display_name": "Дмитрий Петров",
+      "dimensions": {
+        "age_bracket": "25-34",
+        "gender_identity": "Man",
+        "kz_region": "Восточно-Казахстанская область",
+        "kz_ethnicity": "Русский",
+        "kz_home_language": "Русский",
+        "kz_employment": "Госсектор / госслужба"
+      }
+    },
+    {
+      "persona_id": "kz-0028",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0028.yaml",
+      "source": "kz",
+      "display_name": "Жанна Калиева",
+      "dimensions": {
+        "age_bracket": "35-44",
+        "gender_identity": "Woman",
+        "kz_region": "Карагандинская область",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Казахский и русский (двуязычие)",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0029",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0029.yaml",
+      "source": "kz",
+      "display_name": "Дана Тулегенова",
+      "dimensions": {
+        "age_bracket": "55-64",
+        "gender_identity": "Woman",
+        "kz_region": "Алматинская область",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0030",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0030.yaml",
+      "source": "kz",
+      "display_name": "Гульнара Жаксыбекова",
+      "dimensions": {
+        "age_bracket": "35-44",
+        "gender_identity": "Woman",
+        "kz_region": "г. Шымкент",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Русский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0031",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0031.yaml",
+      "source": "kz",
+      "display_name": "Жанна Тулегенова",
+      "dimensions": {
+        "gender_identity": "Woman",
+        "kz_region": "Алматинская область",
+        "kz_ethnicity": "Казашка",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0032",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0032.yaml",
+      "source": "kz",
+      "display_name": "Бекзат Султанов",
+      "dimensions": {
+        "age_bracket": "18-24",
+        "gender_identity": "Man",
+        "kz_region": "Восточно-Казахстанская область",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Платформенная занятость (Yandex Go, inDrive, курьер Wolt и др.)"
+      }
+    },
+    {
+      "persona_id": "kz-0033",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0033.yaml",
+      "source": "kz",
+      "display_name": "Талгат Аманжолов",
+      "dimensions": {
+        "gender_identity": "Man",
+        "kz_region": "г. Алматы",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский и русский (двуязычие)",
+        "kz_employment": "Сотрудник частной компании"
+      }
+    },
+    {
+      "persona_id": "kz-0034",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0034.yaml",
+      "source": "kz",
+      "display_name": "Елена Кузнецова",
+      "dimensions": {
+        "age_bracket": "18-24",
+        "gender_identity": "Woman",
+        "kz_region": "г. Шымкент",
+        "kz_ethnicity": "Русская",
+        "kz_home_language": "Русский",
+        "kz_employment": "Студент"
+      }
+    },
+    {
+      "persona_id": "kz-0035",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0035.yaml",
+      "source": "kz",
+      "display_name": "Богдан Шевченко",
+      "dimensions": {
+        "age_bracket": "35-44",
+        "gender_identity": "Man",
+        "kz_region": "г. Алматы",
+        "kz_ethnicity": "Украинец",
+        "kz_home_language": "Русский",
+        "kz_employment": "Самозанятый / владелец малого бизнеса"
+      }
+    },
+    {
+      "persona_id": "kz-0036",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0036.yaml",
+      "source": "kz",
+      "display_name": "Сергей Ким",
+      "dimensions": {
+        "age_bracket": "25-34",
+        "gender_identity": "Man",
+        "kz_region": "Акмолинская область",
+        "kz_ethnicity": "Другая (корейцы, азербайджанцы, турки и др.)",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Госсектор / госслужба"
+      }
+    },
+    {
+      "persona_id": "kz-0037",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0037.yaml",
+      "source": "kz",
+      "display_name": "Даурен Султанов",
+      "dimensions": {
+        "age_bracket": "75-84",
+        "gender_identity": "Man",
+        "kz_region": "Туркестанская область",
+        "kz_ethnicity": "Казах",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Пенсионер"
+      }
+    },
+    {
+      "persona_id": "kz-0038",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0038.yaml",
+      "source": "kz",
+      "display_name": "Елена Кузнецова",
+      "dimensions": {
+        "age_bracket": "85+",
+        "gender_identity": "Woman",
+        "kz_region": "Кызылординская область",
+        "kz_ethnicity": "Русская",
+        "kz_home_language": "Русский",
+        "kz_employment": "Пенсионер"
+      }
+    },
+    {
+      "persona_id": "kz-0039",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0039.yaml",
+      "source": "kz",
+      "display_name": "Айгерим Абенова",
+      "dimensions": {
+        "age_bracket": "75-84",
+        "gender_identity": "Woman",
+        "kz_region": "г. Алматы",
+        "kz_ethnicity": "Другая (корейцы, азербайджанцы, турки и др.)",
+        "kz_home_language": "Казахский и русский (двуязычие)",
+        "kz_employment": "Пенсионер"
+      }
+    },
+    {
+      "persona_id": "kz-0040",
+      "path": "persona/datasets/matraix-persona-kz-dev-sample/persona_kz-0040.yaml",
+      "source": "kz",
+      "display_name": "Абдурашид Турдиев",
+      "dimensions": {
+        "age_bracket": "55-64",
+        "gender_identity": "Man",
+        "kz_region": "Павлодарская область",
+        "kz_ethnicity": "Уйгур",
+        "kz_home_language": "Казахский",
+        "kz_employment": "Госсектор / госслужба"
+      }
+    }
   ]
 }

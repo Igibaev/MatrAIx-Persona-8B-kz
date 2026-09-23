@@ -1,7 +1,7 @@
 persona_id: kz-0018
 version: '1.0'
-source: kz-overlay-v2
-display_name: Dmitry Morozov
+source: kz
+display_name: Алексей Морозов
 dimensions:
   age_bracket: 35-44
   region: Eastern Europe
@@ -84,17 +84,18 @@ dimensions:
   primary_language: Russian
   lang_russian: Native
   multilingualism: Bilingual
-  kz_region: Karaganda Region
-  kz_urbanicity: Rural
-  kz_ethnicity: Russian
-  kz_home_language: Russian
-  kz_religion: Russian Orthodox Christian
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Public sector / civil service
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
-  kz_messaging_app: Both WhatsApp and Telegram
+  kz_region: Карагандинская область
+  kz_urbanicity: Село
+  kz_ethnicity: Русский
+  kz_home_language: Русский
+  kz_religion: Православие
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Госсектор / госслужба
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
+  kz_messaging_app: И WhatsApp, и Telegram
   demo_religion_affiliation: Christian
   urbanicity: Rural
+  gender_identity: Man
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: 0059

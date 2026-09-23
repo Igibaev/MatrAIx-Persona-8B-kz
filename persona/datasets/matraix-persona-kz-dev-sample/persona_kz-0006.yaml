@@ -1,7 +1,7 @@
 persona_id: kz-0006
 version: '1.0'
-source: kz-overlay-v2
-display_name: Anastasia Sokolov
+source: kz
+display_name: Сергей Соколов
 dimensions:
   age_bracket: 35-44
   region: Eastern Europe
@@ -135,15 +135,15 @@ dimensions:
   sdt_need_competence: High
   dev_professional_status: Non-developer technologist
   lang_russian: Native
-  kz_region: Almaty Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Russian
-  kz_home_language: Russian
-  kz_religion: Russian Orthodox Christian
-  kz_income_band_kzt: 350,000-700,000 KZT/month
-  kz_employment: Self-employed / small business owner
-  kz_digital_habits_kaspi: Kaspi.kz weekly user, mostly Pay
-  kz_messaging_app: Both WhatsApp and Telegram
+  kz_region: Алматинская область
+  kz_urbanicity: Город
+  kz_ethnicity: Русский
+  kz_home_language: Русский
+  kz_religion: Православие
+  kz_income_band_kzt: 350 000–700 000 ₸ в месяц
+  kz_employment: Самозанятый / владелец малого бизнеса
+  kz_digital_habits_kaspi: Kaspi.kz раз в неделю, в основном платежи
+  kz_messaging_app: И WhatsApp, и Telegram
   demo_religion_affiliation: Christian
 provenance:
   overlay: kz-overlay-v2

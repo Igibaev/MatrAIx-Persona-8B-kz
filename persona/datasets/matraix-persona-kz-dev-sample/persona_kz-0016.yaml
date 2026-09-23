@@ -1,7 +1,7 @@
 persona_id: kz-0016
 version: '1.0'
-source: kz-overlay-v2
-display_name: Nurlan Abenov
+source: kz
+display_name: Мадина Ким
 dimensions:
   age_bracket: 25-34
   region: Eastern Europe
@@ -19,15 +19,15 @@ dimensions:
   primary_language: Russian
   lang_russian: Fluent
   multilingualism: Bilingual
-  kz_region: Aktobe Region
-  kz_urbanicity: Rural
-  kz_ethnicity: Other (Korean, Azerbaijani, Turkish, ...)
-  kz_home_language: Kazakh
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Self-employed / small business owner
-  kz_digital_habits_kaspi: Kaspi.kz weekly user, mostly Pay
-  kz_messaging_app: Both WhatsApp and Telegram
+  kz_region: Актюбинская область
+  kz_urbanicity: Село
+  kz_ethnicity: Другая (корейцы, азербайджанцы, турки и др.)
+  kz_home_language: Казахский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Самозанятый / владелец малого бизнеса
+  kz_digital_habits_kaspi: Kaspi.kz раз в неделю, в основном платежи
+  kz_messaging_app: И WhatsApp, и Telegram
   urbanicity: Rural
 provenance:
   overlay: kz-overlay-v2

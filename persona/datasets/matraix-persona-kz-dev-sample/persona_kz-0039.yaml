@@ -1,7 +1,7 @@
 persona_id: kz-0039
 version: '1.0'
-source: kz-overlay-v2
-display_name: Nurlan Abenov
+source: kz
+display_name: Айгерим Абенова
 dimensions:
   age_bracket: 75-84
   region: Eastern Europe
@@ -1287,14 +1287,14 @@ dimensions:
   release_maintenance_orientation: Not involved in releases
   stackoverflow_participation_style: Does not participate
   stackoverflow_usage_pattern: Never used
-  kz_region: Almaty city
-  kz_urbanicity: Urban
-  kz_ethnicity: Other (Korean, Azerbaijani, Turkish, ...)
-  kz_home_language: Kazakh and Russian (bilingual)
-  kz_religion: Russian Orthodox Christian
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Retired / pensioner
-  kz_digital_habits_kaspi: Kaspi.kz occasional user
+  kz_region: г. Алматы
+  kz_urbanicity: Город
+  kz_ethnicity: Другая (корейцы, азербайджанцы, турки и др.)
+  kz_home_language: Казахский и русский (двуязычие)
+  kz_religion: Православие
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Пенсионер
+  kz_digital_habits_kaspi: Kaspi.kz изредка
   kz_messaging_app: WhatsApp
 provenance:
   overlay: kz-overlay-v2

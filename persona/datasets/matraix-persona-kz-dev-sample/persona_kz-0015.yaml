@@ -1,7 +1,7 @@
 persona_id: kz-0015
 version: '1.0'
-source: kz-overlay-v2
-display_name: Aizhan Zhaksybekova
+source: kz
+display_name: Мадина Жаксыбекова
 dimensions:
   age_bracket: 25-34
   region: Eastern Europe
@@ -18,15 +18,16 @@ dimensions:
   demo_religion_affiliation: Muslim
   primary_language: Russian
   lang_russian: Fluent
-  kz_region: Karaganda Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Self-employed / small business owner
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: Карагандинская область
+  kz_urbanicity: Город
+  kz_ethnicity: Казашка
+  kz_home_language: Казахский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Самозанятый / владелец малого бизнеса
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
+  multilingualism: Bilingual
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: '0125'

@@ -266,7 +266,9 @@ export function BenchPersonaDetailPanel({
   const spotlight = useMemo(
     () =>
       SPOTLIGHT_KEYS.map((key) => {
-        const raw = dims[key];
+        // Regional overlays keep ``region`` at its nearest global bucket; show
+        // the persona's actual region (same rule as the backend card preview).
+        const raw = key === "region" ? dims.kz_region || dims[key] : dims[key];
         if (!raw) return null;
         return {
           key,
@@ -283,7 +285,11 @@ export function BenchPersonaDetailPanel({
 
   const displayName = personaPrimaryName(persona.name, persona.personaId, dims);
   const codename = personaDisplayId(persona.personaId);
-  const roster = personaRosterLines(dims);
+  const roster = personaRosterLines(
+    Object.fromEntries(
+      Object.entries(dims).map(([key, value]) => [key, labels.valueLabel(key, value)]),
+    ),
+  );
   const blurb = roster
     ? roster.secondary
       ? `${roster.primary} · ${roster.secondary}`

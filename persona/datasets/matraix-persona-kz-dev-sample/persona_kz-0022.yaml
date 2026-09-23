@@ -1,7 +1,7 @@
 persona_id: kz-0022
 version: '1.0'
-source: kz-overlay-v2
-display_name: Aigerim Abenov
+source: kz
+display_name: Елена Абенова
 dimensions:
   socioeconomic_band: Upper-middle
   english_proficiency: None
@@ -811,17 +811,18 @@ dimensions:
   stackoverflow_usage_pattern: Occasional troubleshooting
   region: Eastern Europe
   primary_language: Russian
-  kz_region: Pavlodar Region
-  kz_urbanicity: Rural
-  kz_ethnicity: Other (Korean, Azerbaijani, Turkish, ...)
-  kz_home_language: Russian
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: 350,000-700,000 KZT/month
-  kz_employment: Private sector employee
-  kz_digital_habits_kaspi: Does not use Kaspi.kz
+  kz_region: Павлодарская область
+  kz_urbanicity: Село
+  kz_ethnicity: Другая (корейцы, азербайджанцы, турки и др.)
+  kz_home_language: Русский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: 350 000–700 000 ₸ в месяц
+  kz_employment: Сотрудник частной компании
+  kz_digital_habits_kaspi: Не пользуется Kaspi.kz
   kz_messaging_app: Telegram
   demo_religion_affiliation: Muslim
   urbanicity: Rural
+  gender_identity: Woman
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: '0172'

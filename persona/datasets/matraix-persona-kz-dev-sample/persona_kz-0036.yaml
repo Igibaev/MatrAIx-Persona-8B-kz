@@ -1,7 +1,7 @@
 persona_id: kz-0036
 version: '1.0'
-source: kz-overlay-v2
-display_name: Aigerim Petrov
+source: kz
+display_name: Сергей Ким
 dimensions:
   age_bracket: 25-34
   region: Eastern Europe
@@ -18,15 +18,16 @@ dimensions:
   demo_religion_affiliation: Atheist / agnostic
   primary_language: Russian
   lang_russian: Fluent
-  kz_region: Akmola Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Other (Korean, Azerbaijani, Turkish, ...)
-  kz_home_language: Kazakh
-  kz_religion: Atheist / non-religious
-  kz_income_band_kzt: 150,000-350,000 KZT/month
-  kz_employment: Public sector / civil service
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: Акмолинская область
+  kz_urbanicity: Город
+  kz_ethnicity: Другая (корейцы, азербайджанцы, турки и др.)
+  kz_home_language: Казахский
+  kz_religion: Атеист / нерелигиозен
+  kz_income_band_kzt: 150 000–350 000 ₸ в месяц
+  kz_employment: Госсектор / госслужба
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
+  multilingualism: Bilingual
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: '0135'

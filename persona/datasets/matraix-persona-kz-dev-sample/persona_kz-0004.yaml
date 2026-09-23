@@ -1,7 +1,7 @@
 persona_id: kz-0004
 version: '1.0'
-source: kz-overlay-v2
-display_name: Bekzat Serikova
+source: kz
+display_name: Санжар Сериков
 dimensions:
   tech_savviness: Comfortable
   ind_retail: Experienced
@@ -16,17 +16,18 @@ dimensions:
   primary_language: Russian
   lang_russian: Fluent
   multilingualism: Bilingual
-  kz_region: East Kazakhstan Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: 150,000-350,000 KZT/month
-  kz_employment: Private sector employee
-  kz_digital_habits_kaspi: Kaspi.kz weekly user, mostly Pay
+  kz_region: Восточно-Казахстанская область
+  kz_urbanicity: Город
+  kz_ethnicity: Казах
+  kz_home_language: Казахский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: 150 000–350 000 ₸ в месяц
+  kz_employment: Сотрудник частной компании
+  kz_digital_habits_kaspi: Kaspi.kz раз в неделю, в основном платежи
   kz_messaging_app: Telegram
   demo_religion_affiliation: Muslim
   demo_employment_status: Full-time
+  gender_identity: Man
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: 0049

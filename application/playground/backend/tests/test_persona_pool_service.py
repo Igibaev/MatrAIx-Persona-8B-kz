@@ -877,3 +877,14 @@ def test_get_dimension_labels_rejects_unsafe_locale_tokens(tmp_path):
     for bad in ("", "../secrets", "zh Hans", "a/b", "x" * 33):
         with pytest.raises(ValueError):
             service.get_dimension_labels(bad)
+
+
+def test_kz_pool_lists_personas_and_cards_show_kz_region():
+    repo = Path(__file__).resolve().parents[4]
+    pool = "persona/datasets/matraix-persona-kz-dev-sample"
+    service = PersonaPoolService(repo_root=repo)
+    payload = service.list_persona_cards(persona_pool=pool, all_personas=True, limit=50)
+    assert len(payload["personas"]) == 40
+    for card in payload["personas"]:
+        assert card["source"] == "kz"
+        assert card["dimensions"]["region"] != "Eastern Europe"

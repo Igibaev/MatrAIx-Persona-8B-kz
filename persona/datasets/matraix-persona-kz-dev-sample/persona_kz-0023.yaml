@@ -1,7 +1,7 @@
 persona_id: kz-0023
 version: '1.0'
-source: kz-overlay-v2
-display_name: Aigerim Abenov
+source: kz
+display_name: Сергей Алиев
 dimensions:
   age_bracket: 25-34
   region: Eastern Europe
@@ -18,16 +18,17 @@ dimensions:
   demo_religion_affiliation: Atheist / agnostic
   primary_language: Russian
   lang_russian: Fluent
-  kz_region: Almaty city
-  kz_urbanicity: Urban
-  kz_ethnicity: Other (Korean, Azerbaijani, Turkish, ...)
-  kz_home_language: Kazakh
-  kz_religion: Atheist / non-religious
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Private sector employee
-  kz_digital_habits_kaspi: Kaspi.kz weekly user, mostly Pay
+  kz_region: г. Алматы
+  kz_urbanicity: Город
+  kz_ethnicity: Другая (корейцы, азербайджанцы, турки и др.)
+  kz_home_language: Казахский
+  kz_religion: Атеист / нерелигиозен
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Сотрудник частной компании
+  kz_digital_habits_kaspi: Kaspi.kz раз в неделю, в основном платежи
   kz_messaging_app: Telegram
   urbanicity: Dense urban
+  multilingualism: Bilingual
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: '0135'

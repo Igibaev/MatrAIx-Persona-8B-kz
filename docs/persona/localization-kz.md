@@ -83,6 +83,26 @@ noise. v2 (`kz-overlay-v2`) fixes that:
 `tests/persona/scripts/test_generate_kz_cohort.py` checks these invariants
 on a 200-persona cohort.
 
+**Playground-ready output.**
+
+- `manifest.json` lists every persona (`personas: [...]`); without that list
+  Playground and `matraix.persona_job.load_manifest` saw the pool as empty.
+- Display names are Cyrillic, matched to ethnicity and gender (feminine
+  surnames: Абенов → Абенова); when the base persona has no gender, the one
+  implied by the name is written to `gender_identity`.
+- `kz_*` values are written in Russian by default (`--lang ru`; `--lang en`
+  keeps the canonical English values the generator works with). Persona
+  cards show `kz_region` in place of the catalog `region` bucket, and the UI
+  labels `kz_*` fields through its message catalog (`personaOverlay.*`).
+- `source` is the short label `kz`.
+
+**Markdown surveys target this pool directly.** In a survey's front matter,
+`audience: {country: [KZ]}` becomes `"pool":
+"persona/datasets/matraix-persona-kz-dev-sample"` in `persona_strategy.json`
+(the schema has no `country` dimension, so a filter would match nobody).
+`audience.pool` sets any other dataset; an unsupported country fails the
+import with an explicit error.
+
 These `kz_*` keys are **not** registered in `dimensions.json`, but that is
 fine at runtime:
 
@@ -110,7 +130,7 @@ official statistics in a real research deliverable.
 
 ```bash
 uv run python persona/scripts/generate_kz_cohort.py \
-  --count 40 --seed 7 --out persona/datasets/matraix-persona-kz-dev-sample
+  --count 40 --seed 7 --out persona/datasets/matraix-persona-kz-dev-sample  # --lang ru (default) | en
 ```
 
 Writes `persona_kz-0001.yaml` … `persona_kz-00NN.yaml` plus a `manifest.json`

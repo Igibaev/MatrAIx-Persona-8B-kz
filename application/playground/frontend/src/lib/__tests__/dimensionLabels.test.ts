@@ -85,3 +85,13 @@ describe("createDimensionLabelLookup", () => {
     );
   });
 });
+
+describe("regional overlay dimension labels", () => {
+  it("labels kz_* dims from the UI catalog, even without a pack", () => {
+    const t = ((key: string) => `t:${key}`) as Parameters<typeof createDimensionLabelLookup>[1];
+    const lookup = createDimensionLabelLookup(null, t);
+    expect(lookup.dimLabel("kz_region", "kz region")).toBe("t:personaOverlay.kzRegion");
+    expect(lookup.dimLabel("kz_unknown", "kz unknown")).toBe("kz unknown");
+    expect(lookup.dimLabel("primary_language", "Primary language")).toBe("Primary language");
+  });
+});

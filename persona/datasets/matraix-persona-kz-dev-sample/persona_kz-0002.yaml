@@ -1,11 +1,11 @@
 persona_id: kz-0002
 version: '1.0'
-source: kz-overlay-v2
-display_name: Bekzod Yusupova
+source: kz
+display_name: Дилноза Каримова
 dimensions:
   age_bracket: 35-44
   region: Eastern Europe
-  multilingualism: Monolingual
+  multilingualism: Bilingual
   domain: Software & AI
   domain_characteristics: Practitioner
   highest_education: Bachelor's
@@ -70,16 +70,17 @@ dimensions:
   stackoverflow_usage_pattern: Multiple times daily
   primary_language: Russian
   lang_russian: Fluent
-  kz_region: Almaty Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Uzbek
-  kz_home_language: Kazakh
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: 700,000-1,500,000 KZT/month
-  kz_employment: Public sector / civil service
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
-  kz_messaging_app: Both WhatsApp and Telegram
+  kz_region: Алматинская область
+  kz_urbanicity: Город
+  kz_ethnicity: Узбечка
+  kz_home_language: Казахский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: 700 000–1 500 000 ₸ в месяц
+  kz_employment: Госсектор / госслужба
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
+  kz_messaging_app: И WhatsApp, и Telegram
   demo_religion_affiliation: Muslim
+  gender_identity: Woman
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: '0062'

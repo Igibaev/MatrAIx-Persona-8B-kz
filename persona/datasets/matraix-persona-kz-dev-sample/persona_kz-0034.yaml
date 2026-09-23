@@ -1,7 +1,7 @@
 persona_id: kz-0034
 version: '1.0'
-source: kz-overlay-v2
-display_name: Sergey Kuznetsova
+source: kz
+display_name: Елена Кузнецова
 dimensions:
   age_bracket: 18-24
   region: Eastern Europe
@@ -1288,14 +1288,14 @@ dimensions:
   release_maintenance_orientation: Not involved in releases
   stackoverflow_participation_style: Does not participate
   stackoverflow_usage_pattern: Never used
-  kz_region: Shymkent city
-  kz_urbanicity: Urban
-  kz_ethnicity: Russian
-  kz_home_language: Russian
-  kz_religion: Atheist / non-religious
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Student
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: г. Шымкент
+  kz_urbanicity: Город
+  kz_ethnicity: Русская
+  kz_home_language: Русский
+  kz_religion: Атеист / нерелигиозен
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Студент
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
 provenance:
   overlay: kz-overlay-v2

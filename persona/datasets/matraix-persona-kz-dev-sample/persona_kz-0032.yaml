@@ -1,7 +1,7 @@
 persona_id: kz-0032
 version: '1.0'
-source: kz-overlay-v2
-display_name: Dana Sultanova
+source: kz
+display_name: Бекзат Султанов
 dimensions:
   age_bracket: 18-24
   region: Eastern Europe
@@ -10,7 +10,7 @@ dimensions:
   socioeconomic_band: 'null'
   primary_language: Russian
   english_proficiency: Native
-  multilingualism: Monolingual
+  multilingualism: Bilingual
   register: 'null'
   domain: Public Sector
   domain_characteristics: Practitioner
@@ -329,14 +329,14 @@ dimensions:
   open_source_activity_level: No coding activity
   pr_collaboration_style: No coding activity
   release_maintenance_orientation: No coding activity
-  kz_region: East Kazakhstan Region
-  kz_urbanicity: Rural
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh
-  kz_religion: Atheist / non-religious
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Gig work (Yandex Go, inDrive, Wolt courier, ...)
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: Восточно-Казахстанская область
+  kz_urbanicity: Село
+  kz_ethnicity: Казах
+  kz_home_language: Казахский
+  kz_religion: Атеист / нерелигиозен
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Платформенная занятость (Yandex Go, inDrive, курьер Wolt и др.)
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
   religiosity: Secular
 provenance:

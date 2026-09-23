@@ -1,7 +1,7 @@
 persona_id: kz-0027
 version: '1.0'
-source: kz-overlay-v2
-display_name: Sergey Petrov
+source: kz
+display_name: Дмитрий Петров
 dimensions:
   age_bracket: 25-34
   region: Eastern Europe
@@ -425,14 +425,14 @@ dimensions:
   open_source_activity_level: No coding activity
   pr_collaboration_style: No coding activity
   release_maintenance_orientation: No coding activity
-  kz_region: East Kazakhstan Region
-  kz_urbanicity: Rural
-  kz_ethnicity: Russian
-  kz_home_language: Russian
-  kz_religion: Russian Orthodox Christian
-  kz_income_band_kzt: 150,000-350,000 KZT/month
-  kz_employment: Public sector / civil service
-  kz_digital_habits_kaspi: Kaspi.kz weekly user, mostly Pay
+  kz_region: Восточно-Казахстанская область
+  kz_urbanicity: Село
+  kz_ethnicity: Русский
+  kz_home_language: Русский
+  kz_religion: Православие
+  kz_income_band_kzt: 150 000–350 000 ₸ в месяц
+  kz_employment: Госсектор / госслужба
+  kz_digital_habits_kaspi: Kaspi.kz раз в неделю, в основном платежи
   kz_messaging_app: Telegram
 provenance:
   overlay: kz-overlay-v2

@@ -1,7 +1,7 @@
 persona_id: kz-0010
 version: '1.0'
-source: kz-overlay-v2
-display_name: Dana Abenov
+source: kz
+display_name: Мадина Абенова
 dimensions:
   age_bracket: 65+
   region: Eastern Europe
@@ -31,17 +31,19 @@ dimensions:
   lifex_health_journey: Major surgery / injury
   primary_language: Russian
   lang_russian: Fluent
-  kz_region: Kostanay Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh
-  kz_religion: Atheist / non-religious
-  kz_income_band_kzt: 700,000-1,500,000 KZT/month
-  kz_employment: Retired / pensioner
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: Костанайская область
+  kz_urbanicity: Город
+  kz_ethnicity: Казашка
+  kz_home_language: Казахский
+  kz_religion: Атеист / нерелигиозен
+  kz_income_band_kzt: 700 000–1 500 000 ₸ в месяц
+  kz_employment: Пенсионер
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
   demo_religion_affiliation: Atheist / agnostic
   religiosity: Secular
+  multilingualism: Bilingual
+  gender_identity: Woman
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: '0036'

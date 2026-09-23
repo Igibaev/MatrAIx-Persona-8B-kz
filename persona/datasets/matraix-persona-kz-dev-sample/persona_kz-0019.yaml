@@ -1,7 +1,7 @@
 persona_id: kz-0019
 version: '1.0'
-source: kz-overlay-v2
-display_name: Askar Nurpeisov
+source: kz
+display_name: Жанна Нурпеисова
 dimensions:
   age_bracket: 25-34
   region: Eastern Europe
@@ -127,15 +127,16 @@ dimensions:
   human_help_boundary_for_ai_coding: When learning deeply
   primary_language: Russian
   lang_russian: Fluent
-  kz_region: Turkistan Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: 350,000-700,000 KZT/month
-  kz_employment: Self-employed / small business owner
-  kz_digital_habits_kaspi: Kaspi.kz occasional user
+  kz_region: Туркестанская область
+  kz_urbanicity: Город
+  kz_ethnicity: Казашка
+  kz_home_language: Казахский
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: 350 000–700 000 ₸ в месяц
+  kz_employment: Самозанятый / владелец малого бизнеса
+  kz_digital_habits_kaspi: Kaspi.kz изредка
   kz_messaging_app: Telegram
+  multilingualism: Bilingual
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: 0090

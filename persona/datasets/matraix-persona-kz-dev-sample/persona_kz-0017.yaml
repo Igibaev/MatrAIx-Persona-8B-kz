@@ -1,7 +1,7 @@
 persona_id: kz-0017
 version: '1.0'
-source: kz-overlay-v2
-display_name: Dmitry Volkova
+source: kz
+display_name: Ольга Волкова
 dimensions:
   age_bracket: 25-34
   region: Eastern Europe
@@ -173,15 +173,15 @@ dimensions:
   human_help_boundary_for_ai_coding: When trust is low
   primary_language: Russian
   lang_russian: Native
-  kz_region: East Kazakhstan Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Russian
-  kz_home_language: Russian
-  kz_religion: Atheist / non-religious
-  kz_income_band_kzt: 1,500,000+ KZT/month
-  kz_employment: Self-employed / small business owner
-  kz_digital_habits_kaspi: Kaspi.kz occasional user
-  kz_messaging_app: Both WhatsApp and Telegram
+  kz_region: Восточно-Казахстанская область
+  kz_urbanicity: Город
+  kz_ethnicity: Русская
+  kz_home_language: Русский
+  kz_religion: Атеист / нерелигиозен
+  kz_income_band_kzt: от 1 500 000 ₸ в месяц
+  kz_employment: Самозанятый / владелец малого бизнеса
+  kz_digital_habits_kaspi: Kaspi.kz изредка
+  kz_messaging_app: И WhatsApp, и Telegram
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: 0092

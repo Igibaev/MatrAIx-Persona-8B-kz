@@ -1,7 +1,7 @@
 persona_id: kz-0035
 version: '1.0'
-source: kz-overlay-v2
-display_name: Olena Shevchenko
+source: kz
+display_name: Богдан Шевченко
 dimensions:
   age_bracket: 35-44
   region: Eastern Europe
@@ -1288,14 +1288,14 @@ dimensions:
   release_maintenance_orientation: Not involved in releases
   stackoverflow_participation_style: Does not participate
   stackoverflow_usage_pattern: Never used
-  kz_region: Almaty city
-  kz_urbanicity: Urban
-  kz_ethnicity: Ukrainian
-  kz_home_language: Russian
-  kz_religion: Russian Orthodox Christian
-  kz_income_band_kzt: <150,000 KZT/month
-  kz_employment: Self-employed / small business owner
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: г. Алматы
+  kz_urbanicity: Город
+  kz_ethnicity: Украинец
+  kz_home_language: Русский
+  kz_religion: Православие
+  kz_income_band_kzt: до 150 000 ₸ в месяц
+  kz_employment: Самозанятый / владелец малого бизнеса
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
 provenance:
   overlay: kz-overlay-v2

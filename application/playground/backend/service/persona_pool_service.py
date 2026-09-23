@@ -1157,6 +1157,11 @@ class PersonaPoolService:
             for key in PERSONA_CARD_DIMENSIONS
             if key != "source" and dims.get(key)
         }
+        # Regional overlays (persona/scripts/generate_kz_cohort.py) keep the
+        # catalog ``region`` at its nearest global bucket ("Eastern Europe");
+        # show the persona's actual region on the card instead.
+        if dims.get("kz_region"):
+            display["region"] = str(dims["kz_region"])
         # Sparse 1M-sourced rows may lack the usual card dims — show a few
         # populated attributes so the card is not blank.
         if not display and dims:

@@ -1,7 +1,7 @@
 persona_id: kz-0033
 version: '1.0'
-source: kz-overlay-v2
-display_name: Askar Amanzholov
+source: kz
+display_name: Талгат Аманжолов
 dimensions:
   emotional_state: Calm
   query_complexity: Simple factual
@@ -19,18 +19,19 @@ dimensions:
   primary_language: Russian
   lang_russian: Native
   multilingualism: Bilingual
-  kz_region: Almaty city
-  kz_urbanicity: Urban
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh and Russian (bilingual)
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: 150,000-350,000 KZT/month
-  kz_employment: Private sector employee
-  kz_digital_habits_kaspi: Kaspi.kz occasional user
+  kz_region: г. Алматы
+  kz_urbanicity: Город
+  kz_ethnicity: Казах
+  kz_home_language: Казахский и русский (двуязычие)
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: 150 000–350 000 ₸ в месяц
+  kz_employment: Сотрудник частной компании
+  kz_digital_habits_kaspi: Kaspi.kz изредка
   kz_messaging_app: Telegram
   demo_religion_affiliation: Muslim
   demo_employment_status: Full-time
   urbanicity: Dense urban
+  gender_identity: Man
 provenance:
   overlay: kz-overlay-v2
   base_persona_id: '0047'

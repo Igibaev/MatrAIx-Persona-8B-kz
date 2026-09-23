@@ -1,7 +1,7 @@
 persona_id: kz-0028
 version: '1.0'
-source: kz-overlay-v2
-display_name: Yerlan Kaliyeva
+source: kz
+display_name: Жанна Калиева
 dimensions:
   age_bracket: 35-44
   region: Eastern Europe
@@ -18,14 +18,14 @@ dimensions:
   demo_religion_affiliation: Atheist / agnostic
   primary_language: Russian
   lang_russian: Native
-  kz_region: Karaganda Region
-  kz_urbanicity: Urban
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh and Russian (bilingual)
-  kz_religion: Atheist / non-religious
-  kz_income_band_kzt: 700,000-1,500,000 KZT/month
-  kz_employment: Self-employed / small business owner
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: Карагандинская область
+  kz_urbanicity: Город
+  kz_ethnicity: Казашка
+  kz_home_language: Казахский и русский (двуязычие)
+  kz_religion: Атеист / нерелигиозен
+  kz_income_band_kzt: 700 000–1 500 000 ₸ в месяц
+  kz_employment: Самозанятый / владелец малого бизнеса
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: WhatsApp
   multilingualism: Bilingual
 provenance:

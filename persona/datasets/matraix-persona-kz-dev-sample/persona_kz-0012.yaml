@@ -1,7 +1,7 @@
 persona_id: kz-0012
 version: '1.0'
-source: kz-overlay-v2
-display_name: Dana Amanzholov
+source: kz
+display_name: Айгерим Аманжолова
 dimensions:
   age_bracket: 18-24
   region: Eastern Europe
@@ -1288,14 +1288,14 @@ dimensions:
   release_maintenance_orientation: Not involved in releases
   stackoverflow_participation_style: Does not participate
   stackoverflow_usage_pattern: Never used
-  kz_region: West Kazakhstan Region
-  kz_urbanicity: Rural
-  kz_ethnicity: Kazakh
-  kz_home_language: Kazakh and Russian (bilingual)
-  kz_religion: Islam (Sunni, Hanafi)
-  kz_income_band_kzt: 150,000-350,000 KZT/month
-  kz_employment: Student
-  kz_digital_habits_kaspi: Kaspi.kz daily super-app user (Pay + Shop + Bank)
+  kz_region: Западно-Казахстанская область
+  kz_urbanicity: Село
+  kz_ethnicity: Казашка
+  kz_home_language: Казахский и русский (двуязычие)
+  kz_religion: Ислам (суннизм, ханафитский мазхаб)
+  kz_income_band_kzt: 150 000–350 000 ₸ в месяц
+  kz_employment: Студент
+  kz_digital_habits_kaspi: Kaspi.kz каждый день (платежи, магазин, банк)
   kz_messaging_app: Telegram
 provenance:
   overlay: kz-overlay-v2
