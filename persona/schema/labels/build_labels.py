@@ -316,7 +316,7 @@ def discover_locales(labels_dir: Path = LABELS_DIR) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--locale", help="build one locale (e.g. ko, ja, pt-BR, es)")
+    parser.add_argument("--locale", help="build one locale (e.g. ru, ko, ja, pt-BR, es)")
     parser.add_argument(
         "--all", action="store_true", help="build every locale under sources/"
     )

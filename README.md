@@ -7,6 +7,7 @@
   </p>
   <p>
     <strong>English</strong> |
+    <a href="docs/i18n/README.ru.md">Русский</a> |
     <a href="docs/i18n/README.zh-CN.md">简体中文</a> |
     <a href="docs/i18n/README.zh-TW.md">繁體中文</a> |
     <a href="docs/i18n/README.ko.md">한국어</a> |

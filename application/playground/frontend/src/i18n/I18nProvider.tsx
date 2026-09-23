@@ -39,14 +39,48 @@ export interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-function readStoredLocale(): UiLocale {
+/**
+ * Base languages that map onto a differently-coded pack. Kazakh and Central
+ * Asian languages have no pack yet; their speakers overwhelmingly read
+ * Russian, so Russian beats an English default.
+ */
+const BROWSER_LANGUAGE_ALIASES: Readonly<Record<string, UiLocale>> = {
+  en: SOURCE_LOCALE,
+  zh: "zh-Hans",
+  kk: "ru",
+  ky: "ru",
+  uz: "ru",
+  tg: "ru",
+};
+
+const TRADITIONAL_CHINESE_TAG = /^zh-(hant|tw|hk|mo)\b/i;
+
+/** Map `navigator.languages` (e.g. `ru-KZ`, `kk`) onto a registered UI locale. */
+export function detectBrowserLocale(languages: readonly string[]): UiLocale | null {
+  for (const raw of languages) {
+    const tag = raw.trim();
+    if (!tag) continue;
+    if (isUiLocale(tag)) return tag;
+    if (TRADITIONAL_CHINESE_TAG.test(tag)) return "zh-Hant";
+    const base = tag.split("-")[0].toLowerCase();
+    if (isUiLocale(base)) return base;
+    const alias = BROWSER_LANGUAGE_ALIASES[base];
+    if (alias) return alias;
+  }
+  return null;
+}
+
+function readInitialLocale(): UiLocale {
   if (typeof window === "undefined") return SOURCE_LOCALE;
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    return isUiLocale(stored) ? stored : SOURCE_LOCALE;
+    if (isUiLocale(stored)) return stored;
   } catch {
-    return SOURCE_LOCALE;
+    // Storage may be disabled; fall through to browser detection.
   }
+  if (typeof navigator === "undefined") return SOURCE_LOCALE;
+  const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+  return detectBrowserLocale(languages.filter(Boolean)) ?? SOURCE_LOCALE;
 }
 
 function persistLocale(locale: UiLocale): void {
@@ -104,8 +138,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const storedLocale = readStoredLocale();
-    if (storedLocale !== SOURCE_LOCALE) void setLocale(storedLocale);
+    const initialLocale = readInitialLocale();
+    if (initialLocale !== SOURCE_LOCALE) void setLocale(initialLocale);
   }, [setLocale]);
 
   useEffect(() => syncDocumentLocale(locale), [locale]);

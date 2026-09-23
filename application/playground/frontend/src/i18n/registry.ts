@@ -23,6 +23,15 @@ export const LOCALE_REGISTRY = [
     load: async () => SOURCE_MESSAGES,
   },
   {
+    code: "ru",
+    nativeName: "Русский",
+    englishName: "Russian",
+    translationStatus: "machine-assisted",
+    dir: "ltr",
+    fallback: SOURCE_LOCALE,
+    load: async () => (await import("./messages/ru.json")).default,
+  },
+  {
     code: "zh-Hans",
     nativeName: "简体中文",
     englishName: "Simplified Chinese",

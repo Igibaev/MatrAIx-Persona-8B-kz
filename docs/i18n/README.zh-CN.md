@@ -6,6 +6,7 @@
   </p>
   <p>
     <a href="../../README.md">English</a> |
+    <a href="README.ru.md">Русский</a> |
     <strong>简体中文</strong> |
     <a href="README.zh-TW.md">繁體中文</a> |
     <a href="README.ko.md">한국어</a> |
