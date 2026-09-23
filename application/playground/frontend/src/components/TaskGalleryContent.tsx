@@ -16,7 +16,7 @@ import { taskAvailabilityPresentation } from "./cockpit/setup/taskAvailability";
 import { taskCardIcon } from "./cockpit/setup/taskCardIcons";
 import {
   CHIP_TEXT_CLASS,
-  formatChipLabel,
+  taskTypeChipLabel,
   taskCardTagKey,
   taskCardTagLabel,
   taskCardTagSearchText,
@@ -37,7 +37,6 @@ import {
   listSurveyHarborTasks,
   listWebEvalTasks,
 } from "@/lib/api";
-import { OS_APP_TAB_LABEL } from "@/lib/personaAgentCatalog";
 import type { ChatbotEvalTask } from "@/lib/types";
 
 type TypeFilter = "all" | PlaygroundTaskType;
@@ -351,9 +350,7 @@ function GalleryTaskCard({
           )}
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
             <ToneChip tone="primary" className={CHIP_TEXT_CLASS}>
-              {card.taskType === "os-app"
-                ? OS_APP_TAB_LABEL
-                : formatChipLabel(card.taskType)}
+              {taskTypeChipLabel(card.taskType, t)}
             </ToneChip>
             {card.transport && (
               <ToneChip

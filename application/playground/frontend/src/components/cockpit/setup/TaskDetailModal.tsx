@@ -15,6 +15,7 @@ import {
   CHIP_TEXT_CLASS,
   taskCardTagKey,
   taskCardTagLabel,
+  taskTypeChipLabel,
 } from "./taskCardLabels";
 import { taskTransportLabel } from "./taskCardPresentation";
 import {
@@ -154,7 +155,7 @@ export function TaskDetailModal({
       }
       subtitle={
         card?.taskType
-          ? t("taskSetup.details.documentsForType", { type: card.taskType })
+          ? t("taskSetup.details.documentsForType", { type: taskTypeChipLabel(card.taskType, t) })
           : t("taskSetup.details.documents")
       }
       onClose={onClose}

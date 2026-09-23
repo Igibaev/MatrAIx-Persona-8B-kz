@@ -1,3 +1,5 @@
+import type { MessageKey } from "@/i18n/types";
+
 import type { ToneChipTone } from "./ToneChip";
 
 export type TaskKind = "example" | "task";
@@ -28,12 +30,33 @@ export type TaskCardTag =
   | { label: string; tone: ToneChipTone; taskKind?: undefined }
   | { label?: undefined; tone: ToneChipTone; taskKind: TaskKind };
 
+/** ``task.toml`` difficulty / domain values with a localized display label. */
+const TASK_META_MESSAGE_KEYS = {
+  easy: "taskMeta.difficulty.easy",
+  medium: "taskMeta.difficulty.medium",
+  hard: "taskMeta.difficulty.hard",
+  "arts-culture": "taskMeta.domain.artsCulture",
+  commerce: "taskMeta.domain.commerce",
+  "commerce-retail": "taskMeta.domain.commerceRetail",
+  education: "taskMeta.domain.education",
+  finance: "taskMeta.domain.finance",
+  "finance-research": "taskMeta.domain.financeResearch",
+  healthcare: "taskMeta.domain.healthcare",
+  software: "taskMeta.domain.software",
+} as const;
+
+function isTaskMetaValue(value: string): value is keyof typeof TASK_META_MESSAGE_KEYS {
+  return Object.prototype.hasOwnProperty.call(TASK_META_MESSAGE_KEYS, value);
+}
+
 export function taskCardTagLabel(
   tag: TaskCardTag,
-  t: (key: TaskKindMessageKey) => string,
+  t: (key: TaskKindMessageKey | MessageKey) => string,
 ): string {
-  return tag.taskKind
-    ? t(TASK_KIND_MESSAGE_KEYS[tag.taskKind])
+  if (tag.taskKind) return t(TASK_KIND_MESSAGE_KEYS[tag.taskKind]);
+  const normalized = tag.label.trim().toLowerCase();
+  return isTaskMetaValue(normalized)
+    ? t(TASK_META_MESSAGE_KEYS[normalized])
     : formatChipLabel(tag.label);
 }
 
@@ -130,4 +153,18 @@ export function taskSearchTags(tags?: string[] | null): string[] {
   return (tags ?? [])
     .map((tag) => tag.trim())
     .filter(Boolean);
+}
+
+const TASK_TYPE_CHIP_KEYS = {
+  survey: "cockpit.taskType.survey",
+  chatbot: "cockpit.taskType.chatbot",
+  web: "cockpit.taskType.web",
+  "os-app": "cockpit.taskType.osApp",
+} as const;
+
+/** Localized application type (Survey / Chatbot / Web / OS app) for chips and headers. */
+export function taskTypeChipLabel(taskType: string, t: (key: MessageKey) => string): string {
+  return Object.prototype.hasOwnProperty.call(TASK_TYPE_CHIP_KEYS, taskType)
+    ? t(TASK_TYPE_CHIP_KEYS[taskType as keyof typeof TASK_TYPE_CHIP_KEYS])
+    : formatChipLabel(taskType);
 }
